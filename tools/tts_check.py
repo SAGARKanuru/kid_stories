@@ -14,11 +14,12 @@ from kidsvideo.render import load_config  # noqa: E402
 out = ROOT / "voice-samples"
 out.mkdir(exist_ok=True)
 v = load_config()["voice"]
-narr = {"name": v["narrator"], "rate": v["rate"], "pitch": v["pitch"], "shift": v.get("shift", 0), "backup": v.get("backup")}
+narr = {"name": v["narrator"], "rate": v["rate"], "pitch": v["pitch"], "shift": v.get("shift", 0), "backup": v.get("backup"),
+        "gemini": v.get("gemini")}
 voices = [("narrator", narr)] + [(c.stem, json.loads(c.read_text())["voice"]) for c in sorted((ROOT / "characters").glob("*.json"))]
 line = "Hi friends! Guess what? Today we're going on a super fun adventure. Are you ready? Let's go!"
 ok_any = False
-for mode in ("edge", "kokoro"):
+for mode in ("gemini", "kokoro"):
     for name, spec in voices:
         t = time.time()
         try:

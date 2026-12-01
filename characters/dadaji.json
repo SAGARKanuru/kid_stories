@@ -8,11 +8,15 @@
   "name": "en-IN-PrabhatNeural",
   "rate": "-12%",
   "pitch": "+0Hz",
-  "shift": -1.0,
+  "shift": -0.5,
   "backup": {
    "voice": "bm_george",
    "speed": 0.88,
    "shift": 0.0
+  },
+  "gemini": {
+   "voice": "Algenib",
+   "style": "Dadaji, a kind old Indian grandfather with a slow, warm, gravelly voice who chuckles 'ho ho ho' and sometimes sounds sleepy"
   }
  },
  "viewbox": [

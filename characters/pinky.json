@@ -8,11 +8,15 @@
   "name": "en-IN-NeerjaNeural",
   "rate": "+2%",
   "pitch": "+0Hz",
-  "shift": 4.0,
+  "shift": 1.5,
   "backup": {
    "voice": "af_bella",
-   "speed": 1.02,
-   "shift": 4.0
+   "speed": 1.0,
+   "shift": 1.0
+  },
+  "gemini": {
+   "voice": "Zephyr",
+   "style": "Pinky, a brave, confident, sporty 8-year-old Indian girl, bright and bossy but kind"
   }
  },
  "viewbox": [

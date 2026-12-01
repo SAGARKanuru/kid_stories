@@ -8,3 +8,4 @@ google-auth>=2.20
 google-auth-oauthlib>=1.0
 kokoro>=0.9.4
 soundfile>=0.12
+google-genai>=1.20

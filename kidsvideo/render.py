@@ -338,10 +338,46 @@ class SceneRenderer:
         # draw back-to-front by feet y
         self.sprites.sort(key=lambda s: s[0].get("y", 900))
         self.mouths, self.talk = mouths, talk
+        self._conversation_camera()
         self.particles = Particles(scene.get("particles", "none"), W, H, seed)
         self.grade = grade_overlay(W, H, self.tod)
         self.overlay, self.overlay_pop = overlay, overlay_pop
         self.sx, self.sy = sx * mid_os, sy * mid_os
+
+    def _conversation_camera(self):
+        """Like a real cartoon: the camera eases in close on whoever is talking and back out for the narrator."""
+        n = int(round(self.dur * self.fps)) + 2
+        self.cz = np.ones(n, np.float32)
+        self.cx = np.full(n, self.W / 2, np.float32)
+        self.cy = np.full(n, self.H / 2, np.float32)
+        placed = {pl["id"]: pl for pl, _ in self.sprites}
+        if not placed or self.scene.get("closeups") is False:
+            return
+        close = 1.22 if len(placed) == 1 else 1.38
+        heads = {}
+        for cid, pl in placed.items():
+            x = pl.get("to_x", pl["x"]) if pl.get("action") == "walk" else pl["x"]
+            h = pl.get("height", 420)
+            heads[cid] = (x * self.W / 1920, (pl.get("y", 900) - 0.62 * h) * self.H / 1080)
+        z, cx, cy = 1.0, self.W / 2, self.H / 2
+        last, hold = None, 0
+        for i in range(n):
+            best, val = None, 0.5
+            for cid in placed:
+                arr = self.talk.get(cid)
+                if arr is not None and i < len(arr) and arr[i] > val:
+                    best, val = cid, arr[i]
+            if best:
+                last, hold = best, int(0.8 * self.fps)
+            elif hold > 0:
+                hold -= 1
+                best = last
+            tz = close if best else 1.0
+            tx, ty = heads[best] if best else (self.W / 2, self.H / 2)
+            z += (tz - z) * 0.06
+            cx += (tx - cx) * 0.07
+            cy += (ty - cy) * 0.07
+            self.cz[i], self.cx[i], self.cy[i] = z, cx, cy
 
     def _offset(self, name, u, v):
         img = self.layers[name]
@@ -409,10 +445,14 @@ class SceneRenderer:
             fo = (max(0, min(fo[0], self.layers["fore"].width - self.W)), max(0, min(fo[1], self.layers["fore"].height - self.H)))
             fr.alpha_composite(self.layers["fore"], (0, 0), (fo[0], fo[1], fo[0] + self.W, fo[1] + self.H))
         self.particles.draw(fr, t)
-        if zoom != 1.0:
-            cw, chh = self.W / zoom, self.H / zoom
-            x0, y0 = (self.W - cw) / 2, (self.H - chh) * 0.45
-            fr = fr.transform((self.W, self.H), Image.EXTENT, (x0, y0, x0 + cw, y0 + chh), Image.BILINEAR)
+        k = min(i, len(self.cz) - 1)
+        zt = zoom * float(self.cz[k])
+        if zt > 1.001:
+            cw, chh = self.W / zt, self.H / zt
+            ccx, ccy = float(self.cx[k]), float(self.cy[k])
+            x0 = min(max(0.0, ccx - cw / 2), self.W - cw)
+            y0 = min(max(0.0, ccy - chh * 0.42), self.H - chh)
+            fr = fr.transform((self.W, self.H), Image.EXTENT, (x0, y0, x0 + cw, y0 + chh), Image.BICUBIC)
         fr.alpha_composite(self.grade)
         if self.overlay is not None:
             ov = self.overlay
@@ -616,7 +656,7 @@ def build_timeline(story, cfg, characters, cache):
     fps = cfg["video"]["fps"]
 
     narrator = {"name": vcfg["narrator"], "rate": vcfg["rate"], "pitch": vcfg["pitch"],
-                "shift": vcfg.get("shift", 0), "backup": vcfg.get("backup")}
+                "shift": vcfg.get("shift", 0), "backup": vcfg.get("backup"), "gemini": vcfg.get("gemini")}
 
     def voice_for(speaker):
         if speaker and speaker in characters and characters[speaker].get("voice"):
@@ -649,12 +689,14 @@ def build_timeline(story, cfg, characters, cache):
         for ln in seg["lines"]:
             v = voice_for(ln.get("speaker"))
             try:
-                a = sound.speak(ln["text"], v, cache, vcfg.get("engine", "auto"))
+                a = sound.speak(ln["text"], v, cache, vcfg.get("engine", "auto"), ln.get("emotion", ""))
+            except sound.EngineFailed:
+                raise
             except Exception as e:  # unavailable character voice -> narrator voice
                 if v is narrator:
                     raise
                 print(f"warning: {e}; using narrator voice for this line")
-                a = sound.speak(ln["text"], narrator, cache, vcfg.get("engine", "auto"))
+                a = sound.speak(ln["text"], narrator, cache, vcfg.get("engine", "auto"), ln.get("emotion", ""))
             if prev != "__start__":
                 cur += 0.55 if ln.get("speaker") != prev else 0.3
             ln["_start"], ln["_audio"] = cur, a
@@ -917,7 +959,13 @@ def render_episode(ep_dir: Path, workers: int | None = None, preview_only=False)
     if preview_only:
         return {"thumbnail": str(ep_dir / "thumbnail.jpg")}
 
-    segs, total = build_timeline(story, cfg, characters, work / "tts")
+    try:
+        segs, total = build_timeline(story, cfg, characters, work / "tts")
+    except sound.EngineFailed as e:
+        print(f"::warning title=Voices::{e} - using the free backup voices for this whole episode")
+        sound._STATE["force"] = "kokoro"
+        sound._STATE["gemini_ok"] = False
+        segs, total = build_timeline(story, cfg, characters, work / "tts")
     audio = mix_audio(segs, total, cfg, seed, story.get("music", "gentle"))
     sound.write_wav(work / "mix.wav", audio)
 

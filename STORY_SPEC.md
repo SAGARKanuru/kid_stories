@@ -25,6 +25,24 @@ If an episode for today already exists, do nothing.
 - 8–10 scenes, 380–600 words of narration in total (≈3–4 minutes). Each scene 2–5 lines.
 - Mix narrator lines and short character lines (character lines are voiced by that character and their mouth moves). A speaking character **must** be placed in that scene.
 
+## A story kids can't stop watching (most important)
+
+Kids leave a video in the first 15 seconds if nothing is happening. Every episode must be a real story, not a lesson with jokes on top. Before writing, plan it in this shape:
+
+1. **Hook (scene 1, first 2 lines):** start in the middle of something exciting or funny. A goat runs off with Dadaji's turban; the sweet shop's giant jalebi has vanished; Chintu's invention just exploded into bubbles. Never start with "One sunny morning, Laddu woke up".
+2. **A clear goal with stakes:** one character badly wants something kids care about (win the kite contest, find the lost puppy before the rain, fix Dadaji's birthday cake before he wakes up), plus a ticking clock or a rival.
+3. **Three tries that get worse:** Chintu's "IDEA!" fails in a funny way, a second plan fails even bigger, then things look hopeless for a moment ("Uh-oh... the festival starts in five minutes!").
+4. **A surprise twist:** the answer comes from somewhere unexpected: Golu's silly habit, the learning topic, the friend who was left out.
+5. **Payoff and a warm ending:** the goal is reached because the friends changed (the moral, shown in action, never preached) plus one last joke.
+
+Rules that make it work:
+- **Mostly dialogue:** at least 60% of lines are spoken by characters, not the narrator. Characters argue, tease, panic, cheer and react. The narrator links scenes in short, punchy lines.
+- **Every character wants something** in the episode and reacts in their own way (Laddu thinks of food, Chintu over-plans, Pinky charges in, Dadaji gives sleepy wisdom, Golu eats the solution).
+- **Big emotions:** shock, panic, giggles, pride. Give each line an `"emotion"` (see the format) so the voices act it.
+- **Something new every scene:** a new place, new problem or new surprise. No two scenes in a row with the same setting and action.
+- **Learning is a tool in the plot,** used to solve the problem (counting the jalebis to share fairly unlocks the treasure box), not a quiz bolted on. 1–2 viewer questions are enough.
+- **Fresh ideas:** read `data/history.json` and never reuse a plot, goal, setting or twist from the last 20 episodes.
+
 ## Every episode = FUNNY + LEARNING + KIND
 
 Each episode must make kids laugh, teach one real thing, and show the moral. Plan all three before writing.
@@ -46,8 +64,8 @@ Comedy for 3–8 year olds is physical, silly and surprising — never mean:
 - Pick ONE topic from `learning_topics` in `config.yaml` not used in the last ~10 episodes (see `learning` in `data/history.json`). Set `"learning"` in story.json, e.g. `"counting 1 to 5"`.
 - The topic must drive the plot (counting the apples to share fairly; finding the triangle-shaped key), not be a lecture bolted on.
 - Repeat the key words 3+ times. Say it, show it, let kids say it.
-- **Ask the viewer** 2–4 questions per episode ("How many apples can YOU count?"), then give them time: add `"pause": 2.5` to that line (seconds of quiet, max 5). The next line gives the answer cheerfully ("Three! You're so smart!") with a `ding` sound effect.
-- Show learning **on screen** with `popups` (see below) every time a number, colour, shape, letter or new word appears — at least 4 popups per episode.
+- **Ask the viewer** 1–2 questions per episode ("How many apples can YOU count?"), then give them time: add `"pause": 2.5` to that line (seconds of quiet, max 5). The next line gives the answer cheerfully ("Three! You're so smart!") with a `ding` sound effect.
+- Show learning **on screen** with `popups` (see below) when a number, colour, shape, letter or new word matters to the plot: 2–4 popups per episode.
 - Second-to-last scene is a short **"Let's remember!"** recap: the narrator quickly asks 2 questions about what was learned (with pauses + popups), then the story wraps up.
 - Facts must be correct and simple. When unsure, leave it out.
 
@@ -84,7 +102,7 @@ Comedy for 3–8 year olds is physical, silly and surprising — never mean:
       ],
       "narration": [
         {"text": "One sunny morning, Laddu puffed up Masti Hill with a brand-new red kite!"},
-        {"speaker": "chintu", "text": "Wow, Laddu! Can I have a turn, please?"},
+        {"speaker": "chintu", "emotion": "pleading, hopeful", "text": "Wow, Laddu! Can I have a turn, please?"},
         {"text": "How many apples can YOU count? Let's count together!", "pause": 2.5}
       ]
     }
@@ -108,6 +126,9 @@ The renderer already adds bold cartoon outlines, saturated colours, squash-and-s
 - Keep characters big and central (heights near the top of their range) — kids watch faces.
 - Make entrances fun: `"enter": "pop"` with `"start": <seconds>` makes a character spring into the scene (pair with `pop` or `boing` sfx).
 - Use `bounce`/`dance` for happy moments (shows happy eyes), `hop`/`wobble`/`shake` for comedy.
+
+### Voice acting: the `emotion` field
+Every narration line may carry `"emotion"`: a few words telling the voice how to act it, for example `"excited"`, `"panicking"`, `"whispering, sneaky"`, `"giggling"`, `"proud"`, `"sleepy, yawning"`, `"shocked"`, `"sad, then hopeful"`. The voices are expressive AI actors, so use it on most character lines and on dramatic narrator lines. Keep it short and never put it in `text`.
 
 ### Narration that sounds great for kids
 The text-to-speech reads punctuation, so write for the ear: short sentences, lots of "!" for excitement, "..." for a suspense pause, sound words in caps ("BOING!", "SPLOOSH!"), and stretch fun words ("Whoooosh!", "Yummmmy!"). Avoid brackets, emojis, abbreviations and long numbers.

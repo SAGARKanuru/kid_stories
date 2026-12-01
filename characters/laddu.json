@@ -8,11 +8,15 @@
   "name": "en-IN-PrabhatNeural",
   "rate": "-4%",
   "pitch": "+0Hz",
-  "shift": 4.0,
+  "shift": 1.5,
   "backup": {
    "voice": "am_puck",
    "speed": 0.95,
-   "shift": 4.0
+   "shift": 1.0
+  },
+  "gemini": {
+   "voice": "Puck",
+   "style": "Laddu, a chubby, jolly 8-year-old Indian boy with a warm, round, giggly voice who loves sweets and gets excited about food"
   }
  },
  "viewbox": [

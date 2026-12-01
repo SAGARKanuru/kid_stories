@@ -233,7 +233,7 @@ def main():
             continue
         story = json.loads((ep / "story.json").read_text())
         errs = validate(story)
-        soft = ("story is short", "missing 'learning'", "no learning popups")
+        soft = ("story is short", "missing 'learning'", "no learning popups", "too much narration", "add an \"emotion\"")
         hard = [e for e in errs if not e.startswith(soft)]
         if hard:
             print(f"✗ {ep.name}: story.json has problems:\n  - " + "\n  - ".join(hard))

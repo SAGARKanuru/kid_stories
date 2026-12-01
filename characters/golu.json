@@ -8,11 +8,15 @@
   "name": "en-US-AnaNeural",
   "rate": "+10%",
   "pitch": "+0Hz",
-  "shift": 5.0,
+  "shift": 2.0,
   "backup": {
    "voice": "af_sky",
-   "speed": 1.1,
-   "shift": 6.0
+   "speed": 1.05,
+   "shift": 2.0
+  },
+  "gemini": {
+   "voice": "Sadachbia",
+   "style": "Golu, a cheeky little pet goat: say it as a funny, long, wobbly goat bleat"
   }
  },
  "viewbox": [

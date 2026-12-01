@@ -61,12 +61,15 @@ voice:
   narrator: "en-IN-NeerjaNeural"   # Indian-English storyteller, shifted to sound like a cheerful kid
   rate: "-6%"        # a little slower so 3-5 year olds can follow
   pitch: "+0Hz"
-  shift: 2.5         # semitones of "cartoon child" pitch+timbre shift (0 = natural voice; try 0 to 2)
-  engine: "auto"     # auto = Microsoft voices, or the offline Kokoro backup if Microsoft's service is down
-  backup:            # Kokoro voice used when Microsoft's service is down
+  shift: 1.0         # Microsoft voice only: semitones of pitch shift (keep 0-1.5; more sounds like a chipmunk)
+  engine: "auto"     # auto = Gemini voices if GEMINI_API_KEY is set, else Microsoft, else the free Kokoro voices
+  gemini:            # expressive Google Gemini voice for the narrator (characters: see characters/*.json)
+    voice: "Leda"
+    style: "a cheerful 8-year-old Indian girl telling a funny story to her friends, warm, lively and expressive"
+  backup:            # free Kokoro voice used when Gemini/Microsoft are unavailable (no pitch tricks: sounds natural)
     voice: "af_heart"
-    speed: 0.94
-    shift: 3.0
+    speed: 0.95
+    shift: 0.0
 
 video:
   width: 1920

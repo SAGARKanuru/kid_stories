@@ -100,6 +100,14 @@ def validate(story: dict) -> list[str]:
         errs.append("missing 'learning' (what the episode teaches, e.g. 'counting to 5')")
     if not any(sc.get("popups") for sc in story.get("scenes", [])):
         errs.append("no learning popups: add 'popups' to at least 2 scenes")
+    lines = [ln for sc in story.get("scenes", []) for ln in sc.get("narration", [])]
+    if lines and story.get("date", "") >= "2026-12-02":
+        spoken = sum(1 for ln in lines if ln.get("speaker"))
+        if spoken / len(lines) < 0.55:
+            errs.append(f"too much narration: only {spoken}/{len(lines)} lines are spoken by characters (need 60%+; "
+                        "turn narrator lines into dialogue and reactions)")
+        if sum(1 for ln in lines if ln.get("emotion")) < len(lines) * 0.4:
+            errs.append("add an \"emotion\" to most character lines so the voices can act them")
     if words < 250:
         errs.append(f"story is short ({words} words); aim for 380-600 words (~3-4 minutes)")
     return errs

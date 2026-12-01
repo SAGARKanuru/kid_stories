@@ -143,12 +143,83 @@ def edge_available() -> bool:
     return _STATE["engine"] == "edge"
 
 
-def speak(text: str, v: dict, cache: Path, mode: str = "auto") -> np.ndarray:
-    """Speak `text` with voice spec v = {name, rate, pitch, shift, backup:{voice, speed, shift}}.
-    mode: auto (edge, else Kokoro for the whole run) | edge | kokoro."""
-    backup = v.get("backup") or {"voice": "af_heart", "speed": 0.95, "shift": 2.5}
+# ---------------------------------------------------------------- Gemini expressive voices
+GEMINI_TTS_MODELS = ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts"]
+
+
+class EngineFailed(Exception):
+    """The chosen voice engine stopped working mid-episode: redo the whole episode with the backup voices."""
+
+
+def gemini_available() -> bool:
+    return bool(os.environ.get("GEMINI_API_KEY", "").strip()) and _STATE.get("gemini_ok", True)
+
+
+def _gemini(text: str, g: dict, emotion: str = "") -> np.ndarray:
+    from google import genai
+    from google.genai import errors, types
+    if "gclient" not in _STATE:
+        _STATE["gclient"] = genai.Client(api_key=os.environ["GEMINI_API_KEY"].strip())
+    client = _STATE["gclient"]
+    direction = g.get("style", "a friendly storyteller")
+    if emotion:
+        direction += f", feeling {emotion}"
+    prompt = f"Read the line below aloud, acting it naturally as {direction}. Speak clearly for young children.\n\n{text}"
+    last = None
+    for model in [g.get("model")] * bool(g.get("model")) + GEMINI_TTS_MODELS:
+        for attempt in range(6):
+            try:
+                resp = client.models.generate_content(
+                    model=model, contents=prompt,
+                    config=types.GenerateContentConfig(
+                        response_modalities=["AUDIO"],
+                        speech_config=types.SpeechConfig(voice_config=types.VoiceConfig(
+                            prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name=g.get("voice", "Leda"))))))
+                pcm = resp.candidates[0].content.parts[0].inline_data.data
+                a = np.frombuffer(pcm, dtype="<i2").astype(np.float32) / 32768.0
+                a = np.interp(np.arange(len(a) * 2) / 2.0, np.arange(len(a)), a).astype(np.float32)  # 24k -> 48k
+                idx = np.where(np.abs(a) > 0.01)[0]
+                if len(idx):
+                    a = a[max(0, idx[0] - 1200): idx[-1] + 2400]
+                time.sleep(float(os.environ.get("GEMINI_TTS_GAP", "1.0")))
+                return a
+            except errors.ClientError as e:
+                last = e
+                if e.code == 429:  # rate limit: wait and retry
+                    time.sleep(min(60, 8 * (attempt + 1)))
+                    continue
+                if e.code in (400, 404) and "model" in str(e).lower():
+                    break  # try the next model id
+                raise EngineFailed(f"Gemini voice refused ({e.code}): {str(e)[:200]}") from None
+            except errors.ServerError as e:
+                last = e
+                time.sleep(5 * (attempt + 1))
+            except (AttributeError, IndexError, TypeError) as e:  # empty/blocked response
+                last = e
+                time.sleep(2)
+    raise EngineFailed(f"Gemini voice failed: {str(last)[:200]}")
+
+
+def speak(text: str, v: dict, cache: Path, mode: str = "auto", emotion: str = "") -> np.ndarray:
+    """Speak `text` with voice spec v = {name, rate, pitch, shift, gemini:{voice, style, shift}, backup:{voice, speed, shift}}.
+    mode: auto (Gemini if a key is set, else Microsoft, else Kokoro) | gemini | edge | kokoro."""
+    backup = v.get("backup") or {"voice": "af_heart", "speed": 0.95, "shift": 0}
     if os.environ.get("TTS_OFFLINE") == "1":
         return voice_fx(tts(text, v["name"], v.get("rate", "+0%"), v.get("pitch", "+0Hz"), cache), float(v.get("shift", 0)))
+    forced = _STATE.get("force")
+    if forced:
+        mode = forced
+    g = v.get("gemini")
+    if g and (mode == "gemini" or (mode == "auto" and gemini_available())):
+        key = hashlib.sha1(f"gemini|{g}|{emotion}|{text}".encode()).hexdigest()[:16]
+        wav = Path(cache) / f"gem_{key}.wav"
+        if wav.exists() and wav.stat().st_size > 1000:
+            a = decode(wav)
+        else:
+            Path(cache).mkdir(parents=True, exist_ok=True)
+            a = _gemini(text, g, emotion)
+            write_wav(wav, a)
+        return voice_fx(a, float(g.get("shift", 0)))
     use_edge = mode == "edge" or (mode == "auto" and edge_available())
     if use_edge:
         try:
