@@ -2,6 +2,9 @@ name: Voice samples
 
 on:
   workflow_dispatch:      # run it by hand from the Actions tab when you want to hear the voices
+  push:
+    branches: [main]
+    paths: ["tools/tts_check.py"]
 
 jobs:
   samples:

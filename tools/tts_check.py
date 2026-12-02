@@ -1,4 +1,4 @@
-"""Quick health check of both voice engines; prints GitHub annotations so results show on the run page.
+"""Quick health check (v2) of both voice engines; prints GitHub annotations so results show on the run page.
 
     python tools/tts_check.py
 """
