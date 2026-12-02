@@ -159,7 +159,9 @@ def _gemini(text: str, g: dict, emotion: str = "") -> np.ndarray:
     from google import genai
     from google.genai import errors, types
     if "gclient" not in _STATE:
-        _STATE["gclient"] = genai.Client(api_key=os.environ["GEMINI_API_KEY"].strip())
+        # speech output is only offered on the v1beta API; newer SDKs default to v1, which rejects speechConfig
+        _STATE["gclient"] = genai.Client(api_key=os.environ["GEMINI_API_KEY"].strip(),
+                                         http_options=types.HttpOptions(api_version="v1beta"))
     client = _STATE["gclient"]
     direction = g.get("style", "a friendly storyteller")
     if emotion:
@@ -182,6 +184,9 @@ def _gemini(text: str, g: dict, emotion: str = "") -> np.ndarray:
                 if len(idx):
                     a = a[max(0, idx[0] - 1200): idx[-1] + 2400]
                 time.sleep(float(os.environ.get("GEMINI_TTS_GAP", "1.0")))
+                if not _STATE.get("gemini_announced"):
+                    _STATE["gemini_announced"] = True
+                    print(f"::notice title=Voices::Using Gemini voices ({model})")
                 return a
             except errors.ClientError as e:
                 last = e
