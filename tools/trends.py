@@ -24,6 +24,9 @@ QUERIES = [
     "bedtime story for kids",
     "3d animation kids shorts",
 ]
+ADULT = re.compile(r"wedding|marriage|shaadi|shadi|dulhan|bahu|wife|wives|husband|pati|patni|girlfriend|boyfriend|"
+                   r"romance|romantic|love story|kiss|crush|prank|police|horror|scary|ghost|bhoot|blood|gun|fight|"
+                   r"saas|sasur|devar|bhabhi|jija|sali|drunk|daaru|\bedit\b|meme", re.I)
 STOP = set("""a an the and or of for to in on with is are be it this that my your our we you i at by from as kids kid
 children child story stories cartoon cartoons video videos new episode full hd 2026 shorts short animation animated
 english hindi part vs""".split())
@@ -37,7 +40,7 @@ def _dur(iso: str) -> int:
 def _details(yt, ids):
     out = []
     for i in range(0, len(ids), 50):
-        r = yt.videos().list(part="snippet,statistics,contentDetails", id=",".join(ids[i:i + 50])).execute()
+        r = yt.videos().list(part="snippet,statistics,contentDetails,status", id=",".join(ids[i:i + 50])).execute()
         out += r.get("items", [])
     return out
 
@@ -51,7 +54,7 @@ def _row(v, now):
     return {"id": v["id"], "url": f"https://youtu.be/{v['id']}", "title": sn["title"], "channel": sn["channelTitle"],
             "views": views, "views_per_day": round(views / days), "likes": int(st.get("likeCount", 0)),
             "seconds": secs, "format": "short" if secs <= 180 else "long", "published": sn["publishedAt"][:10],
-            "tags": sn.get("tags", [])[:12]}
+            "tags": sn.get("tags", [])[:12], "made_for_kids": bool(v.get("status", {}).get("madeForKids"))}
 
 
 def main():
@@ -62,7 +65,7 @@ def main():
     for q in QUERIES:
         try:
             r = yt.search().list(part="id", q=q, type="video", order="viewCount", publishedAfter=since,
-                                 regionCode="IN", relevanceLanguage="en", safeSearch="strict", maxResults=25).execute()
+                                 regionCode="IN", relevanceLanguage="en", safeSearch="strict", maxResults=50).execute()
         except Exception as e:
             print(f"::warning::search '{q}' failed: {str(e)[:200]}")
             continue
@@ -83,7 +86,11 @@ def main():
         row = _row(v, now)
         row["found_by"] = found[v["id"]]
         rows.append(row)
-    rows.sort(key=lambda r: -r["views_per_day"])
+    rows = [r for r in rows if not ADULT.search(r["title"] + " " + " ".join(r["tags"]))]
+    kids = [r for r in rows if r["made_for_kids"]]
+    if len(kids) < 15:  # not enough made-for-kids hits: top up with clean general cartoons
+        kids += [r for r in rows if not r["made_for_kids"] and r["found_by"].startswith(("kids", "moral", "bedtime"))]
+    rows = sorted(kids, key=lambda r: -r["views_per_day"])
     top = rows[:30]
 
     words = Counter()
@@ -102,7 +109,7 @@ def main():
     (ROOT / "data" / "trends.json").write_text(json.dumps(data, indent=1, ensure_ascii=False))
 
     md = [f"# Kids' video trends ({now:%d %b %Y})\n",
-          "Fastest-growing kids' videos of the last 7 days in India (views per day). Use them for **ideas only**: "
+          "Fastest-growing **made-for-kids** videos of the last 7 days in India (views per day). Use them for **ideas only**: "
           "topics, hooks, formats and title styles. Never copy a title, character, plot or footage.\n",
           f"**Hot words:** {', '.join(data['hot_words'])}\n",
           f"**Shorts in the top 30:** {shorts} of {len(top)}\n",
