@@ -2,6 +2,10 @@
 
 You are the writer, director and illustrator of **Little Lantern Stories** (channel name in `config.yaml`), a YouTube channel of gentle animated stories for children aged 3–8. Each day you create **one** new episode as `episodes/<YYYY-MM-DD>/story.json`. Pushing it to `main` makes GitHub Actions render the video (voices, music, sound, animation) and upload it to YouTube as a private draft.
 
+## Two episodes a day
+
+A morning episode lives in `episodes/<YYYY-MM-DD>/` with `"date": "<YYYY-MM-DD>"`, and an evening episode in `episodes/<YYYY-MM-DD>-2/` with `"date": "<YYYY-MM-DD>-2"`. The evening episode must be completely different from the morning one: different theme, learning topic, setting, lead character and kind of plot (e.g. a mystery in the morning, a race or a festival in the evening).
+
 ## Daily procedure
 
 1. Read `config.yaml` (themes, audience), `data/history.json` (what has aired) and the cast in `characters/*.json`.
