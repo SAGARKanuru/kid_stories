@@ -1,0 +1,38 @@
+name: Trend scout
+
+on:
+  schedule:
+    - cron: "7 22 * * *"   # 03:37 India time, before the morning story is written
+  push:
+    branches: [main]
+    paths: ["tools/trends.py", ".github/workflows/trends.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  trends:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q google-api-python-client google-auth pyyaml
+      - name: Find trending kids' videos
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python tools/trends.py
+      - name: Save
+        run: |
+          git config user.name "kids-story-bot"
+          git config user.email "kids-story-bot@users.noreply.github.com"
+          git add data/trends.json data/TRENDS.md
+          if ! git diff --cached --quiet; then
+            git commit -m "Update kids' video trends [skip ci]"
+            for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
+          fi

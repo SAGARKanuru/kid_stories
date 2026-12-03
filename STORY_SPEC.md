@@ -46,6 +46,17 @@ After the morning episode, also write `clips/<today>/short.json` and `clips/<tod
 
 `clips/<today>/PROMPTS.md`: a heading with the title, the line "Make each clip in Dreamina (Seedance 2.0) or Google Flow: 9:16, 5 seconds. Save them as 1.mp4, 2.mp4 ... and upload them into this folder (Add file → Upload files).", then each prompt numbered in its own code block so it is easy to copy on a phone. Commit both files together with the episode.
 
+## Ride the trends (read data/TRENDS.md first)
+
+`data/TRENDS.md` (updated every morning by the Trend scout) lists the kids' videos getting the most views per day in India this week, the hot words in their titles, and which of OUR videos do best and worst.
+
+* Before planning, read it and pick **one trend to ride**: a topic (e.g. dinosaurs, fruits, rain, trucks, a festival), a format (challenge, "which one?", race, transformation, surprise box), or a hook style that is clearly working. Write an **original** Masti Nagar story around it with our own cast.
+* **Never copy**: no titles, characters, catchphrases, songs, plots or footage from other channels, no "inspired by <channel>" mentions. Trends are for ideas only; copies get videos removed and channels demonetised.
+* Do more of what works on OUR channel (see "Our best videos": the theme, title style, character, length) and less of what doesn't (see "Our weakest").
+* Titles: clear and exciting, with 1–2 hot words that fit naturally, plus the character name, e.g. "Laddu and the Giant Dinosaur Egg! | Funny Kids Story". No clickbait that the video doesn't deliver, no ALL CAPS titles.
+* Add `"trend": "<the trend you rode, in a few words>"` at the top level of story.json (and short.json) so we can see later which trends brought views.
+* If TRENDS.md is missing or older than 3 days, just follow the normal rules.
+
 ## Story rules (non-negotiable — this is for small children)
 
 - Warm, gentle, safe. Mild problems only (lost toy, rain on picnic day, feeling left out). No violence, weapons, injury, death, scary monsters, bullying that goes unresolved, romance, brand names, real people, or copyrighted/known characters.
