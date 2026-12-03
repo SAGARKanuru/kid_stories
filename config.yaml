@@ -92,4 +92,12 @@ youtube:
   playlists: true                # put every video into topic playlists (Learn Counting, Bedtime Stories, ...)
   playlist_adds_per_run: 100     # older videos are added a batch at a time to stay within YouTube's daily limit
   delete_duplicates: false       # true = remove extra copies of this pipeline's episodes only (keeps one); never touches your own uploads
+  # Realistic Shorts from clips you make in Dreamina / Google Flow (see clips/README.md)
+  realistic:
+    enabled: true
+    made_for_kids: false        # your choice; the cartoon episodes above stay Made for Kids
+    privacy: public
+    keep_clip_audio: 0.6        # the clips' own sound, lowered while a voice speaks
+    music_volume: 0.10
+    delete_clips_after_upload: true
   playlist_id: ""                # optional: add each upload to this playlist

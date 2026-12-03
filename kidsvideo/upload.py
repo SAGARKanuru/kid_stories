@@ -174,6 +174,53 @@ def upload_short(ep_dir: Path, story: dict, cfg: dict, full_url: str) -> dict:
             "uploaded_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
 
 
+def upload_clip_short(video: Path, spec: dict, cfg: dict) -> dict:
+    """Upload a realistic Short built from AI video clips (kidsvideo/clips.py)."""
+    yt_cfg, r = cfg["youtube"], cfg["youtube"].get("realistic", {})
+    yt = _client()
+    title = f"{spec['title'][:88]} #Shorts"
+    existing = [v for v in recent_uploads(yt) if v["title"] == title]
+    if existing:
+        vid = existing[0]["id"]
+        print(f"  already on the channel: https://youtu.be/{vid}")
+        return {"video_id": vid, "url": f"https://youtu.be/{vid}", "note": "already on the channel"}
+    tags = " ".join("#" + t.replace(" ", "") for t in spec.get("tags", [])[:4])
+    desc = (f"{spec.get('description', spec['title'])}\n\n"
+            f"More stories every day on {cfg['channel_name']}.\n\n"
+            "Made with AI video tools; voices, music and editing by our channel.\n\n"
+            f"#Shorts {tags}")[:4900]
+    body = {
+        "snippet": {"title": title, "description": desc, "tags": spec.get("tags", [])[:10] + ["shorts"],
+                    "categoryId": str(yt_cfg.get("category_id", "1")),
+                    "defaultLanguage": yt_cfg.get("default_language", "en"),
+                    "defaultAudioLanguage": yt_cfg.get("default_language", "en")},
+        "status": {"privacyStatus": r.get("privacy", yt_cfg.get("privacy", "private")),
+                   "selfDeclaredMadeForKids": bool(r.get("made_for_kids", yt_cfg.get("made_for_kids", True))),
+                   "containsSyntheticMedia": True},
+    }
+    media = MediaFileUpload(str(video), mimetype="video/mp4", chunksize=8 * 1024 * 1024, resumable=True)
+    req = yt.videos().insert(part="snippet,status", body=body, media_body=media)
+    resp, retries = None, 0
+    while resp is None:
+        try:
+            _, resp = req.next_chunk()
+        except HttpError as e:
+            if e.resp.status in (500, 502, 503, 504) and retries < 6:
+                retries += 1
+                time.sleep(2 ** retries)
+                continue
+            if e.resp.status in (400, 403) and any(r_ in str(e) for r_ in ("uploadLimitExceeded", "quotaExceeded",
+                                                                            "dailyLimitExceeded")):
+                raise UploadLimit(str(e)[:300]) from None
+            raise
+    vid = resp["id"]
+    print(f"Uploaded realistic Short: https://youtu.be/{vid}")
+    _RECENT.setdefault("items", []).insert(0, {"id": vid, "title": title})
+    return {"video_id": vid, "url": f"https://youtu.be/{vid}", "title": title,
+            "made_for_kids": body["status"]["selfDeclaredMadeForKids"],
+            "uploaded_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+
+
 def upload(ep_dir: Path, story: dict, cfg: dict) -> dict:
     yt_cfg = cfg["youtube"]
     yt = _client()

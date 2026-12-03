@@ -10,3 +10,5 @@ client_secret*.json
 .env
 voice-samples/
 backfill/
+clips/*/build/
+clips/*/short.mp4

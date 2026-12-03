@@ -17,6 +17,35 @@ A morning episode lives in `episodes/<YYYY-MM-DD>/` with `"date": "<YYYY-MM-DD>"
 
 If an episode for today already exists, do nothing.
 
+## Realistic Short clip plan (morning episode only)
+
+After the morning episode, also write `clips/<today>/short.json` and `clips/<today>/PROMPTS.md`. The owner pastes the prompts into Dreamina (Seedance 2.0) or Google Flow (Veo) by hand, uploads the clips, and the pipeline (`kidsvideo/clips.py`) adds voices, captions and music and uploads a realistic Short. Skip this if `clips/<today>/short.json` already exists.
+
+* A tiny, separate 20–30 second story (not a cut of the episode): one funny situation, a twist, a laugh at the end. Starring Laddu and/or Chintu (Golu the goat is great for a surprise).
+* 4–6 scenes, each one AI video clip of 5 seconds.
+* Each `prompt` must stand alone (the video AI remembers nothing): repeat every character's full look each time, in a **realistic 3D animated film style** (soft lighting, detailed textures, expressive faces, Pixar-like quality), set in a colourful Indian village (Masti Nagar). Say what happens in 5 seconds (one clear action), the camera (close-up, low angle, slow push-in...) and the lighting. End every prompt with: `Vertical 9:16, 5 seconds, smooth motion, no text, no subtitles, no logos.`
+* Use these looks word for word: Laddu = "a round chubby 8-year-old Indian boy with warm brown skin, short black hair with one curly puff on top, big round cheeks, sunny yellow kurta with orange collar, blue shorts, brown sandals"; Chintu = "a thin 8-year-old Indian boy with warm brown skin, spiky black hair, big round black glasses, large ears, green-and-white striped T-shirt, brown shorts, red sneakers"; Pinky = "an 8-year-old Indian girl with two bouncy black pigtails with red ribbons, pink frock with white polka dots, yellow leggings, white sneakers"; Dadaji = "a tall slim Indian grandpa with a big curly white handlebar moustache, orange turban, round gold glasses, white kurta with brown shawl, wooden walking stick"; Golu = "a small white goat with brown patches, tiny curved horns, little beard, big floppy ears, blue collar with a golden bell".
+* `say`: one short line per scene (at most 12 words, it must fit in about 5 seconds), funny and clear; `speaker` is a cast id (laddu, chintu, pinky, dadaji, golu) or null for the narrator; add an `emotion`.
+* Nothing scary, unsafe or mean; no real brands, people or existing characters.
+
+`clips/<today>/short.json`:
+
+```json
+{
+  "title": "Laddu vs the Flying Samosa!",
+  "hook": "Where did the samosa GO?!",
+  "description": "One sentence about the Short.",
+  "tags": ["kids story", "funny", "3d animation", "laddu"],
+  "music": "playful",
+  "scenes": [
+    {"prompt": "Realistic 3D animated film style. ... Vertical 9:16, 5 seconds, smooth motion, no text, no subtitles, no logos.",
+     "say": "Laddu had the crispiest samosa in Masti Nagar!", "speaker": null, "emotion": "excited"}
+  ]
+}
+```
+
+`clips/<today>/PROMPTS.md`: a heading with the title, the line "Make each clip in Dreamina (Seedance 2.0) or Google Flow: 9:16, 5 seconds. Save them as 1.mp4, 2.mp4 ... and upload them into this folder (Add file → Upload files).", then each prompt numbered in its own code block so it is easy to copy on a phone. Commit both files together with the episode.
+
 ## Story rules (non-negotiable — this is for small children)
 
 - Warm, gentle, safe. Mild problems only (lost toy, rain on picnic day, feeling left out). No violence, weapons, injury, death, scary monsters, bullying that goes unresolved, romance, brand names, real people, or copyrighted/known characters.

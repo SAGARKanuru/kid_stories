@@ -266,8 +266,11 @@ def main():
             raise
         summary.append(f"| {ep.name} | {story['title']} | {meta['duration']:.0f}s | {(info or {}).get('url', 'not uploaded')} |")
     shorts_made = 0
+    if not args.episode and cfg["youtube"].get("realistic", {}).get("enabled", True):
+        from .clips import process as realistic
+        shorts_made += realistic(cfg, upload=not args.no_upload)
     if not args.no_upload and not args.episode and cfg["youtube"].get("shorts"):
-        shorts_made = backfill_shorts(cfg, int(cfg["youtube"].get("shorts_backfill_per_run", 3)))
+        shorts_made += backfill_shorts(cfg, int(cfg["youtube"].get("shorts_backfill_per_run", 3)))
     if not args.no_upload and not args.episode and cfg["youtube"].get("playlists", True):
         from .playlists import sync
         budget = int(cfg["youtube"].get("playlist_adds_per_run", 100))
