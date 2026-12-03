@@ -221,6 +221,32 @@ def _commit(folder: Path, delete_clips: bool):
     print(f"::warning::could not push the record for {folder.name}")
 
 
+def next_slot(cfg: dict) -> str | None:
+    """Next free daily publish time (config youtube.realistic.publish_at, India time), as UTC RFC 3339.
+    Skips days that already have a scheduled realistic Short, and any time less than 30 minutes away."""
+    from datetime import datetime, timedelta, timezone
+    hhmm = str(cfg["youtube"].get("realistic", {}).get("publish_at") or "").strip()
+    if not hhmm:
+        return None
+    ist = timezone(timedelta(hours=5, minutes=30))
+    h, m = (int(x) for x in hhmm.split(":"))
+    taken = set()
+    for u in (ROOT / "clips").glob("*/upload.json"):
+        try:
+            pa = json.loads(u.read_text()).get("publish_at")
+            if pa:
+                taken.add(datetime.fromisoformat(pa.replace("Z", "+00:00")).astimezone(ist).date())
+        except Exception:
+            pass
+    now = datetime.now(ist)
+    day = now.date()
+    while True:
+        t = datetime(day.year, day.month, day.day, h, m, tzinfo=ist)
+        if t - now >= timedelta(minutes=30) and day not in taken:
+            return t.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        day += timedelta(days=1)
+
+
 def process(cfg: dict, upload: bool = True) -> int:
     """Build and upload every ready clips folder. Returns how many were uploaded."""
     done = 0
@@ -231,7 +257,7 @@ def process(cfg: dict, upload: bool = True) -> int:
             if not upload:
                 continue
             from .upload import upload_clip_short
-            info = upload_clip_short(video, json.loads((f / "short.json").read_text()), cfg)
+            info = upload_clip_short(video, json.loads((f / "short.json").read_text()), cfg, next_slot(cfg))
             (f / "upload.json").write_text(json.dumps(info, indent=2))
             _commit(f, bool(cfg["youtube"].get("realistic", {}).get("delete_clips_after_upload", True)))
             done += 1

@@ -97,6 +97,7 @@ youtube:
     enabled: true
     made_for_kids: false        # your choice; the cartoon episodes above stay Made for Kids
     privacy: public
+    publish_at: "19:00"         # schedule each one to go public at this India time (one per day); "" = right away
     keep_clip_audio: 0.6        # the clips' own sound, lowered while a voice speaks
     music_volume: 0.10
     delete_clips_after_upload: true

@@ -14,5 +14,6 @@ That's it. GitHub Actions then adds the voices, captions, title, music and an en
 
 * If you upload only some clips, it waits until all of them are there (you can add the rest later).
 * Clips can have their own sound: it is kept, but quieter while a character speaks (`keep_clip_audio` in config.yaml).
+* Each Short is **scheduled**: uploaded as private and YouTube makes it public at **7:00 PM India time** (the next free evening, one per day). Change `publish_at` in config.yaml, or set it to "" to publish right away.
 * Uploads use `youtube.realistic` in `config.yaml`: public, **not** Made for Kids, AI-content disclosure on.
 * You can also make your own folder any day: create `clips/<any-name>/short.json` (copy one from an earlier day) and upload clips next to it.

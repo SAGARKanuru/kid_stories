@@ -174,7 +174,7 @@ def upload_short(ep_dir: Path, story: dict, cfg: dict, full_url: str) -> dict:
             "uploaded_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
 
 
-def upload_clip_short(video: Path, spec: dict, cfg: dict) -> dict:
+def upload_clip_short(video: Path, spec: dict, cfg: dict, publish_at: str | None = None) -> dict:
     """Upload a realistic Short built from AI video clips (kidsvideo/clips.py)."""
     yt_cfg, r = cfg["youtube"], cfg["youtube"].get("realistic", {})
     yt = _client()
@@ -198,6 +198,9 @@ def upload_clip_short(video: Path, spec: dict, cfg: dict) -> dict:
                    "selfDeclaredMadeForKids": bool(r.get("made_for_kids", yt_cfg.get("made_for_kids", True))),
                    "containsSyntheticMedia": True},
     }
+    if publish_at:  # YouTube keeps it private and makes it public by itself at this time
+        body["status"]["privacyStatus"] = "private"
+        body["status"]["publishAt"] = publish_at
     media = MediaFileUpload(str(video), mimetype="video/mp4", chunksize=8 * 1024 * 1024, resumable=True)
     req = yt.videos().insert(part="snippet,status", body=body, media_body=media)
     resp, retries = None, 0
@@ -214,10 +217,10 @@ def upload_clip_short(video: Path, spec: dict, cfg: dict) -> dict:
                 raise UploadLimit(str(e)[:300]) from None
             raise
     vid = resp["id"]
-    print(f"Uploaded realistic Short: https://youtu.be/{vid}")
+    print(f"Uploaded realistic Short: https://youtu.be/{vid}" + (f"  (goes public {publish_at})" if publish_at else ""))
     _RECENT.setdefault("items", []).insert(0, {"id": vid, "title": title})
     return {"video_id": vid, "url": f"https://youtu.be/{vid}", "title": title,
-            "made_for_kids": body["status"]["selfDeclaredMadeForKids"],
+            "made_for_kids": body["status"]["selfDeclaredMadeForKids"], "publish_at": publish_at,
             "uploaded_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
 
 
