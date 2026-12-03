@@ -290,6 +290,24 @@ def grade_overlay(W, H, tod):
         g[..., 0:3] = (25, 35, 90)
         g[..., 3] = 38
         over.alpha_composite(Image.fromarray(g, "RGBA"))
+    if tod in ("day", "morning", "sunset"):
+        # soft sunbeams from the top-left, like light in a 3D animated film
+        beams = Image.new("L", (W, H), 0)
+        d = ImageDraw.Draw(beams)
+        sx0, sy0 = -0.1 * W, -0.25 * H
+        for k, (ang, wdt, alpha) in enumerate([(28, 0.05, 70), (36, 0.08, 55), (45, 0.04, 65), (53, 0.07, 45)]):
+            a0, a1 = math.radians(ang - wdt * 60), math.radians(ang + wdt * 60)
+            L = 2.2 * W
+            d.polygon([(sx0, sy0), (sx0 + L * math.cos(a0), sy0 + L * math.sin(a0)),
+                       (sx0 + L * math.cos(a1), sy0 + L * math.sin(a1))], fill=alpha)
+        beams = beams.filter(ImageFilter.GaussianBlur(W / 60))
+        fade = np.clip(1.15 - yy / H * 1.1, 0, 1)
+        bm = np.asarray(beams, np.float32) * fade
+        col = {"sunset": (255, 200, 140), "morning": (255, 245, 210), "day": (255, 250, 225)}[tod]
+        g = np.zeros((H, W, 4), np.float32)
+        g[..., 0:3] = col
+        g[..., 3] = bm * 0.55
+        over.alpha_composite(Image.fromarray(g.astype(np.uint8), "RGBA"))
     return over
 
 
@@ -314,6 +332,9 @@ class SceneRenderer:
             lw, lh = int(W * os_), int(H * os_)
             img = svgtools.render(svg, lw, lh, 1920, 1080)
             img = vivid(img)
+            if name == "sky":
+                haze = Image.new("RGBA", img.size, (235, 242, 255, 28))
+                img = Image.alpha_composite(img.convert("RGBA"), haze) if img.mode == "RGBA" else img
             if BLUR[name]:
                 img = img.filter(ImageFilter.GaussianBlur(BLUR[name] * W / 1920))
             if name == "sky":

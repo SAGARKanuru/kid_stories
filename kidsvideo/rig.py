@@ -37,7 +37,7 @@ def _tint(img: Image.Image, tint) -> Image.Image:
     return Image.merge("RGBA", (r, g, b, a))
 
 
-OUTLINE = (52, 30, 72, 255)
+OUTLINE = (70, 45, 60, 200)
 
 
 def _outline(img: Image.Image, px: int) -> Image.Image:
@@ -51,6 +51,47 @@ def _outline(img: Image.Image, px: int) -> Image.Image:
     rim.putalpha(grown)
     rim.alpha_composite(img)
     return rim
+
+
+def shade3d(img: Image.Image, strength: float = 1.0) -> Image.Image:
+    """Give a flat cartoon part a soft, rounded 3D look: light from the top-left, gentle shading toward the
+    bottom-right and the edges (like ambient occlusion), and a soft glossy rim highlight."""
+    import numpy as np
+    a = img.getchannel("A")
+    bbox = a.getbbox()
+    if not bbox:
+        return img
+    W, H = img.size
+    size = max(bbox[2] - bbox[0], bbox[3] - bbox[1])
+    r = max(2.0, size / 14)
+    af = np.asarray(a, np.float32) / 255.0
+    blur = np.asarray(a.filter(ImageFilter.GaussianBlur(r)), np.float32) / 255.0
+    # edges darker, middle full: reads as a rounded surface
+    rounding = np.clip(blur * 1.6 - 0.25, 0, 1)
+    # directional light from the top-left of the part
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    nx = (xx - bbox[0]) / max(1, bbox[2] - bbox[0])
+    ny = (yy - bbox[1]) / max(1, bbox[3] - bbox[1])
+    direct = 1.10 - 0.30 * (0.45 * nx + 0.55 * ny)
+    shade = (0.78 + 0.22 * rounding) * direct
+    shade = 1 + (shade - 1) * strength
+    # glossy rim highlight on the lit (top-left) inner edge
+    d = max(1, int(r * 0.9))
+    shifted = np.zeros_like(blur)
+    shifted[d:, d:] = blur[:-d, :-d]
+    hi = np.clip(blur - shifted, 0, 1) * af
+    hi = np.asarray(Image.fromarray((hi * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(r * 0.35)),
+                    np.float32) / 255.0
+    rgb = np.asarray(img.convert("RGB"), np.float32)
+    lum = (0.3 * rgb[..., 0] + 0.59 * rgb[..., 1] + 0.11 * rgb[..., 2]) / 255.0
+    rgb = rgb * shade[..., None]
+    # gloss: strong on light colours (skin, clothes), only a faint sheen on dark hair so it stays black
+    gloss = np.clip(hi * 1.1 * strength, 0, 0.38) * (0.12 + 0.88 * np.clip(lum * 1.4, 0, 1))
+    tint = np.where(lum[..., None] < 0.25, rgb * 0.6 + np.array([90, 95, 120], np.float32) * 0.4, 255.0)
+    rgb = rgb + (tint - rgb) * gloss[..., None]
+    out = Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8), "RGB").convert("RGBA")
+    out.putalpha(a)
+    return out
 
 
 def _happy_eyes(closed: Image.Image) -> Image.Image:
@@ -92,8 +133,9 @@ class Sprite:
             im.putalpha(a)
             return _tint(im, tint)
 
-        body = _outline(r("body"), ol)
-        head = _outline(r("head"), ol)
+        ol = max(1, round(H / 200))  # thin, soft outline: reads as 3D rather than flat ink
+        body = _outline(shade3d(r("body")), ol)
+        head = _outline(shade3d(r("head")), ol)
         eyes = {"open": r("eyes_open"), "closed": r("eyes_closed")}
         eyes["happy"] = _happy_eyes(eyes["closed"])
         mouths = {False: r("mouth_closed"), True: r("mouth_open")}
@@ -127,10 +169,15 @@ class Sprite:
         self.mirror = facing == "left"
         self.margin = int(0.25 * max(W, H))
 
-        sw, sh = int(W * 0.62), max(6, int(H * 0.06))
-        sh_img = Image.new("RGBA", (sw + 40, sh + 40), (0, 0, 0, 0))
-        ImageDraw.Draw(sh_img).ellipse((20, 20, 20 + sw, 20 + sh), fill=(20, 15, 40, 95))
-        self.shadow = sh_img.filter(ImageFilter.GaussianBlur(8))
+        sw, sh = int(W * 0.66), max(6, int(H * 0.07))
+        pad = int(W * 0.5)
+        sh_img = Image.new("RGBA", (sw + 2 * pad, sh + 60), (0, 0, 0, 0))
+        dr = ImageDraw.Draw(sh_img)
+        # cast shadow falling to the right (light from the top-left)
+        dr.ellipse((pad + sw * 0.25, 30, pad + sw * 1.55, 30 + sh * 0.9), fill=(25, 20, 45, 55))
+        # dark contact shadow right under the feet
+        dr.ellipse((pad, 30, pad + sw, 30 + sh), fill=(20, 15, 40, 120))
+        self.shadow = sh_img.filter(ImageFilter.GaussianBlur(max(6, H / 45)))
 
         rnd = random.Random(seed)
         self.phase = rnd.random() * 6.28
