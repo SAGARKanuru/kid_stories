@@ -1,0 +1,38 @@
+{
+ "id": "mirchi",
+ "name": "Mirchi",
+ "species": "cheeky green chatterbox parrot (tota)",
+ "personality": "a bright green parrot who lives in Masti Nagar's guava tree and sees EVERYTHING. FUNNY: repeats words twice in a squawky sing-song ('Not yours! Not yours!'), copies other sounds (whistles, tummy rumbles), loves spicy green chillies (his name means chilli), always tells the truth even when you wish he wouldn't",
+ "look": "small bright green parrot with a big round head, a little feather crest, a curved red beak, a pink-and-black ring around the neck, blue-tipped wings and a long blue-green tail, orange feet",
+ "voice": {
+  "name": "en-GB-MaisieNeural",
+  "rate": "+12%",
+  "pitch": "+0Hz",
+  "shift": 3.0,
+  "backup": {
+   "voice": "af_nicole",
+   "speed": 1.08,
+   "shift": 3.0
+  },
+  "gemini": {
+   "voice": "Laomedeia",
+   "style": "Mirchi, a cheeky chatterbox green parrot with a squawky, high, sing-song voice who loves to repeat words twice"
+  }
+ },
+ "viewbox": [
+  400,
+  520
+ ],
+ "neck": [
+  210,
+  300
+ ],
+ "parts": {
+  "body": "<defs><radialGradient id=\"mb\" cx=\"45%\" cy=\"30%\" r=\"80%\"><stop offset=\"0\" stop-color=\"#8CF07E\"/><stop offset=\"1\" stop-color=\"#27A04A\"/></radialGradient><linearGradient id=\"mt\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#2FB354\"/><stop offset=\"1\" stop-color=\"#1E7FD0\"/></linearGradient></defs>\n<path d=\"M150 400 Q90 450 40 512 Q62 520 84 506 Q130 466 190 420Z\" fill=\"url(#mt)\"/>\n<path d=\"M170 410 Q120 470 96 516 Q118 518 132 504 Q170 462 210 425Z\" fill=\"#2E8BE6\"/>\n<path d=\"M104 470 Q96 486 84 500\" stroke=\"#FFFFFF\" stroke-opacity=\".35\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/>\n<ellipse cx=\"205\" cy=\"390\" rx=\"98\" ry=\"112\" fill=\"url(#mb)\"/>\n<ellipse cx=\"228\" cy=\"405\" rx=\"58\" ry=\"80\" fill=\"#D7F58A\"/>\n<path d=\"M210 350 q10 8 20 0 M214 385 q10 8 20 0 M218 420 q10 8 20 0\" stroke=\"#A9D95A\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/>\n<path d=\"M122 320 Q92 410 140 482 Q182 478 196 430 Q196 356 122 320Z\" fill=\"#1F9446\"/>\n<path d=\"M118 400 Q130 450 150 478 M132 380 Q146 440 168 470\" stroke=\"#2E8BE6\" stroke-width=\"9\" fill=\"none\" stroke-linecap=\"round\"/>\n<path d=\"M130 336 Q150 350 170 345\" stroke=\"#7CE08A\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\" opacity=\".7\"/>\n<g stroke=\"#E8873A\" stroke-width=\"11\" stroke-linecap=\"round\" fill=\"none\"><path d=\"M182 486 L180 512\"/><path d=\"M228 486 L230 512\"/><path d=\"M164 514 L196 514\"/><path d=\"M214 514 L246 514\"/></g>\n<path d=\"M118 296 Q205 345 292 296\" stroke=\"#FF5E8A\" stroke-width=\"11\" fill=\"none\" stroke-linecap=\"round\"/>\n<path d=\"M124 286 Q205 330 286 286\" stroke=\"#2B1A2E\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/>",
+  "head": "<defs><radialGradient id=\"mh\" cx=\"40%\" cy=\"30%\" r=\"80%\"><stop offset=\"0\" stop-color=\"#9BF58A\"/><stop offset=\"1\" stop-color=\"#2DAA4E\"/></radialGradient></defs>\n<path d=\"M198 106 Q182 44 214 26 Q206 66 222 100Z\" fill=\"#2DAA4E\"/><path d=\"M216 104 Q226 52 262 50 Q236 78 236 108Z\" fill=\"#45C45E\"/><path d=\"M186 112 Q160 70 176 52 Q182 86 202 110Z\" fill=\"#1F9446\"/>\n<circle cx=\"210\" cy=\"200\" r=\"104\" fill=\"url(#mh)\"/>\n<ellipse cx=\"176\" cy=\"140\" rx=\"42\" ry=\"24\" fill=\"#FFFFFF\" opacity=\".22\" transform=\"rotate(-25 176 140)\"/>\n<ellipse cx=\"148\" cy=\"246\" rx=\"24\" ry=\"15\" fill=\"#FF8FA6\" opacity=\".7\"/><ellipse cx=\"274\" cy=\"246\" rx=\"24\" ry=\"15\" fill=\"#FF8FA6\" opacity=\".7\"/>\n<ellipse cx=\"174\" cy=\"194\" rx=\"36\" ry=\"40\" fill=\"#F4FFB0\" opacity=\".55\"/><ellipse cx=\"248\" cy=\"194\" rx=\"36\" ry=\"40\" fill=\"#F4FFB0\" opacity=\".55\"/>",
+  "eyes_open": "<ellipse cx=\"174\" cy=\"194\" rx=\"27\" ry=\"31\" fill=\"#fff\"/><ellipse cx=\"248\" cy=\"194\" rx=\"27\" ry=\"31\" fill=\"#fff\"/><ellipse cx=\"178\" cy=\"198\" rx=\"18\" ry=\"21\" fill=\"#2B1A12\"/><ellipse cx=\"252\" cy=\"198\" rx=\"18\" ry=\"21\" fill=\"#2B1A12\"/><circle cx=\"185\" cy=\"188\" r=\"7\" fill=\"#fff\"/><circle cx=\"259\" cy=\"188\" r=\"7\" fill=\"#fff\"/><circle cx=\"172\" cy=\"208\" r=\"3\" fill=\"#fff\"/><circle cx=\"246\" cy=\"208\" r=\"3\" fill=\"#fff\"/>",
+  "eyes_closed": "<path d=\"M150 198 Q174 214 198 198 M224 198 Q248 214 272 198\" stroke=\"#2B1A12\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\"/>",
+  "mouth_closed": "<path d=\"M194 266 Q212 296 228 270 Q220 286 210 292 Q198 284 194 266Z\" fill=\"#9E1B2A\"/>\n<path d=\"M184 238 Q212 216 240 238 Q252 266 226 292 Q222 274 212 268 Q190 262 184 238Z\" fill=\"#F0353F\"/>\n<path d=\"M196 236 Q212 226 228 236\" stroke=\"#FFFFFF\" stroke-opacity=\".55\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/>",
+  "mouth_open": "<path d=\"M190 262 Q212 300 232 266 Q228 306 212 314 Q194 304 190 262Z\" fill=\"#9E1B2A\"/>\n<ellipse cx=\"211\" cy=\"282\" rx=\"14\" ry=\"14\" fill=\"#5A1020\"/><ellipse cx=\"211\" cy=\"290\" rx=\"9\" ry=\"6\" fill=\"#FF7A8A\"/>\n<path d=\"M184 230 Q212 208 240 230 Q252 256 228 280 Q222 264 212 260 Q190 254 184 230Z\" fill=\"#F0353F\"/>\n<path d=\"M196 228 Q212 218 228 228\" stroke=\"#FFFFFF\" stroke-opacity=\".55\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/>"
+ }
+}
