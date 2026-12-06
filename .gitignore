@@ -12,3 +12,7 @@ voice-samples/
 backfill/
 clips/*/build/
 clips/*/short.mp4
+minis/*/build/
+minis/*/video.mp4
+minis/*/short.mp4
+minis/*/render.json

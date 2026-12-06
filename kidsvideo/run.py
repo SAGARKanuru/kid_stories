@@ -176,6 +176,37 @@ def pending_shorts(cfg) -> list:
     return out
 
 
+def process_minis(cfg, upload: bool, limit: int = 1) -> int:
+    """30-second narrated story Shorts in minis/<date>/story.json ("format": "mini"): render, upload the Short only."""
+    done = 0
+    for m in sorted((ROOT / "minis").glob("*/story.json")):
+        ep = m.parent
+        if (ep / "upload.json").exists() or done >= limit:
+            continue
+        story = json.loads(m.read_text())
+        story["format"] = "mini"
+        errs = validate(story)
+        if errs:
+            print(f"::warning title=Mini story {ep.name}::" + "; ".join(errs)[:400])
+        print(f"▶ Mini story Short {ep.name}: {story['title']}")
+        try:
+            meta = render_episode(ep)
+            if not meta.get("short"):
+                raise RuntimeError("no Short was made")
+            if upload:
+                from .upload import upload_short
+                info = upload_short(ep, story, cfg, None)
+                (ep / "upload.json").write_text(json.dumps(info, indent=2))
+                commit_files([ep / "upload.json"], f"Uploaded mini story {ep.name} [skip ci]")
+            done += 1
+        except Exception as e:
+            if type(e).__name__ == "UploadLimit":
+                print("::warning title=YouTube daily limit::mini story Short will upload on the next run")
+                break
+            print(f"::error title=Mini story {ep.name} failed::{type(e).__name__}: {str(e)[:400]}")
+    return done
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--episode", help="episode folder (default: all pending in episodes/)")
@@ -266,6 +297,8 @@ def main():
             raise
         summary.append(f"| {ep.name} | {story['title']} | {meta['duration']:.0f}s | {(info or {}).get('url', 'not uploaded')} |")
     shorts_made = 0
+    if not args.episode:
+        shorts_made += process_minis(cfg, upload=not args.no_upload)
     if not args.episode and cfg["youtube"].get("realistic", {}).get("enabled", True):
         from .clips import process as realistic
         shorts_made += realistic(cfg, upload=not args.no_upload)

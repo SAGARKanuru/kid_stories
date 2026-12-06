@@ -677,7 +677,8 @@ def build_timeline(story, cfg, characters, cache):
     fps = cfg["video"]["fps"]
 
     narrator = {"name": vcfg["narrator"], "rate": vcfg["rate"], "pitch": vcfg["pitch"],
-                "shift": vcfg.get("shift", 0), "backup": vcfg.get("backup"), "gemini": vcfg.get("gemini")}
+                "shift": vcfg.get("shift", 0), "backup": vcfg.get("backup"),
+                "gemini": story.get("narrator_gemini") or vcfg.get("gemini")}
 
     def voice_for(speaker):
         if speaker and speaker in characters and characters[speaker].get("voice"):
@@ -685,13 +686,16 @@ def build_timeline(story, cfg, characters, cache):
         return narrator
 
     segs = []
+    mini = story.get("format") == "mini"  # 30-second narrated Short: no intro, no outro
     title_idx = story.get("title_scene", 0)
     intro_line = {"text": story.get("intro") or f"Hi friends! Welcome to {cfg['channel_name']}! Today's story is... {story['title']}!",
                   "speaker": None}
-    segs.append({"kind": "intro", "scene": story["scenes"][title_idx], "lines": [intro_line], "lead": 2.2, "tail": 1.4,
+    if not mini:
+        segs.append({"kind": "intro", "scene": story["scenes"][title_idx], "lines": [intro_line], "lead": 2.2, "tail": 1.4,
                  "min": 6.5, "sfx": [{"at": 0.15, "name": "jingle"}, {"at": 1.4, "name": "pop"}]})
     for sc in story["scenes"]:
-        segs.append({"kind": "scene", "scene": sc, "lines": sc["narration"], "lead": 0.8, "tail": 1.1, "min": 4.0,
+        segs.append({"kind": "scene", "scene": sc, "lines": sc["narration"], "lead": 0.5 if mini else 0.8,
+                     "tail": 0.7 if mini else 1.1, "min": 3.0 if mini else 4.0,
                      "sfx": sc.get("sfx", [])})
     outro_text = story.get("outro") or (f"The End! Remember, friends: {story['moral']} "
                                          "Did you like this story? See you tomorrow for a brand-new one. Bye-bye!")
@@ -699,7 +703,8 @@ def build_timeline(story, cfg, characters, cache):
     end_sc["particles"] = "confetti"
     end_sc["characters"] = [dict(c, action="dance") for c in end_sc.get("characters", [])
                             if c.get("action") != "walk"] or end_sc.get("characters", [])
-    segs.append({"kind": "outro", "scene": end_sc,
+    if not mini:
+        segs.append({"kind": "outro", "scene": end_sc,
                  "lines": [{"text": outro_text, "speaker": None}], "lead": 1.0, "tail": 2.5, "min": 8.0,
                  "sfx": [{"at": 0.3, "name": "tada"}]})
 
@@ -881,6 +886,8 @@ COMEDY = {"bonk", "boing", "honk", "slide_up", "slide_down", "zip", "tummy", "id
 def pick_short_window(story, segs):
     """Choose the funniest stretch of the episode: explicit story['short_scene'] or the scene with the most
     comedy sound effects / learning cards, plus following scenes while it fits."""
+    if story.get("format") == "mini":
+        return 0.0, min(58.0, segs[-1]["start"] + segs[-1]["dur"])
     scene_segs = [k for k, sg in enumerate(segs) if sg["kind"] == "scene"]
     if not scene_segs:
         return 0.0, min(SHORT_MAX, segs[-1]["start"] + segs[-1]["dur"])
@@ -920,6 +927,11 @@ def _short_overlay(story, cfg, characters, cast, W=1080, H=1920):
     img.alpha_composite(top, ((W - top.width) // 2, int(150 * k)))
     title = text_block(story.get("thumbnail_text") or story["title"], 980 * k, int(92 * k), fill=(255, 255, 255))
     img.alpha_composite(title, ((W - title.width) // 2, int(150 * k) + top.height))
+    if story.get("format") == "mini":
+        cta = text_block(story.get("cta") or "Follow for a new story every day!", 960 * k, int(56 * k),
+                         fill=(255, 236, 140))
+        img.alpha_composite(cta, ((W - cta.width) // 2, H - int(420 * k)))
+        return img
     # bottom: two characters cheering + "full story" line
     xs = [W * 0.27, W * 0.73]
     for x, cid in zip(xs, cast[:2]):
@@ -944,9 +956,10 @@ def make_short(ep_dir, story, cfg, characters, segs):
     ov_path = ep_dir / "build" / "short_overlay.png"
     _short_overlay(story, cfg, characters, cast).save(ov_path)
     out = ep_dir / "short.mp4"
+    fg = "[b]scale=1280:-2,crop=1080:ih[fg];" if story.get("format") == "mini" else "[b]scale=1080:-2[fg];"
     fl = ("[0:v]split[a][b];"
           "[a]scale=-2:1920,crop=1080:1920,boxblur=28:2,eq=brightness=-0.10:saturation=1.2[bg];"
-          "[b]scale=1080:-2[fg];"
+          + fg +
           "[bg][fg]overlay=0:(H-h)/2-40[base];"
           f"[base][1:v]overlay=0:0,fade=t=in:st=0:d=0.4,fade=t=out:st={dur - 0.8:.2f}:d=0.8,format=yuv420p[v];"
           f"[0:a]afade=t=in:st=0:d=0.3,afade=t=out:st={dur - 1.0:.2f}:d=1.0[a]")

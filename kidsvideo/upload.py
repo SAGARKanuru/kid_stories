@@ -140,9 +140,11 @@ def upload_short(ep_dir: Path, story: dict, cfg: dict, full_url: str) -> dict:
         vid = existing[0]["id"]
         print(f"  Short already on the channel: https://youtu.be/{vid}")
         return {"video_id": vid, "url": f"https://youtu.be/{vid}", "note": "already on the channel"}
-    desc = (f"{story['description'].split('. ')[0].rstrip('.')}.\n\n"
-            f"\U0001F3AC Watch the full story: {full_url}\n\n"
-            f"\U0001F31F {story['moral']}\n\n#Shorts #KidsStories #Cartoon #MoralStory")[:4900]
+    link = (f"\U0001F3AC Watch the full story: {full_url}\n\n" if full_url else
+            f"\U0001F31F A new story every day on {cfg['channel_name']}.\n\n")
+    desc = (f"{story['description'].split('. ')[0].rstrip('.')}.\n\n" + link +
+            f"\U0001F31F {story['moral']}\n\n#Shorts #KidsStories #Cartoon #MoralStory "
+            + " ".join(story.get("hashtags", [])[:3]))[:4900]
     body = {
         "snippet": {"title": title, "description": desc, "tags": (story.get("tags", [])[:8] + ["shorts"]),
                     "categoryId": str(yt_cfg.get("category_id", "1")),

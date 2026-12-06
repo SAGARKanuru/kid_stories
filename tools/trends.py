@@ -27,6 +27,7 @@ QUERIES = [
 ADULT = re.compile(r"wedding|marriage|shaadi|shadi|dulhan|bahu|wife|wives|husband|pati|patni|girlfriend|boyfriend|"
                    r"romance|romantic|love story|kiss|crush|prank|police|horror|scary|ghost|bhoot|blood|gun|fight|"
                    r"saas|sasur|devar|bhabhi|jija|sali|drunk|daaru|\bedit\b|meme", re.I)
+FACELESS = ["inspirational short story animation", "emotional story shorts", "small courage story shorts"]
 STOP = set("""a an the and or of for to in on with is are be it this that my your our we you i at by from as kids kid
 children child story stories cartoon cartoons video videos new episode full hd 2026 shorts short animation animated
 english hindi part vs""".split())
@@ -100,12 +101,25 @@ def main():
                 words[w] += 1
     shorts = sum(r["format"] == "short" for r in top)
 
+    faceless, seen = [], set(found)
+    for q in FACELESS:  # trending faceless narrated-story Shorts (any audience; adult themes filtered out)
+        try:
+            r = yt.search().list(part="id", q=q, type="video", videoDuration="short", order="viewCount",
+                                 publishedAfter=since, regionCode="IN", safeSearch="strict", maxResults=25).execute()
+            ids = [it["id"]["videoId"] for it in r.get("items", []) if it["id"]["videoId"] not in seen]
+            seen |= set(ids)
+            faceless += [_row(v, now) for v in _details(yt, ids)]
+        except Exception as e:
+            print(f"::warning::faceless search '{q}' failed: {str(e)[:200]}")
+    faceless = sorted((r for r in faceless if not ADULT.search(r["title"] + " " + " ".join(r["tags"]))),
+                      key=lambda r: -r["views_per_day"])[:15]
+
     ours = sorted((_row(v, now) for v in _details(yt, list(mine)[:100])), key=lambda r: -r["views_per_day"])
 
     data = {"updated": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "trending": top,
             "hot_words": [w for w, _ in words.most_common(25)],
             "shorts_share": round(shorts / max(1, len(top)), 2),
-            "our_best": ours[:10], "our_worst": ours[-5:]}
+            "faceless_stories": faceless, "our_best": ours[:10], "our_worst": ours[-5:]}
     (ROOT / "data" / "trends.json").write_text(json.dumps(data, indent=1, ensure_ascii=False))
 
     md = [f"# Kids' video trends ({now:%d %b %Y})\n",
@@ -117,6 +131,11 @@ def main():
     for i, r in enumerate(top, 1):
         t = r["title"].replace("|", "/")
         md.append(f"| {i} | {r['views_per_day']:,} | {r['seconds'] // 60}:{r['seconds'] % 60:02d} | [{t}]({r['url']}) | {r['channel']} |")
+    md += ["\n## Trending faceless story Shorts (narrated stories, any audience)\n",
+           "Copy the FORMAT (hook line, struggle, turning point, payoff, 30 s), never the story.\n",
+           "| Views/day | Length | Title | Channel |", "|---|---|---|---|"]
+    md += [f"| {r['views_per_day']:,} | {r['seconds']}s | [{r['title'].replace('|', '/')}]({r['url']}) | {r['channel']} |"
+           for r in faceless]
     md += ["\n## Our best videos (views per day)\n", "| Views/day | Views | Title |", "|---|---|---|"]
     md += [f"| {r['views_per_day']:,} | {r['views']:,} | [{r['title'].replace('|', '/')}]({r['url']}) |" for r in ours[:10]]
     md += ["\n## Our weakest recent videos\n"] + [f"- {r['title']} ({r['views']:,} views)" for r in ours[-5:]]

@@ -57,6 +57,17 @@ After the morning episode, also write `clips/<today>/short.json` and `clips/<tod
 * Add `"trend": "<the trend you rode, in a few words>"` at the top level of story.json (and short.json) so we can see later which trends brought views.
 * If TRENDS.md is missing or older than 3 days, just follow the normal rules.
 
+## Mini story Short (evening task): 30-second "small courage" story
+
+A daily narrated story Short in the style of trending faceless story channels (see "Trending faceless story Shorts" in data/TRENDS.md): one hook line, a struggle, a turning point, a warm payoff. Kid heroes and kid-sized problems only (scared to sing, can't ride a cycle yet, lost a race, new at school, afraid of the dark), always with our cast in Masti Nagar. Copy the format, never another channel's story.
+
+* File: `minis/<today>/story.json`, same format as an episode plus `"format": "mini"`. Skip if it already exists. Check it with `python -m kidsvideo.check minis/<today>`.
+* 3–5 scenes, **55–100 words in total** (30–40 seconds). Mostly narrator lines, each with an `"emotion"`; 1–3 short character lines. No intro, outro, learning or popups needed.
+* First line = the hook (a feeling or a problem, said in under 10 words). Last line = the heart line people remember ("Small courage is still courage.").
+* Add `"thumbnail_text"` (the hook, ≤ 4 words, shown on top of the Short), `"hashtags"` (2–3, e.g. "#SmallCourage"), `"cta"` (end line, e.g. "Follow for a new small-courage story!"), and a warm storyteller narrator: `"narrator_gemini": {"voice": "Sulafat", "style": "a warm, gentle storyteller telling a touching, uplifting short story to children, with soft pauses, wonder and a smile in the voice"}`.
+* The Short shows the middle of each scene only: keep characters between x 450 and 1470. Reuse existing scene layers from recent episodes when they fit (copy the whole `layers` object) and use cosy cameras (push_in, drift, still, pull_out) and gentle music (dreamy or gentle).
+* See `minis/2026-12-06/story.json` for a complete example.
+
 ## Story rules (non-negotiable — this is for small children)
 
 - Warm, gentle, safe. Mild problems only (lost toy, rain on picnic day, feeling left out). No violence, weapons, injury, death, scary monsters, bullying that goes unresolved, romance, brand names, real people, or copyrighted/known characters.

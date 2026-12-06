@@ -96,6 +96,14 @@ def validate(story: dict) -> list[str]:
                 errs.append(f"{tag}: unknown speaker '{ln['speaker']}'")
             if ln.get("speaker") and ln["speaker"] not in {p.get("id") for p in sc.get("characters", [])}:
                 errs.append(f"{tag}: speaker '{ln['speaker']}' talks but is not placed in the scene")
+    mini = story.get("format") == "mini"
+    if mini:
+        n = sum(len(ln.get("text", "").split()) for sc in story.get("scenes", []) for ln in sc.get("narration", []))
+        if not 45 <= n <= 115:
+            errs.append(f"mini story has {n} words; keep it 55-100 words (~30-40 seconds)")
+        if not 3 <= len(story.get("scenes", [])) <= 6:
+            errs.append("mini story needs 3-6 scenes")
+        return errs
     if not story.get("learning"):
         errs.append("missing 'learning' (what the episode teaches, e.g. 'counting to 5')")
     if not any(sc.get("popups") for sc in story.get("scenes", [])):
