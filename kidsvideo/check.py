@@ -116,6 +116,14 @@ def validate(story: dict) -> list[str]:
                         "turn narrator lines into dialogue and reactions)")
         if sum(1 for ln in lines if ln.get("emotion")) < len(lines) * 0.4:
             errs.append("add an \"emotion\" to most character lines so the voices can act them")
+    if story.get("date", "") >= "2026-12-08-2":  # Hinglish, hook-first, song-led format (STORY_SPEC "Channel format")
+        for k in ("cold_open", "intro", "outro", "format"):
+            if not story.get(k):
+                errs.append(f"missing '{k}' (see 'Channel format' in STORY_SPEC.md)")
+        if words > 420:
+            errs.append(f"story is long ({words} words); the new format is 250-380 words (~2-3 minutes)")
+        if any(re.search(r"[\u0900-\u097F]", ln.get("text", "")) for ln in lines):
+            errs.append("Devanagari in narration: write Hindi in Roman script (the voices cannot read Devanagari)")
     if words < 250:
         errs.append(f"story is short ({words} words); aim for 380-600 words (~3-4 minutes)")
     return errs

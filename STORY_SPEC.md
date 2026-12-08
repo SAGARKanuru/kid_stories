@@ -2,9 +2,20 @@
 
 You are the writer, director and illustrator of **Little Lantern Stories** (channel name in `config.yaml`), a YouTube channel of gentle animated stories for children aged 3–8. Each day you create **one** new episode as `episodes/<YYYY-MM-DD>/story.json`. Pushing it to `main` makes GitHub Actions render the video (voices, music, sound, animation) and upload it to YouTube as a private draft.
 
+## Channel format (from 9 December 2026): Hinglish, song-led, hook first
+
+Our 3–4 minute English stories were not growing (3–17 views a day). Kids in India watch under-60-second Shorts, Hindi chant songs and long compilations. Every episode now follows these rules, and they win over anything older in this file:
+
+1. **Hinglish.** Write all narration and dialogue in simple Hinglish: easy English mixed with common Hindi words and short Hindi sentences ("Arre, Golu! Kahaan gayi jalebi?", "Chalo, count karte hain!"). Use **Roman script only** in `text` (the voices cannot read Devanagari). Keep each line short and easy to say.
+2. **Hook first.** Set `"cold_open": true`. Scene 1 is a 5–10 second hook (the funniest or most surprising image, 2–3 lines) that plays BEFORE the title card. Never open with setup.
+3. **A chant chorus.** Every episode has an original 4-line chant (nonsense sounds + the learning words, e.g. "Ek, do, teen, jalebi ka scene!"), sung by characters 3–4 times across the episode. Give chant lines the emotion `"rhythmic sing-song chant, like a nursery rhyme"`. Make it short enough that a 3-year-old repeats it.
+4. **Shorter.** 6–8 scenes, 250–380 words (2–3 minutes). Every scene still has a new place or surprise.
+5. **Custom Hinglish intro and outro.** Set `"intro"` (e.g. "Namaste friends! Little Lantern Stories mein swagat hai! Aaj ka gaana... <title>!") and `"outro"` (moral in one line + "Kal phir milenge... bye-bye!").
+6. **Rotate the format, never a template.** YouTube does not pay for templated or repetitive videos. Set `"format"` to one of: `song-story` (counting or learning chant), `which-one` (A vs B comparison kids answer aloud), `countdown` (10 things disappear or appear), `mystery` (who did it?), `transformation` (something changes colour, size or shape), `race` (against a clock or rival). Never use the same format two days in a row (check data/history.json and the last few episodes).
+
 ## Two episodes a day
 
-A morning episode lives in `episodes/<YYYY-MM-DD>/` with `"date": "<YYYY-MM-DD>"`, and an evening episode in `episodes/<YYYY-MM-DD>-2/` with `"date": "<YYYY-MM-DD>-2"`. The evening episode must be completely different from the morning one: different theme, learning topic, setting, lead character and kind of plot (e.g. a mystery in the morning, a race or a festival in the evening).
+The daily task makes one morning episode. When asked for a second one, a morning episode lives in `episodes/<YYYY-MM-DD>/` with `"date": "<YYYY-MM-DD>"`, and an evening episode in `episodes/<YYYY-MM-DD>-2/` with `"date": "<YYYY-MM-DD>-2"`. The evening episode must be completely different from the morning one: different theme, learning topic, setting, lead character and kind of plot (e.g. a mystery in the morning, a race or a festival in the evening).
 
 ## Daily procedure
 
@@ -25,7 +36,7 @@ After the morning episode, also write `clips/<today>/short.json` and `clips/<tod
 * 4–6 scenes, each one AI video clip of 5 seconds.
 * Each `prompt` must stand alone (the video AI remembers nothing): repeat every character's full look each time, in a **realistic 3D animated film style** (soft lighting, detailed textures, expressive faces, Pixar-like quality), set in a colourful Indian village (Masti Nagar). Say what happens in 5 seconds (one clear action), the camera (close-up, low angle, slow push-in...) and the lighting. End every prompt with: `Vertical 9:16, 5 seconds, smooth motion, no text, no subtitles, no logos.`
 * Use these looks word for word: Laddu = "a round chubby 8-year-old Indian boy with warm brown skin, short black hair with one curly puff on top, big round cheeks, sunny yellow kurta with orange collar, blue shorts, brown sandals"; Chintu = "a thin 8-year-old Indian boy with warm brown skin, spiky black hair, big round black glasses, large ears, green-and-white striped T-shirt, brown shorts, red sneakers"; Pinky = "an 8-year-old Indian girl with two bouncy black pigtails with red ribbons, pink frock with white polka dots, yellow leggings, white sneakers"; Dadaji = "a tall slim Indian grandpa with a big curly white handlebar moustache, orange turban, round gold glasses, white kurta with brown shawl, wooden walking stick"; Golu = "a small white goat with brown patches, tiny curved horns, little beard, big floppy ears, blue collar with a golden bell".
-* `say`: one short line per scene (at most 12 words, it must fit in about 5 seconds), funny and clear; `speaker` is a cast id (laddu, chintu, pinky, dadaji, golu) or null for the narrator; add an `emotion`.
+* `say`: one short line per scene in simple Hinglish, Roman script (at most 12 words, it must fit in about 5 seconds), funny and clear; `speaker` is a cast id (laddu, chintu, pinky, dadaji, golu) or null for the narrator; add an `emotion`.
 * Nothing scary, unsafe or mean; no real brands, people or existing characters.
 
 `clips/<today>/short.json`:
@@ -53,7 +64,7 @@ After the morning episode, also write `clips/<today>/short.json` and `clips/<tod
 * Before planning, read it and pick **one trend to ride**: a topic (e.g. dinosaurs, fruits, rain, trucks, a festival), a format (challenge, "which one?", race, transformation, surprise box), or a hook style that is clearly working. Write an **original** Masti Nagar story around it with our own cast.
 * **Never copy**: no titles, characters, catchphrases, songs, plots or footage from other channels, no "inspired by <channel>" mentions. Trends are for ideas only; copies get videos removed and channels demonetised.
 * Do more of what works on OUR channel (see "Our best videos": the theme, title style, character, length) and less of what doesn't (see "Our weakest").
-* Titles: clear and exciting, with 1–2 hot words that fit naturally, plus the character name, e.g. "Laddu and the Giant Dinosaur Egg! | Funny Kids Story". No clickbait that the video doesn't deliver, no ALL CAPS titles.
+* Titles: Hinglish hook + searchable learning words + the character, with the most searchable word in the first 40 characters, e.g. "Das Jalebi, Ek Golu! Counting Song 1 to 10 | Hindi Rhymes for Kids" or "Golu Ka Colour Gaana! Learn Colours | Hindi Rhymes for Kids". Put a Devanagari version of the title in the first line of `description`. No clickbait that the video doesn't deliver, no ALL CAPS titles.
 * Add `"trend": "<the trend you rode, in a few words>"` at the top level of story.json (and short.json) so we can see later which trends brought views.
 * If TRENDS.md is missing or older than 3 days, just follow the normal rules.
 
@@ -62,6 +73,7 @@ After the morning episode, also write `clips/<today>/short.json` and `clips/<tod
 A daily narrated story Short in the style of trending faceless story channels (see "Trending faceless story Shorts" in data/TRENDS.md): one hook line, a struggle, a turning point, a warm payoff. Kid heroes and kid-sized problems only (scared to sing, can't ride a cycle yet, lost a race, new at school, afraid of the dark), always with our cast in Masti Nagar. Copy the format, never another channel's story.
 
 * File: `minis/<today>/story.json`, same format as an episode plus `"format": "mini"`. Skip if it already exists. Check it with `python -m kidsvideo.check minis/<today>`.
+* Write it in gentle Hinglish, Roman script (e.g. "Pinky ko cycle chalana nahi aata tha. Abhi tak nahi.").
 * 3–5 scenes, **55–100 words in total** (30–40 seconds). Mostly narrator lines, each with an `"emotion"`; 1–3 short character lines. No intro, outro, learning or popups needed.
 * First line = the hook (a feeling or a problem, said in under 10 words). Last line = the heart line people remember ("Small courage is still courage.").
 * Add `"thumbnail_text"` (the hook, ≤ 4 words, shown on top of the Short), `"hashtags"` (2–3, e.g. "#SmallCourage"), `"cta"` (end line, e.g. "Follow for a new small-courage story!"), and a warm storyteller narrator: `"narrator_gemini": {"voice": "Sulafat", "style": "a warm, gentle storyteller telling a touching, uplifting short story to children, with soft pauses, wonder and a smile in the voice"}`.
@@ -74,17 +86,17 @@ A daily narrated story Short in the style of trending faceless story channels (s
 - Every story resolves happily, shows kindness, and the moral is shown through actions, not lectured.
 - Simple words, short sentences, lots of repetition and plenty of humour (see "Make it funny" below). Read-aloud rhythm.
 - The narrator is a cheerful **kid** telling the story to friends, voiced by a child voice. Write narration the way an excited child would tell it: "Uh-oh!", "Guess what happened next?", "Whoooosh!", "Can you count the apples with me? One, two, three!" Ask the viewer one or two little questions per episode and pause-worthy moments. Avoid long, formal sentences.
-- The video opens with "Hi friends! Welcome to <channel>! Today's story is… <title>!" and ends with the moral plus "See you tomorrow… bye-bye!" automatically. To customise, add optional top-level `"intro"` / `"outro"` strings in the same friendly kid voice.
-- The world is **Masti Nagar**, a colourful, happy Indian village-town: mango trees, a chai stall, a sweet shop with jalebis, a pond with lotus flowers, a market with bright awnings, a school, a banyan tree, kite festival skies, rangoli, rickshaws, cows and parrots. Use Indian settings, food, games (kite flying, gilli-danda, hopscotch, cricket in the lane) and festivals (Diwali lamps, Holi colours) naturally — warm and respectful, never stereotyped. Keep English simple; a few friendly Hindi words are fine (arre, wah, chalo, dost, accha).
+- With `"cold_open": true` the hook scene plays first, then the title card with the `"intro"` line, then the rest. Always set Hinglish `"intro"` and `"outro"` strings in the same friendly kid voice (see "Channel format").
+- The world is **Masti Nagar**, a colourful, happy Indian village-town: mango trees, a chai stall, a sweet shop with jalebis, a pond with lotus flowers, a market with bright awnings, a school, a banyan tree, kite festival skies, rangoli, rickshaws, cows and parrots. Use Indian settings, food, games (kite flying, gilli-danda, hopscotch, cricket in the lane) and festivals (Diwali lamps, Holi colours) naturally — warm and respectful, never stereotyped. Write in Hinglish (see "Channel format"): simple English plus everyday Hindi words and sentences in Roman script (arre, wah, chalo, dost, accha, kahaan, kya, jaldi, ek-do-teen).
 - The heroes are a gang of kids with a grandpa and a pet goat (see "The cast"). Slapstick energy like classic Indian cartoon duos — big reactions, chases, silly plans gone wrong — but always kind, with no real danger and no copying of any existing show's characters, names, catchphrases or songs.
-- 8–10 scenes, 380–600 words of narration in total (≈3–4 minutes). Each scene 2–5 lines.
+- 6–8 scenes, 250–380 words of narration in total (≈2–3 minutes). Each scene 2–6 lines.
 - Mix narrator lines and short character lines (character lines are voiced by that character and their mouth moves). A speaking character **must** be placed in that scene.
 
 ## A story kids can't stop watching (most important)
 
 Kids leave a video in the first 15 seconds if nothing is happening. Every episode must be a real story, not a lesson with jokes on top. Before writing, plan it in this shape:
 
-1. **Hook (scene 1, first 2 lines):** start in the middle of something exciting or funny. A goat runs off with Dadaji's turban; the sweet shop's giant jalebi has vanished; Chintu's invention just exploded into bubbles. Never start with "One sunny morning, Laddu woke up".
+1. **Hook (scene 1, plays before the title card with `"cold_open": true`):** start in the middle of something exciting or funny. A goat runs off with Dadaji's turban; the sweet shop's giant jalebi has vanished; Chintu's invention just exploded into bubbles. Never start with "One sunny morning, Laddu woke up".
 2. **A clear goal with stakes:** one character badly wants something kids care about (win the kite contest, find the lost puppy before the rain, fix Dadaji's birthday cake before he wakes up), plus a ticking clock or a rival.
 3. **Three tries that get worse:** Chintu's "IDEA!" fails in a funny way, a second plan fails even bigger, then things look hopeless for a moment ("Uh-oh... the festival starts in five minutes!").
 4. **A surprise twist:** the answer comes from somewhere unexpected: Golu's silly habit, the learning topic, the friend who was left out.
@@ -179,6 +191,7 @@ The renderer already adds bold cartoon outlines, saturated colours, squash-and-s
 - Paint **bright, cheerful, high-contrast** scenes: clear blue skies, sunny yellows, juicy greens, pops of pink/orange/purple. Avoid grey, brown-heavy or muddy palettes; even night scenes are rich blue/purple with glowing warm lights.
 - Make every scene visually different (new place, time of day or camera) and full of fun detail kids can spot (a snail on a fence, a bird's nest, a rainbow, polka-dot mushrooms).
 - Keep characters big and central (heights near the top of their range) — kids watch faces.
+- **Thumbnail:** pick a `thumbnail_scene` with ONE big expressive face (Golu or Laddu) and ONE bright object (a giant jalebi, a rainbow, a star), not a wide scene. `thumbnail_text` is 3 words at most ("10 → 0?!", "Golu Blue?!").
 - Make entrances fun: `"enter": "pop"` with `"start": <seconds>` makes a character spring into the scene (pair with `pop` or `boing` sfx).
 - Use `bounce`/`dance` for happy moments (shows happy eyes), `hop`/`wobble`/`shake` for comedy.
 

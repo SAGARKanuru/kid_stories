@@ -123,8 +123,14 @@ def build(folder: Path, cfg: dict) -> Path:
                 a = sound.speak(sc["say"], _voice_for(sc.get("speaker"), cfg), cache, mode, sc.get("emotion", ""))
             except Exception as e:
                 print(f"  warning: voice failed ({str(e)[:150]}); using the backup voice")
-                sound._STATE["force"] = "kokoro"
-                a = sound.speak(sc["say"], _voice_for(sc.get("speaker"), cfg), cache, "kokoro")
+                sound._STATE["gemini_ok"] = False
+                fb = "edge" if sound.edge_available() else "kokoro"
+                sound._STATE["force"] = fb
+                try:
+                    a = sound.speak(sc["say"], _voice_for(sc.get("speaker"), cfg), cache, fb)
+                except Exception:
+                    sound._STATE["force"] = "kokoro"
+                    a = sound.speak(sc["say"], _voice_for(sc.get("speaker"), cfg), cache, "kokoro")
         seg_len = max(d, (len(a) / sound.SR + 0.7) if a is not None else 0)
         seg_len = min(seg_len, float(sc.get("max_seconds", 15)))
         hold = max(0.0, seg_len - d)

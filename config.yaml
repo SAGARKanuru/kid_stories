@@ -3,7 +3,7 @@
 channel_name: "Little Lantern Stories"
 
 story:
-  language: "English"
+  language: "Hinglish"         # simple English + everyday Hindi in Roman script (see STORY_SPEC "Channel format")
   audience: "children aged 3 to 8"
   scenes: [8, 10]                # scenes per episode -> roughly 3-4 minute videos
   themes:                        # the daily task rotates through these
@@ -65,7 +65,7 @@ voice:
   engine: "auto"     # auto = Gemini voices if GEMINI_API_KEY is set, else Microsoft, else the free Kokoro voices
   gemini:            # expressive Google Gemini voice for the narrator (characters: see characters/*.json)
     voice: "Leda"
-    style: "a cheerful 8-year-old Indian girl telling a funny story to her friends, warm, lively and expressive"
+    style: "a cheerful 8-year-old Indian girl telling a funny story to her friends in playful Hinglish (Hindi words with a natural Indian accent), warm, lively and expressive"
   backup:            # free Kokoro voice used when Gemini/Microsoft are unavailable (no pitch tricks: sounds natural)
     voice: "af_heart"
     speed: 0.95

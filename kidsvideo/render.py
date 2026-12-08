@@ -693,7 +693,9 @@ def build_timeline(story, cfg, characters, cache):
     if not mini:
         segs.append({"kind": "intro", "scene": story["scenes"][title_idx], "lines": [intro_line], "lead": 2.2, "tail": 1.4,
                  "min": 6.5, "sfx": [{"at": 0.15, "name": "jingle"}, {"at": 1.4, "name": "pop"}]})
-    for sc in story["scenes"]:
+    for k, sc in enumerate(story["scenes"]):
+        if k == 1 and story.get("cold_open") and segs and segs[0]["kind"] == "intro":
+            segs.append(segs.pop(0))  # hook first: scene 1 plays before the title card
         segs.append({"kind": "scene", "scene": sc, "lines": sc["narration"], "lead": 0.5 if mini else 0.8,
                      "tail": 0.7 if mini else 1.1, "min": 3.0 if mini else 4.0,
                      "sfx": sc.get("sfx", [])})
@@ -996,9 +998,12 @@ def render_episode(ep_dir: Path, workers: int | None = None, preview_only=False)
     try:
         segs, total = build_timeline(story, cfg, characters, work / "tts")
     except sound.EngineFailed as e:
-        print(f"::warning title=Voices::{e} - using the free backup voices for this whole episode")
-        sound._STATE["force"] = "kokoro"
         sound._STATE["gemini_ok"] = False
+        # Prefer the Indian-English Microsoft voices (they read Hinglish well); Kokoro only if those are down too.
+        fb = "edge" if sound.edge_available() else "kokoro"
+        print(f"::warning title=Voices::{e} - using the {'Microsoft' if fb == 'edge' else 'free Kokoro'} backup voices "
+              "for this whole episode")
+        sound._STATE["force"] = None if fb == "edge" else "kokoro"
         segs, total = build_timeline(story, cfg, characters, work / "tts")
     audio = mix_audio(segs, total, cfg, seed, story.get("music", "gentle"))
     sound.write_wav(work / "mix.wav", audio)
