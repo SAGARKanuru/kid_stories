@@ -86,15 +86,18 @@ youtube:
   made_for_kids: true            # required for children's content (COPPA)
   contains_synthetic_media: true # discloses AI-generated story, art and voices
   default_language: "en"
-  shorts: true                   # also upload a vertical YouTube Short (< 60 s) of each episode's funniest part
-  shorts_backfill_per_run: 3     # Shorts made for OLDER episodes each run (newest first) until all have one
+  # CHANNEL RULE: one video and one Short a day. The Short is the episode's own Short; everything else is off.
+  videos_per_day: 1               # at most this many episodes upload per India day (each = video + its own Short)
+  shorts: true                   # the daily Short: a vertical Short (< 60 s) of each episode's funniest part
+  minis: false                   # mini "small courage" story Shorts (minis/): off, to keep one Short a day
+  shorts_backfill_per_run: 0     # Shorts for OLDER episodes: off, to keep one Short a day
   shorts_backfill_from_history: false  # true = also rebuild Shorts for deleted (October) episodes from git history
   playlists: true                # put every video into topic playlists (Learn Counting, Bedtime Stories, ...)
   playlist_adds_per_run: 100     # older videos are added a batch at a time to stay within YouTube's daily limit
   delete_duplicates: false       # true = remove extra copies of this pipeline's episodes only (keeps one); never touches your own uploads
   # Realistic Shorts from clips you make in Dreamina / Google Flow (see clips/README.md)
   realistic:
-    enabled: true
+    enabled: false               # off: one Short a day (the episode's own Short)
     made_for_kids: false        # your choice; the cartoon episodes above stay Made for Kids
     privacy: public
     publish_at: "19:00"         # schedule each one to go public at this India time (one per day); "" = right away

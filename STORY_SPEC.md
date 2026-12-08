@@ -13,22 +13,13 @@ Our 3–4 minute English stories were not growing (3–17 views a day). Kids in 
 5. **Custom Hinglish intro and outro.** Set `"intro"` (e.g. "Namaste friends! Little Lantern Stories mein swagat hai! Aaj ka gaana... <title>!") and `"outro"` (moral in one line + "Kal phir milenge... bye-bye!").
 6. **Rotate the format, never a template.** YouTube does not pay for templated or repetitive videos. Set `"format"` to one of: `song-story` (counting or learning chant), `which-one` (A vs B comparison kids answer aloud), `countdown` (10 things disappear or appear), `mystery` (who did it?), `transformation` (something changes colour, size or shape), `race` (against a clock or rival). Never use the same format two days in a row (check data/history.json and the last few episodes).
 
-## Two episodes a day
+## One video and one Short a day (channel rule)
 
-The daily task makes one morning episode. When asked for a second one, a morning episode lives in `episodes/<YYYY-MM-DD>/` with `"date": "<YYYY-MM-DD>"`, and an evening episode in `episodes/<YYYY-MM-DD>-2/` with `"date": "<YYYY-MM-DD>-2"`. The evening episode must be completely different from the morning one: different theme, learning topic, setting, lead character and kind of plot (e.g. a mystery in the morning, a race or a festival in the evening).
+The channel publishes exactly **one episode video and one Short per day**. The Short is the episode's own Short, cut automatically from its funniest stretch (`short_scene`). Never write a second episode for the same day, a mini story Short or realistic Short prompts unless the owner asks for them. The pipeline enforces this too: `videos_per_day: 1` in config.yaml, with mini stories, realistic Shorts and older-episode Shorts switched off.
 
-## Daily procedure
+Make the episode's Short count: set `short_scene` to the hook scene or the funniest scene, so the Short works as a trailer for the video.
 
-1. Read `config.yaml` (themes, audience), `data/history.json` (what has aired) and the cast in `characters/*.json`.
-2. Pick a theme from `config.yaml` that has not been used in the last ~10 episodes. Write an original story that does not repeat a past title, plot or setting combination.
-3. Write `episodes/<today>/story.json` following the format below. Use today's date in Asia/Kolkata.
-4. Run `python -m kidsvideo.check episodes/<today>` and fix every problem it lists.
-5. **Look at** `episodes/<today>/preview.jpg` and `thumbnail.jpg` (open them with the Read tool). Fix anything that looks wrong: characters floating above the ground or buried in it, characters hidden behind scenery, empty or muddy backgrounds, a prop in the wrong place, clashing colours, scenes that look too similar. Re-run the check until it is clean and looks good.
-6. `git add episodes/<today> characters` then commit `Episode <date>: <title>` and push to `main`.
-
-If an episode for today already exists, do nothing.
-
-## Realistic Short clip plan (morning episode only)
+## Realistic Short clip plan (PAUSED: only when the owner asks)
 
 After the morning episode, also write `clips/<today>/short.json` and `clips/<today>/PROMPTS.md`. The owner pastes the prompts into Dreamina (Seedance 2.0) or Google Flow (Veo) by hand, uploads the clips, and the pipeline (`kidsvideo/clips.py`) adds voices, captions and music and uploads a realistic Short. Skip this if `clips/<today>/short.json` already exists.
 
@@ -55,7 +46,7 @@ After the morning episode, also write `clips/<today>/short.json` and `clips/<tod
 }
 ```
 
-`clips/<today>/PROMPTS.md`: a heading with the title, the line "Make each clip in Dreamina (Seedance 2.0) or Google Flow: 9:16, 5 seconds. Save them as 1.mp4, 2.mp4 ... and upload them into this folder (Add file → Upload files).", then each prompt numbered in its own code block so it is easy to copy on a phone. Commit both files together with the episode.
+`clips/<today>/PROMPTS.md`: a heading with the title, the line "Make each clip in Dreamina (Seedance 2.0) or Google Flow: 9:16, 5 seconds. Save them as 1.mp4, 2.mp4 ... and upload them into this folder (Add file → Upload files).", then each prompt numbered in its own code block so it is easy to copy on a phone. Commit both files together with the episode. (Paused: see "One video and one Short a day".)
 
 ## Ride the trends (read data/TRENDS.md first)
 
@@ -68,7 +59,7 @@ After the morning episode, also write `clips/<today>/short.json` and `clips/<tod
 * Add `"trend": "<the trend you rode, in a few words>"` at the top level of story.json (and short.json) so we can see later which trends brought views.
 * If TRENDS.md is missing or older than 3 days, just follow the normal rules.
 
-## Mini story Short (evening task): 30-second "small courage" story
+## Mini story Short (PAUSED: only when the owner asks): 30-second "small courage" story
 
 A daily narrated story Short in the style of trending faceless story channels (see "Trending faceless story Shorts" in data/TRENDS.md): one hook line, a struggle, a turning point, a warm payoff. Kid heroes and kid-sized problems only (scared to sing, can't ride a cycle yet, lost a race, new at school, afraid of the dark), always with our cast in Masti Nagar. Copy the format, never another channel's story.
 

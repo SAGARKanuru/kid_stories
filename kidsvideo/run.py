@@ -161,6 +161,22 @@ def backfill_shorts(cfg, limit: int) -> int:
     return made
 
 
+def uploads_today() -> int:
+    """Episodes uploaded today (India time), from their upload.json files."""
+    from datetime import datetime, timedelta, timezone
+    ist = timezone(timedelta(hours=5, minutes=30))
+    today = datetime.now(ist).date()
+    n = 0
+    for f in (ROOT / "episodes").glob("*/upload.json"):
+        try:
+            at = json.loads(f.read_text()).get("uploaded_at", "")
+            if at and datetime.fromisoformat(at.replace("Z", "+00:00")).astimezone(ist).date() == today:
+                n += 1
+        except Exception:
+            pass
+    return n
+
+
 def pending_shorts(cfg) -> list:
     """Episodes already on YouTube (since shorts were switched on) that still have no Short."""
     since = str(cfg["youtube"].get("shorts_from", "9999"))
@@ -217,6 +233,13 @@ def main():
 
     cfg = load_config()
     eps = [Path(args.episode)] if args.episode else pending_episodes()[::-1]  # newest first, then the backlog
+    # Channel rule: at most `videos_per_day` episodes (each = 1 video + its own Short) go up per India calendar day.
+    per_day = int(cfg["youtube"].get("videos_per_day", 1))
+    if not args.no_upload and not args.episode:
+        left_today = per_day - uploads_today()
+        if left_today <= 0:
+            print(f"Daily limit reached ({per_day} video a day, India time): new episodes wait for tomorrow's run")
+        args.max = max(0, min(args.max, left_today))
     summary = []
     failed = False
     rendered = 0
@@ -297,13 +320,14 @@ def main():
             raise
         summary.append(f"| {ep.name} | {story['title']} | {meta['duration']:.0f}s | {(info or {}).get('url', 'not uploaded')} |")
     shorts_made = 0
-    if not args.episode:
+    if not args.episode and cfg["youtube"].get("minis", False):
         shorts_made += process_minis(cfg, upload=not args.no_upload)
-    if not args.episode and cfg["youtube"].get("realistic", {}).get("enabled", True):
+    if not args.episode and cfg["youtube"].get("realistic", {}).get("enabled", False):
         from .clips import process as realistic
         shorts_made += realistic(cfg, upload=not args.no_upload)
-    if not args.no_upload and not args.episode and cfg["youtube"].get("shorts"):
-        shorts_made += backfill_shorts(cfg, int(cfg["youtube"].get("shorts_backfill_per_run", 3)))
+    backfill = int(cfg["youtube"].get("shorts_backfill_per_run", 0))
+    if not args.no_upload and not args.episode and cfg["youtube"].get("shorts") and backfill > 0:
+        shorts_made += backfill_shorts(cfg, backfill)
     if not args.no_upload and not args.episode and cfg["youtube"].get("playlists", True):
         from .playlists import sync
         budget = int(cfg["youtube"].get("playlist_adds_per_run", 100))
