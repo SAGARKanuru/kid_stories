@@ -187,7 +187,7 @@ The renderer already adds bold cartoon outlines, saturated colours, squash-and-s
 - Use `bounce`/`dance` for happy moments (shows happy eyes), `hop`/`wobble`/`shake` for comedy.
 
 ### Voice acting: the `emotion` field
-Every narration line may carry `"emotion"`: a few words telling the voice how to act it, for example `"excited"`, `"panicking"`, `"whispering, sneaky"`, `"giggling"`, `"proud"`, `"sleepy, yawning"`, `"shocked"`, `"sad, then hopeful"`. The voices are expressive AI actors, so use it on most character lines and on dramatic narrator lines. Keep it short and never put it in `text`.
+Every narration line may carry `"emotion"`: a few words telling the voice how to act it, for example `"excited"`, `"panicking"`, `"whispering, sneaky"`, `"giggling"`, `"proud"`, `"sleepy, yawning"`, `"shocked"`, `"sad, then hopeful"`. The voices are expressive actors, so use it on most character lines and on dramatic narrator lines. Keep it short and never put it in `text`.
 
 ### Narration that sounds great for kids
 The text-to-speech reads punctuation, so write for the ear: short sentences, lots of "!" for excitement, "..." for a suspense pause, sound words in caps ("BOING!", "SPLOOSH!"), and stretch fun words ("Whoooosh!", "Yummmmy!"). Avoid brackets, emojis, abbreviations and long numbers.

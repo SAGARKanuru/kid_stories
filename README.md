@@ -54,7 +54,7 @@ GitHub → **Actions → Render & upload episode → Run workflow** with episode
 ## Important YouTube rules
 
 - **Private until Google audits your API project.** YouTube locks every video uploaded through the API by an unaudited project to *private*. To be able to publish, submit the free *YouTube API Services audit* (Google Cloud console → YouTube Data API → Quotas → "apply for an audit"; describe it as "uploads my own channel's original animated videos"). Until then, the daily videos collect privately in YouTube Studio.
-- **AI disclosure**: uploads are flagged as containing synthetic media and the description says AI tools were used.
+- **AI disclosure**: the cartoon episodes and their Shorts are fully animated, which YouTube does not require to be labelled as altered or synthetic content, so they carry no AI label (`contains_synthetic_media: false`). The realistic AI-video Shorts (`clips/`) always keep the label.
 - **Monetisation**: YouTube doesn't monetise mass-produced, repetitive content. Keep stories genuinely varied, review them, and consider adding your own touches (intro voice, channel art) if you plan to join the Partner Programme.
 - Made-for-kids videos have comments, notifications bell and personalised ads turned off by YouTube — that's normal.
 

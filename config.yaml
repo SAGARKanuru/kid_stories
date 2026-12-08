@@ -84,7 +84,8 @@ youtube:
   privacy: "public"              # YouTube keeps API uploads private until Google approves the API audit (see README)
   category_id: "1"               # 1 = Film & Animation, 27 = Education
   made_for_kids: true            # required for children's content (COPPA)
-  contains_synthetic_media: true # discloses AI-generated story, art and voices
+  contains_synthetic_media: false # no AI label: fully animated cartoons need no disclosure (YouTube help 14328491).
+                                 # The realistic AI-video Shorts (clips/, now off) always keep their label.
   default_language: "en"
   # CHANNEL RULE: one video and one Short a day. The Short is the episode's own Short; everything else is off.
   videos_per_day: 1               # at most this many episodes upload per India day (each = video + its own Short)

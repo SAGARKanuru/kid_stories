@@ -49,7 +49,6 @@ def build_description(story: dict, cfg: dict) -> str:
         f"🌟 Moral of the story: {story['moral']}\n\n"
         f"A new animated story every day from {cfg['channel_name']} — gentle, original tales for "
         f"{cfg['story']['audience']}.\n\n"
-        "This story, its artwork, music and voices were created with the help of AI tools and reviewed for children.\n\n"
         f"{tags}"
     )[:4900]
 
@@ -152,7 +151,7 @@ def upload_short(ep_dir: Path, story: dict, cfg: dict, full_url: str) -> dict:
                     "defaultAudioLanguage": yt_cfg.get("default_language", "en")},
         "status": {"privacyStatus": yt_cfg.get("privacy", "private"),
                    "selfDeclaredMadeForKids": bool(yt_cfg.get("made_for_kids", True)),
-                   "containsSyntheticMedia": bool(yt_cfg.get("contains_synthetic_media", True))},
+                   "containsSyntheticMedia": bool(yt_cfg.get("contains_synthetic_media", False))},
     }
     media = MediaFileUpload(str(ep_dir / "short.mp4"), mimetype="video/mp4", chunksize=8 * 1024 * 1024, resumable=True)
     req = yt.videos().insert(part="snippet,status", body=body, media_body=media)
@@ -247,7 +246,7 @@ def upload(ep_dir: Path, story: dict, cfg: dict) -> dict:
         "status": {
             "privacyStatus": yt_cfg.get("privacy", "private"),
             "selfDeclaredMadeForKids": bool(yt_cfg.get("made_for_kids", True)),
-            "containsSyntheticMedia": bool(yt_cfg.get("contains_synthetic_media", True)),
+            "containsSyntheticMedia": bool(yt_cfg.get("contains_synthetic_media", False)),
             "embeddable": True,
         },
     }
