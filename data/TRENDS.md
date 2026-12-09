@@ -1,43 +1,43 @@
-# Kids' video trends (08 Dec 2026)
+# Kids' video trends (09 Dec 2026)
 
 Fastest-growing **made-for-kids** videos of the last 7 days in India (views per day). Use them for **ideas only**: topics, hooks, formats and title styles. Never copy a title, character, plot or footage.
 
-**Hot words:** song, learn, baby, abc, cocomelon, songs, funny, nursery, rhymes, for kids, toys, dam, kids songs, nursery rhymes for babies, christmas, hours, kids animation, toddler learning, bluey, colors, pinkfong, family, dudi, dodi, dum
+**Hot words:** song, learn, funny, baby, songs, for kids, abc, bluey, fun, rhymes, toys, colors, motu, patlu, kids songs, peppa, pig, christmas, brand, hours, peppa pig, pepa pig, peppa pig song, pig peppa pig, peppa pig cartoon
 
-**Shorts in the top 30:** 14 of 30
+**Shorts in the top 30:** 13 of 30
 
 | # | Views/day | Length | Title | Channel |
 |---|---|---|---|---|
-| 1 | 5,048,400 | 0:15 | [Hena ki family kitni badi ho gayi 🤗🥰 #funny #short #viralvideo #subscribe](https://youtu.be/GFABvtHDUJQ) | Tiki Hena Vlogs |
-| 2 | 2,705,986 | 0:44 | [Kids Learn Teamwork Makes Every Dream Work #shorts](https://youtu.be/mltzO8mgzSU) | Nikku ke toys |
-| 3 | 946,583 | 6:45 | [Dudi Dudi Dam Dam / Dodi Dodi Dum Dum / Hindi Nursery Rhymes / Kids Dance Song](https://youtu.be/b9pHiaf7C2Q) | Toon Bliss |
-| 4 | 718,333 | 0:18 | [Baa Baa Black Sheep 🐑🎵 / Nursery Rhyme for Kids with Lucas #shorts](https://youtu.be/zAE8VlZ6iNs) | Toddler Learning Videos For Kids - Lucas & Friends |
-| 5 | 700,775 | 184:07 | [Peppa Pig's BEDTIME Video Call to Kylie!🌙 Christmas Around the World 🎁 BRAND NEW Stories / 3 Hours](https://youtu.be/N5VZa_p67Ss) | Peppa Pig - Official Channel |
-| 6 | 695,455 | 0:19 | [चिंटी और शक्कर 🐜🍬 / छोटी चींटी की मज़ेदार सैर / Cartoon Gully](https://youtu.be/ntUQ4UuhJ6Q) | Cartoon Gully |
-| 7 | 665,616 | 0:57 | [Daddy, Where Are You? / Useful Story / Kids Cartoon](https://youtu.be/kwGtefT8Vq4) | Pit & Penny |
-| 8 | 553,473 | 0:19 | [Animals and sounds / Learn Spanish for Kids](https://youtu.be/b15vpztv3Xk) | Learn Spanish for Kids Shorts |
-| 9 | 517,138 | 21:43 | [Olaf's Frozen Adventure ❄️☃️ /  Full Episode / @disneykids](https://youtu.be/jtqKflVPfoQ) | Disney Kids |
-| 10 | 477,883 | 0:25 | [ABC Fruits Song for Kids 🍎🍌 / Learn Fruits & Letter Sounds A to H! 🎵 #Shorts](https://youtu.be/ZfSvTz-Pvik) | Map Kids TV |
-| 11 | 447,979 | 101:31 | [Bluey Jingle Bells SING ALONG + OVER 1 HOUR of Christmas Fun! 🔔 🎄 / Bluey](https://youtu.be/XkwOuvvl0rI) | Bluey - Official Channel |
-| 12 | 446,507 | 0:13 | [Let’s Learn ABCD Together ! ABC with playdoh / ABC Song #cocomelon #toddlerlearning #shorts](https://youtu.be/TEaosmoKk1o) | Hunny Bunny Kids |
-| 13 | 439,235 | 48:56 | [Jasoos Ghasitaram Ka Naya Rahasya / Motu Patlu Cartoons for Kids / Wow Kidz Comedy](https://youtu.be/Ydp5cY3B4Lw) | Wow Kidz Comedy |
-| 14 | 396,737 | 38:39 | [Baby Cow Song Feed & Care New Compilation / Old MacDonald / Baby Cartoon & Kids Songs / Baby Bobo](https://youtu.be/RJS2apapMlA) | Baby Bobo - Kids songs & Cartoons |
-| 15 | 385,801 | 7:39 | [. 🦁 SHERU BHAI – THE POWER OF KINDNESS ❤️ / Emotional Nobody Helped Poor Tommy Until Sheru Bhai 😭](https://youtu.be/8muUmNJeZxU) | Magic Veggie Tales 🥔🍅 |
-| 16 | 363,355 | 0:24 | [طريقه ممتعه للعب و تعليم الاطفال الوان اشهر شخصيات الكرتون 🌈 #funny #shortvideo](https://youtu.be/UwyESn0pluw) | Ahmad.s. Alhaj |
-| 17 | 346,207 | 7:18 | [Jingga Lala Huhu / Baby songs and cartoon music / Funny Hindi Rhymes for Kids / Baby Dance Song](https://youtu.be/t3ToRoQxs0A) | Toon Bliss |
-| 18 | 326,972 | 1:03 | [दादी 🤯 ने पकड़ी आम की चोरी 🥭 / Heart Touching Village Story #Shorts #cartoon #funny #youtubeshorts](https://youtu.be/IaXiIw-x8nI) | Desi Life Stories |
-| 19 | 292,109 | 1:02 | [Ep08 - பெருமழை சாகசம்! ⛈️🌿 Heavy Rain Adventure / Tamil Kids Story #shorts](https://youtu.be/N4VpDNUS-AU) | The Random Story |
-| 20 | 284,126 | 0:14 | [Belajar Berhitung Perkalian 1x1=1 Numbers 123 Kidssong #shorts #anak #kids](https://youtu.be/7YpEasPjEz8) | AbangAdik |
-| 21 | 267,819 | 121:36 | [I Wish It Was Christmas Everyday 🎄 CoComelon Nursery Rhymes & Kids Songs / 2 HOURS / After School](https://youtu.be/WfNzRY8V9Ak) | After School Club |
-| 22 | 234,210 | 37:10 | [Kids Learn Mall Safety Rules and Other Useful Stories](https://youtu.be/p5ttc0BRcro) | Vlad and Niki |
-| 23 | 227,784 | 25:01 | [एक मोटा हाथी घूमने चला / Ek Mota Hathi / Hindi Kids Song / Nursery Rhymes with Cartoon /](https://youtu.be/eqHdS9mozrA) | Cartoon Galaxy Hub |
-| 24 | 201,875 | 242:31 | [Peppa Pig & Suzy Meet Mr Beaver! 🦫 Building a Beaver Dam on Holiday / BRAND NEW Stories / 4 Hours](https://youtu.be/O6LtTUu-cPg) | Peppa Pig - Official Channel |
-| 25 | 191,931 | 0:13 | [Let’s Learn ABCD Together ! ABC with playdoh / ABC Song #cocomelon #toddlerlearning #shorts](https://youtu.be/0K842aa-tws) | Hunny Bunny Kids |
-| 26 | 177,426 | 51:51 | [Dad's Smart Trick Teaches Leo Important Safety Rules About Dangerous Toys! / English Story (A2)](https://youtu.be/D2skNrynEhs) | CA Daily English |
-| 27 | 174,004 | 44:47 | [Baby Higgledy Piggledy My Black Hen Song New Compilation / Old MacDonald / Baby Cartoon & Kids Songs](https://youtu.be/EoKU3Jc4rG8) | Baby Bobo - Kids songs & Cartoons |
-| 28 | 173,612 | 1:06 | [दादी🤯 का आम चोरी 🥭 / Dadi Ka Meetha Pyaar / Hindi Moral Story #Shorts #cartoon #kahani](https://youtu.be/ujD3nHLPojE) | Desi Life Stories |
-| 29 | 169,967 | 15:00 | [🌈Learn Colors with Surprise Eggs / 15 Min / Colors for Kids / Kids Song / Hogi Pinkfong](https://youtu.be/86tXM6hcaSI) | Hogi! Pinkfong - Learn & Play |
-| 30 | 169,009 | 46:17 | [[Best of the Best] Pinkfong & Ninimo Kids Songs / Mysterious Machine & More! / Pinkfong Official](https://youtu.be/60c6giYsFPA) | Baby Shark - Pinkfong Kids’ Songs & Stories |
+| 1 | 2,757,294 | 0:44 | [Kids Learn Teamwork Makes Every Dream Work #shorts](https://youtu.be/mltzO8mgzSU) | Nikku ke toys |
+| 2 | 2,478,232 | 2:09 | [Beauty Salon at Home / Funny Hairstyles, Makeup and Daddy Becomes a Princess / Kids Funny Songs](https://youtu.be/luiIkCtQIVY) | Kids Funny Songs |
+| 3 | 668,221 | 184:07 | [Peppa Pig's BEDTIME Video Call to Kylie!🌙 Christmas Around the World 🎁 BRAND NEW Stories / 3 Hours](https://youtu.be/N5VZa_p67Ss) | Peppa Pig - Official Channel |
+| 4 | 604,327 | 0:19 | [Animals and sounds / Learn Spanish for Kids](https://youtu.be/b15vpztv3Xk) | Learn Spanish for Kids Shorts |
+| 5 | 551,247 | 0:25 | [ABC Fruits Song for Kids 🍎🍌 / Learn Fruits & Letter Sounds A to H! 🎵 #Shorts](https://youtu.be/ZfSvTz-Pvik) | Map Kids TV |
+| 6 | 493,907 | 8:07 | [नानी की भैंसें कौन चुरा रहा था? भूतों का राज़ खोल दिया बच्चों ने! 😱🐃 / Cartoon Animation](https://youtu.be/Vwe-W_zrESc) | khan story world  . 10m |
+| 7 | 492,207 | 21:43 | [Olaf's Frozen Adventure ❄️☃️ /  Full Episode / @disneykids](https://youtu.be/jtqKflVPfoQ) | Disney Kids |
+| 8 | 448,964 | 0:24 | [طريقه ممتعه للعب و تعليم الاطفال الوان اشهر شخصيات الكرتون 🌈 #funny #shortvideo](https://youtu.be/UwyESn0pluw) | Ahmad.s. Alhaj |
+| 9 | 416,411 | 101:31 | [Bluey Jingle Bells SING ALONG + OVER 1 HOUR of Christmas Fun! 🔔 🎄 / Bluey](https://youtu.be/XkwOuvvl0rI) | Bluey - Official Channel |
+| 10 | 360,226 | 38:39 | [Baby Cow Song Feed & Care New Compilation / Old MacDonald / Baby Cartoon & Kids Songs / Baby Bobo](https://youtu.be/RJS2apapMlA) | Baby Bobo - Kids songs & Cartoons |
+| 11 | 343,969 | 7:39 | [. 🦁 SHERU BHAI – THE POWER OF KINDNESS ❤️ / Emotional Nobody Helped Poor Tommy Until Sheru Bhai 😭](https://youtu.be/8muUmNJeZxU) | Magic Veggie Tales 🥔🍅 |
+| 12 | 329,650 | 7:18 | [Jingga Lala Huhu / Baby songs and cartoon music / Funny Hindi Rhymes for Kids / Baby Dance Song](https://youtu.be/t3ToRoQxs0A) | Toon Bliss |
+| 13 | 261,613 | 1:03 | [दादी 🤯 ने पकड़ी आम की चोरी 🥭 / Heart Touching Village Story #Shorts #cartoon #funny #youtubeshorts](https://youtu.be/IaXiIw-x8nI) | Desi Life Stories |
+| 14 | 215,900 | 37:10 | [Kids Learn Mall Safety Rules and Other Useful Stories](https://youtu.be/p5ttc0BRcro) | Vlad and Niki |
+| 15 | 215,222 | 70:33 | [10 Best Stories for Kids / Diana and Roma](https://youtu.be/GIl8az8pkZs) | ✿ Kids Diana Show |
+| 16 | 205,084 | 0:19 | [🚍🚆 Fun Vehicles for Kids / Learn Vehicle Names!](https://youtu.be/ABkpj1U6NA8) | kids panel |
+| 17 | 201,747 | 0:13 | [Let’s Learn ABCD Together ! ABC with playdoh / ABC Song #cocomelon #toddlerlearning #shorts](https://youtu.be/0K842aa-tws) | Hunny Bunny Kids |
+| 18 | 181,087 | 242:31 | [Peppa Pig & Suzy Meet Mr Beaver! 🦫 Building a Beaver Dam on Holiday / BRAND NEW Stories / 4 Hours](https://youtu.be/O6LtTUu-cPg) | Peppa Pig - Official Channel |
+| 19 | 179,066 | 25:01 | [एक मोटा हाथी घूमने चला / Ek Mota Hathi / Hindi Kids Song / Nursery Rhymes with Cartoon /](https://youtu.be/eqHdS9mozrA) | Cartoon Galaxy Hub |
+| 20 | 175,127 | 0:31 | [Count to 10 with Zuzu & Beep! / Counting Song for Kids #shorts](https://youtu.be/9-iH98ileoI) | Zuzu and Beep Cartoons |
+| 21 | 171,442 | 15:00 | [🌈Learn Colors with Surprise Eggs / 15 Min / Colors for Kids / Kids Song / Hogi Pinkfong](https://youtu.be/86tXM6hcaSI) | Hogi! Pinkfong - Learn & Play |
+| 22 | 167,970 | 10:34 | [Motu Patlu Bane Detective / Motu Patlu Hindi Cartoon For Kids / Animated Series](https://youtu.be/JUwRVqLlNkQ) | Wow Kidz Gags |
+| 23 | 165,711 | 0:19 | [चिंटूने गणितात काढले फक्त शून्य! 🤣 आईचं डोकंच फिरवलं / Kids Cartoon Comedy / #shorts #funny](https://youtu.be/s12vnO02YUE) | real kisse |
+| 24 | 152,915 | 51:51 | [Dad's Smart Trick Teaches Leo Important Safety Rules About Dangerous Toys! / English Story (A2)](https://youtu.be/D2skNrynEhs) | CA Daily English |
+| 25 | 145,012 | 1:36 | [Copycat Song / Jump, Spin and Clap Along / Kids Funny Songs](https://youtu.be/f9E3JH5LPCw) | Kids Funny Songs |
+| 26 | 144,975 | 1:06 | [दादी🤯 का आम चोरी 🥭 / Dadi Ka Meetha Pyaar / Hindi Moral Story #Shorts #cartoon #kahani](https://youtu.be/ujD3nHLPojE) | Desi Life Stories |
+| 27 | 142,727 | 1:03 | [🥭 दादी 🤯का आम का पेड़ / Naughty Kids & Dadi's Mango Tree / #shorts #youtubeshorts #cartoon #viral](https://youtu.be/MrOQnVBQsiM) | Desi Life Stories |
+| 28 | 134,675 | 10:50 | [John Ke Naye Chal / Motu Patlu Hindi Cartoon For Kids / Animated Series](https://youtu.be/o-woOHhys7M) | Wow Kidz Gags |
+| 29 | 122,702 | 12:37 | [hindi cartoon story/90s cartoon story/family comedy cartoon/hindi kahani ](https://youtu.be/IwgiCcmqF8M) | Kahani hi kahaniya |
+| 30 | 116,056 | 25:01 | [एक मोटा हाथी घूमने चला  Ek Mota Hathi  Hindi Kids Song  Nursery Rhymes with Cartoon](https://youtu.be/UpxVx1RuKXA) | Bholu Ki Duniya |
 
 ## Trending faceless story Shorts (narrated stories, any audience)
 
@@ -45,41 +45,41 @@ Copy the FORMAT (hook line, struggle, turning point, payoff, 30 s), never the st
 
 | Views/day | Length | Title | Channel |
 |---|---|---|---|
-| 1,208,358 | 24s | [Sonic Broke Gugu Gaga's Favorite Toy! 😢💔 / Emotional Baby Story#shorts #viralshorts #viralvideo](https://youtu.be/CSIzvE60cBQ) | ClutchX |
-| 614,439 | 180s | [Jab Bhai,Behan Ki Khamoshi Ke Peeche Ka Dard Samjha Bhai#emotionalstory#viralvideo#shorts#shortsfeed](https://youtu.be/XN4Uc88Ai_w) | Ayesha Anwaar Stories  |
-| 567,564 | 60s | [No Matter How Far She Goes, She’ll Always Be His Little Sister ❤️ / Brother-Sister Story #shorts](https://youtu.be/9RCsiILuGpM) | yaadonkichaupal |
-| 416,773 | 172s | [pyar Hai Kya Dhokha 😱❤️ #shorts #emotionalstory #pakistanidrama](https://youtu.be/fpO8ZWq-BZk) | Tabassum Khanam |
-| 398,351 | 130s | [Sabsi vala ka pyaar 🥹 #emotional #story #shorts #ytshorts](https://youtu.be/7-QsETHg9EI) | Indianstudio10 |
-| 366,438 | 28s | [#shorts #diy #art #puzzle #papercraft #handmade #bestfriends #love #EmotionalStory #story  #friends](https://youtu.be/RVCTXN9CSNI) | Mina Art  |
-| 353,134 | 180s | [₹50,000 Ke Liye Gareeb Ayan Ko Phansaya! 😱 / Islamic Story #shorts](https://youtu.be/Sj0XdJWHGQk) | Omar Voice |
-| 348,691 | 178s | [मासूम बेटी से छिन गया मां का साया 💔 ~ #EmotionalStory #ExplainedInHindi #Shorts #ChineseDrama](https://youtu.be/5IcP-CR0lyM) | Cinefy Explain |
-| 246,032 | 153s | [जिस बेटी को मनहूस कहकर घर से निकाला, उसी ने बचाई पिता की जान! 😭💔 / Emotional Story #shorts](https://youtu.be/MHQg-ZDmnbg) | Yuvraj Story Man |
-| 227,293 | 34s | [ماں کا پیار پارٹ 3#maa_ka_pyar#viralvideo#shorts#trending#emotionalstory#part3](https://youtu.be/cJ0kwkdZtes) | Al Quran cream |
-| 221,307 | 63s | [Mere Superman bhai ki Heropanti ❤️😍 #brothersister #love #emotional #concept #story #shorts #funny](https://youtu.be/a-8-CsymWOM) | Vlogger Ayaan Family |
-| 197,896 | 140s | [School Ke Chaprasi Ka Aisa Samman Hua Ki Pura School Khada Ho Gaya! 😭❤️ #shorts #emotionalstory](https://youtu.be/vPYh6oi-ieg) | AI KAHANI VERSE |
-| 188,575 | 61s | [Trunkless Baby Elephant Cries After Remembering His Mother 😢🐘 #ElephantRescue #AnimalStory #Shorts](https://youtu.be/TMaA-9NDmm8) | YT AMAN |
-| 142,903 | 123s | [दादी खाई में गिर गईं फिर गुड़िया ने दिखाई हिम्मत / Hindi Story #shorts](https://youtu.be/pjIhKTyXlfA) | Nanhi Si Nagri Tales |
-| 140,991 | 163s | [बाप के दोस्त भी बाप जैसे ❤️। Emotional Hindi Moral Story #Shorts](https://youtu.be/FWP0RY2G6ys) | Official Salman Mukhi  |
+| 1,781,972 | 55s | [Kidnapper khud kidnap ho gya 😱🥺// #shorts #kahani #story #ytshorts #emotional](https://youtu.be/Z2CvUUPricg) | Ansh Verma Vlog |
+| 1,343,832 | 54s | [Main haar nahi manungi❤️ #minivlog #vlog #emotional #emotionalstory #shorts #shortvideo #shortsfeed](https://youtu.be/54-vlvfubp4) | Sittu Vlogs  |
+| 1,266,182 | 59s | [Mummy ne baccho ko laddu nhi diya 😱🥺 //#kahani #story #ytshorts #emotional #shorts #motivational #yt](https://youtu.be/CRdOW7mu7hU) | Manno Verma shorts |
+| 690,573 | 24s | [Sonic Broke Gugu Gaga's Favorite Toy! 😢💔 / Emotional Baby Story#shorts #viralshorts #viralvideo](https://youtu.be/CSIzvE60cBQ) | ClutchX |
+| 535,698 | 172s | [A Poor Sister Asked Her Brother for Her Rights / Emotional Islamic Story 💔](https://youtu.be/9iEyGLUG-64) | Muhammad Sohail Raza Qadri Official |
+| 530,982 | 180s | [Jab Bhai,Behan Ki Khamoshi Ke Peeche Ka Dard Samjha Bhai#emotionalstory#viralvideo#shorts#shortsfeed](https://youtu.be/XN4Uc88Ai_w) | Ayesha Anwaar Stories  |
+| 523,243 | 55s | [PAST LIFE 🤗 #shorts #part2](https://youtu.be/2Rms6uqZJes) | Shefali (Shef) |
+| 438,751 | 31s | [She Abandoned Him… But He Became Someone's Hero 🥺🐾 #shorts #diy #dog](https://youtu.be/hjHOFRNu3Xg) | PaperFlip Stories |
+| 325,461 | 130s | [Sabsi vala ka pyaar 🥹 #emotional #story #shorts #ytshorts](https://youtu.be/7-QsETHg9EI) | Indianstudio10 |
+| 298,168 | 28s | [#shorts #diy #art #puzzle #papercraft #handmade #bestfriends #love #EmotionalStory #story  #friends](https://youtu.be/RVCTXN9CSNI) | Mina Art  |
+| 296,710 | 36s | [She Never Wanted a Sister… Until This Happened 🥺💕 #shorts #diy #sisters](https://youtu.be/z0pxloB55C0) | PaperFlip Stories |
+| 279,367 | 178s | [मासूम बेटी से छिन गया मां का साया 💔 ~ #EmotionalStory #ExplainedInHindi #Shorts #ChineseDrama](https://youtu.be/5IcP-CR0lyM) | Cinefy Explain |
+| 252,377 | 179s | [Private Hospital ki sachai ayi samne / Sushant Maggu #drama #status #story #emotional](https://youtu.be/s7NOc70O-U4) | Sushant Maggu Shorts |
+| 242,712 | 143s | [जब पैसों के आगे रिश्ते हार गए!💔😢.#shorts #viral #Lession #2danimation #selfhub .](https://youtu.be/sRJVdNMaKcA) | Self Hub |
+| 206,951 | 61s | [Trunkless Baby Elephant Cries After Remembering His Mother 😢🐘 #ElephantRescue #AnimalStory #Shorts](https://youtu.be/TMaA-9NDmm8) | YT AMAN |
 
 ## Our best videos (views per day)
 
 | Views/day | Views | Title |
 |---|---|---|
-| 13 | 4 | [Laddu's Funny Animal Feast! / What Animals Eat](https://youtu.be/1y7oDaGmi4s) |
-| 7 | 14 | [A shy night-shift janitor who practiced speeches into bathroom tiles turned a bruise on his pride in](https://youtu.be/9eFgswTs1i8) |
-| 6 | 22 | [Chintu and the Chatterbox Tota / How Plants Grow](https://youtu.be/4hKdoPGNXNQ) |
-| 4 | 13 | [Laddu vs the Jalebi Ants! / Learn Counting 1 to 5](https://youtu.be/v1f9FX0dOB8) |
-| 4 | 5 | [Laddu's Season Dance Dhamaka! / Learn the Four Seasons](https://youtu.be/pXosQdUz200) |
-| 4 | 5 | [Snowball Dance Party! #Shorts](https://youtu.be/oF2NhLBL5DI) |
-| 4 | 7 | [6 December 2026](https://youtu.be/DWaPoolMx4k) |
-| 3 | 7 | [Laddu and the Giant Vacuum! / Learn the Five Senses](https://youtu.be/6HmQKIzoA1Y) |
-| 3 | 6 | [6 December 2026](https://youtu.be/HTwZw7EIBEY) |
+| 8 | 6 | [Kahaan Gayi?! #Shorts](https://youtu.be/qPZ7Q3m-9n8) |
+| 7 | 2 | [Fruit Ya Sabzi? #Shorts](https://youtu.be/UtG_JPZL3pM) |
+| 5 | 22 | [Chintu and the Chatterbox Tota / How Plants Grow](https://youtu.be/4hKdoPGNXNQ) |
+| 5 | 14 | [A shy night-shift janitor who practiced speeches into bathroom tiles turned a bruise on his pride in](https://youtu.be/9eFgswTs1i8) |
+| 3 | 4 | [Laddu's Funny Animal Feast! / What Animals Eat](https://youtu.be/1y7oDaGmi4s) |
+| 3 | 13 | [Laddu vs the Jalebi Ants! / Learn Counting 1 to 5](https://youtu.be/v1f9FX0dOB8) |
 | 3 | 29 | [Laddu, Chintu and the Glug-Glug Boat](https://youtu.be/2Av3nfLFr1E) |
+| 3 | 4 | [Can't Ride Yet... #Shorts](https://youtu.be/PpCR1nUi5_I) |
+| 2 | 7 | [Laddu and the Giant Vacuum! / Learn the Five Senses](https://youtu.be/6HmQKIzoA1Y) |
+| 2 | 6 | [6 December 2026](https://youtu.be/HTwZw7EIBEY) |
 
 ## Our weakest recent videos
 
-- Grow, Seed, GROW! #Shorts (2 views)
-- Laddu, Chintu and the Too-Small Hole (3 views)
-- Pip and Hazel's I Spy Hello (21 views)
-- Pip and the Silly Shape Cookies (0 views)
-- Tumble and the Sneezy Sunflower Seed (2 views)
+- Laddu and Chintu, the Bug Detectives! (3 views)
+- Pip and the Sleepy Chrysalis (3 views)
+- Three Friends, One Umbrella! #Shorts (2 views)
+- Tumble and the Huffy-Puffy Balloon (1 views)
+- Pip's Rainbow Tangle! #Shorts (2 views)
