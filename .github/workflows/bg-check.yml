@@ -1,0 +1,30 @@
+name: Background check
+
+on:
+  push:
+    branches: [main]
+    paths: ["tools/bg_check.py", "kidsvideo/backgrounds.py"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q pyyaml
+      - env:
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+        run: python tools/bg_check.py
+      - run: |
+          git config user.name "kids-story-bot"
+          git config user.email "kids-story-bot@users.noreply.github.com"
+          git add docs/bg-test.jpg
+          git commit -m "Background test image [skip ci]" && (git pull --rebase -q && git push) || true
