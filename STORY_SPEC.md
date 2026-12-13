@@ -2,7 +2,19 @@
 
 You are the writer, director and illustrator of **Little Lantern Stories** (channel name in `config.yaml`), a YouTube channel of gentle animated stories for children aged 3–8. Each day you create **one** new episode as `episodes/<YYYY-MM-DD>/story.json`. Pushing it to `main` makes GitHub Actions render the video (voices, music, sound, animation) and upload it to YouTube as a private draft.
 
-## Channel format (from 9 December 2026): Hinglish, song-led, hook first
+## Hindi Shorts-first (from 14 December 2026) — wins over everything below
+
+Views stayed at ~2 a day per video. Trending Indian kids' videos are Hindi Shorts of 15–50 seconds with one idea each, so:
+
+* **Language: Hindi in Devanagari** for every spoken line, caption and on-screen text (`"text": "अरे! ये डिब्बा हिल क्यों रहा है?"`). Simple words a 3–6 year old knows; short sentences (max ~10 words per line). YouTube `title` in Roman Hindi with 1–2 emoji so it is searchable, e.g. `"Dabbe Mein Kaun Hai? 👀📦 Golu Ki Shararat #shorts"`. `thumbnail_text` (big text at the top of the Short) in Devanagari, max 5 words, no emoji.
+* **3 standalone Shorts every day** in `minis/<date>-1`, `minis/<date>-2`, `minis/<date>-3` (written automatically by the Claude API in GitHub Actions, see tools/write_shorts.py). A **long episode only on Monday, Wednesday and Friday** in `episodes/<date>` (also in Hindi Devanagari now).
+* **The daily mix:** `-1` = toddler learning (2–5): guess who / animal sounds, colours, shapes, counting, big-small, healthy vs junk food, good habits. `-2` = funny gag (5–10): one clear joke with a setup, a surprise and a big laugh, usually Golu or Laddu. `-3` = moral mini story (5–10): "small courage", sharing, honesty, kindness, with a heart line at the end. Never the same idea twice; check earlier `minis/` titles.
+* **Short format (`"format": "short"`):** 2–4 scenes, 25–80 words, 15–40 seconds. Line 1 is the hook (a question or a surprise, under 1.5 s to say). End with a payoff that makes kids replay it, plus `"cta"` (Devanagari, e.g. "कल फिर मिलेंगे! सब्सक्राइब करो!"). For learning Shorts ask the viewer a question with `"pause": 1.5–2.5` before the answer, and show the answer with a popup.
+* **Full-screen picture:** Shorts are cut from the middle of the frame. Keep every character between **x 690 and 1230** (one character: x ≈ 960; two: x ≈ 820 and 1100), heights 380–460 (Golu 230–260), feet y 940–960.
+* **AI-painted backgrounds:** every scene gets `"background"`: an English description of the place only (no people or animals), e.g. "a sunny Indian village courtyard with a mango tree, a blue painted house and flower pots". Same place in consecutive scenes = same description (it is reused). Optional `layers.mid` may add 1–2 simple SVG props the story needs (a cardboard box, a ball, fruits) centred between x 700 and 1220 above y 940; no ground, no sky in it.
+* Long episodes: also add `"background"` to every scene; SVG `layers` become optional (used if the painting is unavailable).
+
+## Channel format (9–13 December 2026, replaced by "Hindi Shorts-first" above for language and schedule)
 
 Our 3–4 minute English stories were not growing (3–17 views a day). Kids in India watch under-60-second Shorts, Hindi chant songs and long compilations. Every episode now follows these rules, and they win over anything older in this file:
 
@@ -13,7 +25,7 @@ Our 3–4 minute English stories were not growing (3–17 views a day). Kids in 
 5. **Custom Hinglish intro and outro.** Set `"intro"` (e.g. "Namaste friends! Little Lantern Stories mein swagat hai! Aaj ka gaana... <title>!") and `"outro"` (moral in one line + "Kal phir milenge... bye-bye!").
 6. **Rotate the format, never a template.** YouTube does not pay for templated or repetitive videos. Set `"format"` to one of: `song-story` (counting or learning chant), `which-one` (A vs B comparison kids answer aloud), `countdown` (10 things disappear or appear), `mystery` (who did it?), `transformation` (something changes colour, size or shape), `race` (against a clock or rival). Never use the same format two days in a row (check data/history.json and the last few episodes).
 
-## One video and one Short a day (channel rule)
+## One video and one Short a day (old rule, replaced by "Hindi Shorts-first")
 
 The channel publishes exactly **one episode video and one Short per day**. The Short is the episode's own Short, cut automatically from its funniest stretch (`short_scene`). Never write a second episode for the same day, a mini story Short or realistic Short prompts unless the owner asks for them. The pipeline enforces this too: `videos_per_day: 1` in config.yaml, with mini stories, realistic Shorts and older-episode Shorts switched off.
 

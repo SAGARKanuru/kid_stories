@@ -23,7 +23,8 @@ PARTS = ["body", "head", "eyes_open", "eyes_closed", "mouth_closed", "mouth_open
 
 def validate(story: dict) -> list[str]:
     errs = []
-    for k in ("title", "moral", "description", "tags", "scenes"):
+    short = story.get("format") in ("mini", "short")
+    for k in ("title", "description", "tags", "scenes") + (() if short else ("moral",)):
         if not story.get(k):
             errs.append(f"missing '{k}'")
     if len(story.get("title", "")) > 90:
@@ -43,8 +44,8 @@ def validate(story: dict) -> list[str]:
     words = 0
     for i, sc in enumerate(story.get("scenes", [])):
         tag = f"scene {i + 1}"
-        if not sc.get("layers", {}).get("sky"):
-            errs.append(f"{tag}: layers.sky is required")
+        if not sc.get("layers", {}).get("sky") and not sc.get("background"):
+            errs.append(f"{tag}: needs a \"background\" description (or layers.sky)")
         for name, svg in sc.get("layers", {}).items():
             if name not in ("sky", "mid", "fore"):
                 errs.append(f"{tag}: unknown layer '{name}'")
@@ -96,13 +97,25 @@ def validate(story: dict) -> list[str]:
                 errs.append(f"{tag}: unknown speaker '{ln['speaker']}'")
             if ln.get("speaker") and ln["speaker"] not in {p.get("id") for p in sc.get("characters", [])}:
                 errs.append(f"{tag}: speaker '{ln['speaker']}' talks but is not placed in the scene")
-    mini = story.get("format") == "mini"
+    mini = story.get("format") in ("mini", "short")
     if mini:
         n = sum(len(ln.get("text", "").split()) for sc in story.get("scenes", []) for ln in sc.get("narration", []))
-        if not 45 <= n <= 115:
-            errs.append(f"mini story has {n} words; keep it 55-100 words (~30-40 seconds)")
-        if not 3 <= len(story.get("scenes", [])) <= 6:
-            errs.append("mini story needs 3-6 scenes")
+        if not 22 <= n <= 110:
+            errs.append(f"Short has {n} words; keep it 30-90 words (~20-40 seconds)")
+        if not 2 <= len(story.get("scenes", [])) <= 6:
+            errs.append("a Short needs 2-6 scenes")
+        if story.get("date", "") >= "2026-12-14":
+            for i, sc in enumerate(story.get("scenes", [])):
+                if not sc.get("background"):
+                    errs.append(f"scene {i + 1}: add a \"background\" description (AI-painted background)")
+                for pl in sc.get("characters", []):
+                    xs = [pl.get("x", 960)] + ([pl["to_x"]] if "to_x" in pl else [])
+                    if any(not 690 <= x <= 1230 for x in xs):
+                        errs.append(f"scene {i + 1}: {pl.get('id')} at x={xs} is outside the Short's picture "
+                                    "(keep x between 690 and 1230)")
+                for ln in sc.get("narration", []):
+                    if not re.search(r"[\u0900-\u097F]", ln.get("text", "")):
+                        errs.append(f"scene {i + 1}: write the line in Hindi (Devanagari): {ln.get('text', '')[:40]}")
         return errs
     if not story.get("learning"):
         errs.append("missing 'learning' (what the episode teaches, e.g. 'counting to 5')")
@@ -122,8 +135,11 @@ def validate(story: dict) -> list[str]:
                 errs.append(f"missing '{k}' (see 'Channel format' in STORY_SPEC.md)")
         if words > 420:
             errs.append(f"story is long ({words} words); the new format is 250-380 words (~2-3 minutes)")
-        if any(re.search(r"[\u0900-\u097F]", ln.get("text", "")) for ln in lines):
+        if story.get("date", "") < "2026-12-14" and any(re.search(r"[\u0900-\u097F]", ln.get("text", "")) for ln in lines):
             errs.append("Devanagari in narration: write Hindi in Roman script (the voices cannot read Devanagari)")
+        if story.get("date", "") >= "2026-12-14" and any(not re.search(r"[\u0900-\u097F]", ln.get("text", ""))
+                                                       for ln in lines):
+            errs.append("write every line in Hindi (Devanagari script) - see 'Hindi Shorts-first' in STORY_SPEC.md")
     if words < 250:
         errs.append(f"story is short ({words} words); aim for 380-600 words (~3-4 minutes)")
     return errs

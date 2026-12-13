@@ -1,6 +1,7 @@
 """Voices (edge-tts), original music, ambience and sound effects — all generated, nothing licensed."""
 import asyncio
 import hashlib
+import re
 import os
 import subprocess
 import tempfile
@@ -103,12 +104,17 @@ def tts(text: str, voice: str, rate: str = "+0%", pitch: str = "+0Hz", cache: Pa
 # Microsoft's free voice service (edge-tts) sometimes blocks connections for days. When it does, we switch the
 # WHOLE episode to Kokoro, a small open-source neural voice model that runs on the GitHub machine itself.
 _STATE = {"engine": None, "kokoro": {}}
+_DEVANAGARI = re.compile(r"[\u0900-\u097F]")
+
+
+def is_hindi(text: str) -> bool:
+    return bool(_DEVANAGARI.search(text or ""))
 KOKORO_SR = 24000
 
 
 def _kokoro(text: str, voice: str, speed: float) -> np.ndarray:
     from kokoro import KPipeline  # heavy import, only when needed
-    lang = "b" if voice.startswith("b") else "a"
+    lang = voice[0] if voice[:1] in ("a", "b", "h") else "a"
     pipes = _STATE["kokoro"]
     if lang not in pipes:
         pipes[lang] = KPipeline(lang_code=lang, repo_id="hexgrad/Kokoro-82M")
@@ -166,7 +172,10 @@ def _gemini(text: str, g: dict, emotion: str = "") -> np.ndarray:
     direction = g.get("style", "a friendly storyteller")
     if emotion:
         direction += f", feeling {emotion}"
-    prompt = f"Read the line below aloud, acting it naturally as {direction}. Speak clearly for young children.\n\n{text}"
+    lang = ("Speak it in natural, everyday Hindi with an Indian accent, the way Indian kids' cartoons sound. "
+            if is_hindi(text) else "")
+    prompt = (f"Read the line below aloud, acting it naturally as {direction}. {lang}"
+              f"Speak clearly for young children.\n\n{text}")
     last = None
     for model in [g.get("model")] * bool(g.get("model")) + GEMINI_TTS_MODELS:
         for attempt in range(6):
@@ -240,7 +249,10 @@ def speak(text: str, v: dict, cache: Path, mode: str = "auto", emotion: str = ""
         a = decode(wav)
     else:
         Path(cache).mkdir(parents=True, exist_ok=True)
-        a = _kokoro(text, backup.get("voice", "af_heart"), backup.get("speed", 0.95))
+        kv = backup.get("voice", "af_heart")
+        if is_hindi(text) and not kv.startswith("h"):
+            kv = backup.get("hindi") or ("hf_alpha" if kv[1:2] == "f" else "hm_omega")
+        a = _kokoro(text, kv, backup.get("speed", 0.95))
         write_wav(wav, a)
     return voice_fx(a, float(backup.get("shift", 0)))
 
@@ -252,7 +264,7 @@ def _espeak(text, pitch, wav):
         p = max(0, min(99, 50 + int(pitch.replace("Hz", "").replace("+", "")) // 2))
     except ValueError:
         pass
-    subprocess.run(["espeak-ng", "-v", "en-us", "-s", "150", "-p", str(p), "-w", str(wav), text], check=True)
+    subprocess.run(["espeak-ng", "-v", "hi" if is_hindi(text) else "en-us", "-s", "150", "-p", str(p), "-w", str(wav), text], check=True)
     return decode(wav) * 0.9
 
 

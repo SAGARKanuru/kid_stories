@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
     paths: ["episodes/**/story.json", "clips/**", "minis/**/story.json", "kidsvideo/**", "config.yaml", "requirements.txt"]
+  schedule:
+    - cron: "41 22 * * *"   # 04:11 India time: write today's 3 Hindi Shorts with the Claude API, render, upload
   workflow_dispatch:
     inputs:
       episode:
@@ -36,7 +38,7 @@ jobs:
           cache: pip
 
       - name: Install ffmpeg, Cairo and espeak-ng
-        run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg libcairo2 espeak-ng
+        run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg libcairo2 espeak-ng libraqm0 libfribidi0 libharfbuzz0b
 
       - name: Cache backup voice model
         uses: actions/cache@v4
@@ -49,8 +51,24 @@ jobs:
           pip install torch --index-url https://download.pytorch.org/whl/cpu
           pip install -r requirements.txt
 
+      - name: Write today's Hindi Shorts (Claude API)
+        continue-on-error: true
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          python tools/write_shorts.py
+          git config user.name "kids-story-bot"
+          git config user.email "kids-story-bot@users.noreply.github.com"
+          git add minis/*/story.json 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "Write today's Hindi Shorts [skip ci]"
+            for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
+          fi
+
       - name: Render (and upload)
         env:
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}

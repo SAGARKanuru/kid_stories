@@ -16,3 +16,4 @@ minis/*/build/
 minis/*/video.mp4
 minis/*/short.mp4
 minis/*/render.json
+.bgcache/

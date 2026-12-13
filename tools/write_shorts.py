@@ -1,0 +1,162 @@
+"""Write today's 3 Hindi Shorts with the Claude API (needs the ANTHROPIC_API_KEY secret).
+
+Creates minis/<date>-1 (toddler learning), -2 (funny gag), -3 (moral mini story), each a story.json that
+kidsvideo.run renders and uploads. Skips any that already exist.
+
+    python tools/write_shorts.py            # today (India date)
+    python tools/write_shorts.py 2026-12-14
+"""
+import json
+import os
+import re
+import sys
+import urllib.error
+import urllib.request
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import yaml  # noqa: E402
+
+from kidsvideo import ROOT  # noqa: E402
+from kidsvideo.check import validate  # noqa: E402
+
+KINDS = {1: "toddler learning (ages 2-5): guess who / animal sounds, colours, shapes, counting, big-small, "
+            "healthy vs junk food or a good habit - ask the viewer a question, pause, then reveal the answer with a popup",
+         2: "funny gag (ages 5-10): one clear joke - setup, surprise, big laugh - usually Golu the goat or Laddu",
+         3: "moral mini story (ages 5-10): small courage, sharing, honesty or kindness, ending with a warm heart line"}
+
+EXAMPLE = {
+    "date": "2026-12-14-1", "format": "short", "short_type": "guess-who",
+    "title": "Dabbe Mein Kaun Hai? 👀📦 Golu Ki Shararat #shorts",
+    "thumbnail_text": "डिब्बे में कौन है?",
+    "description": "Laddu ko mila ek hilta-dulta dabba! Andar kaun hai? Bachcho, aap batao!",
+    "moral": "", "tags": ["hindi kahani", "kids learning", "animal sounds", "bacchon ki kahani", "hindi cartoon"],
+    "hashtags": ["#HindiKahani", "#AnimalSounds"], "music": "playful",
+    "cta": "कल नई पहेली! सब्सक्राइब करो!",
+    "narrator_gemini": {"voice": "Leda", "style": "a warm, cheerful Indian storyteller didi talking to small children"},
+    "scenes": [
+        {"time_of_day": "day", "camera": "push_in", "ambience": "birds", "particles": "none", "transition": "fade",
+         "background": "a sunny Indian village courtyard with a mango tree, a blue painted house and flower pots",
+         "layers": {"mid": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><rect x=\"1040\" y=\"830\" width=\"170\" height=\"130\" rx=\"10\" fill=\"#C98B4B\"/><path d=\"M1040 830 L1125 790 L1210 830Z\" fill=\"#E0A764\"/></svg>"},
+         "characters": [{"id": "laddu", "x": 850, "y": 955, "height": 430, "facing": "right", "action": "bounce"}],
+         "sfx": [{"at": "line:0", "name": "knock"}],
+         "narration": [
+             {"speaker": "laddu", "emotion": "surprised", "text": "अरे! ये डिब्बा हिल क्यों रहा है?"},
+             {"emotion": "playful, curious", "text": "बताओ बच्चों, अंदर कौन है?", "pause": 2.0}],
+         "popups": [{"at": "line:1", "text": "?", "sub": "कौन है?", "shape": "none", "color": "#E8414E"}]},
+        {"time_of_day": "day", "camera": "drift", "ambience": "birds", "particles": "confetti", "transition": "circleopen",
+         "background": "a sunny Indian village courtyard with a mango tree, a blue painted house and flower pots",
+         "characters": [{"id": "laddu", "x": 820, "y": 955, "height": 430, "facing": "right", "action": "laugh"},
+                        {"id": "golu", "x": 1110, "y": 955, "height": 250, "facing": "left", "action": "hop", "enter": "pop"}],
+         "sfx": [{"at": "line:0", "name": "pop"}, {"at": "line:1", "name": "bleat"}],
+         "narration": [
+             {"emotion": "excited reveal", "text": "टन टना! ये तो गोलू है!"},
+             {"speaker": "golu", "emotion": "happy", "text": "में-में-में!"},
+             {"speaker": "laddu", "emotion": "laughing", "text": "बकरी कहती है में-में! शाबाश!"}],
+         "popups": [{"at": "line:1", "text": "में-में", "sub": "बकरी", "shape": "none", "color": "#3BA55C"}]}]}
+
+
+def _section(text, title):
+    m = re.search(rf"^## {re.escape(title)}.*?(?=^## |\Z)", text, re.S | re.M)
+    return m.group(0) if m else ""
+
+
+def _context(date: str) -> str:
+    spec = (ROOT / "STORY_SPEC.md").read_text()
+    parts = [_section(spec, "Hindi Shorts-first"), _section(spec, "Story rules"),
+             _section(spec, "Character placement") or "", _section(spec, "The cast")]
+    trends = ROOT / "data" / "TRENDS.md"
+    tr = trends.read_text()[:6000] if trends.exists() else ""
+    recent = []
+    for p in sorted((ROOT / "minis").glob("*/story.json"))[-45:]:
+        try:
+            recent.append(json.loads(p.read_text())["title"])
+        except Exception:
+            pass
+    cast = []
+    for p in sorted((ROOT / "characters").glob("*.json")):
+        d = json.loads(p.read_text())
+        cast.append(f"- {p.stem}: {d.get('personality', '')[:160]} | look: {str(d.get('look', ''))[:120]}")
+    return ("\n\n".join(parts) + "\n\n## Current cast ids\n" + "\n".join(cast)
+            + "\n\n## Today's trends (ideas only, never copy)\n" + tr
+            + "\n\n## Our recent Short titles (do NOT repeat these ideas)\n" + "\n".join(recent[-45:]))
+
+
+def _claude(cfg, system, messages):
+    key = os.environ["ANTHROPIC_API_KEY"].strip()
+    body = json.dumps({"model": cfg.get("model", "claude-sonnet-5-5"), "max_tokens": 16000,
+                       "system": system, "messages": messages}).encode()
+    req = urllib.request.Request("https://api.anthropic.com/v1/messages", data=body, method="POST",
+                                 headers={"x-api-key": key, "anthropic-version": "2023-06-01",
+                                          "content-type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=600) as r:
+            data = json.loads(r.read())
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"Claude API {e.code}: {e.read()[:400]!r}") from None
+    return "".join(b.get("text", "") for b in data.get("content", []) if b.get("type") == "text")
+
+
+def _parse(text):
+    m = re.search(r"```(?:json)?\s*(\{.*\})\s*```", text, re.S) or re.search(r"(\{.*\})", text, re.S)
+    return json.loads(m.group(1))
+
+
+def main():
+    cfg_all = yaml.safe_load((ROOT / "config.yaml").read_text())
+    wcfg = cfg_all.get("writer", {})
+    if not os.environ.get("ANTHROPIC_API_KEY", "").strip():
+        print("::notice title=Shorts writer::Add the ANTHROPIC_API_KEY secret to write the daily Hindi Shorts")
+        return
+    ist = timezone(timedelta(hours=5, minutes=30))
+    date = sys.argv[1] if len(sys.argv) > 1 else datetime.now(ist).strftime("%Y-%m-%d")
+    todo = [k for k in (1, 2, 3) if not (ROOT / "minis" / f"{date}-{k}" / "story.json").exists()]
+    if not todo:
+        print(f"Shorts for {date} already written")
+        return
+    system = ("You write original, kind, very funny Hindi YouTube Shorts for small children for the channel "
+              f"{cfg_all['channel_name']}, starring our own cast in the village Masti Nagar. You follow the rules "
+              "exactly and answer with JSON only.\n\n" + _context(date))
+    ask = (f"Write {len(todo)} Shorts for {date}: "
+           + "; ".join(f"minis/{date}-{k} = {KINDS[k]}" for k in todo)
+           + ". Each one is a complete story.json like this example (same keys; set date to "
+           f"'{date}-N'):\n```json\n{json.dumps(EXAMPLE, ensure_ascii=False)}\n```\n"
+           "Rules: Hindi Devanagari in every narration text, cta and thumbnail_text; Roman-Hindi title with 1-2 emoji "
+           "ending in #shorts; 2-4 scenes; 25-80 words in total; characters only between x 690 and 1230; every scene "
+           "has an English 'background' (place only, no people or animals); only cast ids that exist; actions from: "
+           "idle bounce hop walk shake wobble dance spin laugh sleep; sfx from: chime twinkle pop boing whoosh splash "
+           "knock steps honk slide_up slide_down ding tada drumroll bonk zip jingle hiccup giggle bleat snore tummy "
+           "whistle idea. Make each idea fresh, surprising and easy to follow without sound. "
+           'Answer as {"shorts": [story, ...]} in the order asked.')
+    messages = [{"role": "user", "content": ask}]
+    text = _claude(wcfg, system, messages)
+    shorts = _parse(text)["shorts"]
+    problems = {}
+    for k, st in zip(todo, shorts):
+        st["format"], st["date"] = "short", f"{date}-{k}"
+        errs = validate(st)
+        if errs:
+            problems[k] = errs
+    if problems:  # one repair round
+        messages += [{"role": "assistant", "content": text},
+                     {"role": "user", "content": "Fix these problems and send all Shorts again in the same JSON form:\n"
+                      + "\n".join(f"{date}-{k}: " + "; ".join(e) for k, e in problems.items())}]
+        text = _claude(wcfg, system, messages)
+        shorts = _parse(text)["shorts"]
+    written = 0
+    for k, st in zip(todo, shorts):
+        st["format"], st["date"] = "short", f"{date}-{k}"
+        errs = validate(st)
+        if errs:
+            print(f"::warning title=Short {date}-{k}::" + "; ".join(errs)[:300])
+        d = ROOT / "minis" / f"{date}-{k}"
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "story.json").write_text(json.dumps(st, indent=1, ensure_ascii=False) + "\n")
+        print(f"::notice title=Short {date}-{k}::{st['title']}")
+        written += 1
+    print(f"wrote {written} Shorts")
+
+
+if __name__ == "__main__":
+    main()

@@ -126,23 +126,27 @@ def remove_duplicates(protect: set, episode_titles: set) -> list:
     return deleted
 
 
-def upload_short(ep_dir: Path, story: dict, cfg: dict, full_url: str) -> dict:
+def upload_short(ep_dir: Path, story: dict, cfg: dict, full_url: str | None, publish_at: str | None = None) -> dict:
     """Upload the vertical Short (made by the renderer) and link it to the full episode."""
     yt_cfg = cfg["youtube"]
     yt = _client()
     hook = story.get("thumbnail_text") or story["title"]
     title = f"{hook} #Shorts"[:100]
-    if hook == story["title"]:
-        title = f"{story['title'][:88]} #Shorts"
+    if hook == story["title"] or story.get("format") in ("mini", "short"):
+        title = story["title"] if "#shorts" in story["title"].lower() else f"{story['title'][:90]} #shorts"
     existing = [v for v in recent_uploads(yt) if v["title"] == title]
     if existing:
         vid = existing[0]["id"]
         print(f"  Short already on the channel: https://youtu.be/{vid}")
         return {"video_id": vid, "url": f"https://youtu.be/{vid}", "note": "already on the channel"}
-    link = (f"\U0001F3AC Watch the full story: {full_url}\n\n" if full_url else
-            f"\U0001F31F A new story every day on {cfg['channel_name']}.\n\n")
-    desc = (f"{story['description'].split('. ')[0].rstrip('.')}.\n\n" + link +
-            f"\U0001F31F {story['moral']}\n\n#Shorts #KidsStories #Cartoon #MoralStory "
+    hi = yt_cfg.get("default_language") == "hi"
+    link = (f"\U0001F3AC {'पूरी कहानी देखें' if hi else 'Watch the full story'}: {full_url}\n\n" if full_url else
+            f"\U0001F31F {'रोज़ नई कहानियाँ' if hi else 'A new story every day on'} {cfg['channel_name']}"
+            f"{' पर!' if hi else '.'}\n\n")
+    desc = (f"{story['description'].split('. ')[0].rstrip('.')}.\n\n" + link
+            + (f"\U0001F31F {story['moral']}\n\n" if story.get("moral") else "")
+            + ("#shorts #HindiKahani #BacchonKiKahani #HindiCartoon #KidsLearning " if hi else
+               "#Shorts #KidsStories #Cartoon #MoralStory ")
             + " ".join(story.get("hashtags", [])[:3]))[:4900]
     body = {
         "snippet": {"title": title, "description": desc, "tags": (story.get("tags", [])[:8] + ["shorts"]),
@@ -153,6 +157,9 @@ def upload_short(ep_dir: Path, story: dict, cfg: dict, full_url: str) -> dict:
                    "selfDeclaredMadeForKids": bool(yt_cfg.get("made_for_kids", True)),
                    "containsSyntheticMedia": bool(yt_cfg.get("contains_synthetic_media", False))},
     }
+    if publish_at:  # YouTube keeps it private and makes it public by itself at this time
+        body["status"]["privacyStatus"] = "private"
+        body["status"]["publishAt"] = publish_at
     media = MediaFileUpload(str(ep_dir / "short.mp4"), mimetype="video/mp4", chunksize=8 * 1024 * 1024, resumable=True)
     req = yt.videos().insert(part="snippet,status", body=body, media_body=media)
     resp, retries = None, 0
@@ -169,9 +176,9 @@ def upload_short(ep_dir: Path, story: dict, cfg: dict, full_url: str) -> dict:
                 raise UploadLimit(str(e)[:300]) from None
             raise
     vid = resp["id"]
-    print(f"Uploaded Short: https://youtu.be/{vid}")
+    print(f"Uploaded Short: https://youtu.be/{vid}" + (f"  (goes public {publish_at})" if publish_at else ""))
     _RECENT.setdefault("items", []).insert(0, {"id": vid, "title": title, "at": time.strftime("%Y-%m-%dT%H:%M:%SZ")})
-    return {"video_id": vid, "url": f"https://youtu.be/{vid}",
+    return {"video_id": vid, "url": f"https://youtu.be/{vid}", "title": title, "publish_at": publish_at,
             "uploaded_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
 
 

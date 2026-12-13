@@ -3,7 +3,7 @@
 channel_name: "Little Lantern Stories"
 
 story:
-  language: "Hinglish"         # simple English + everyday Hindi in Roman script (see STORY_SPEC "Channel format")
+  language: "Hindi"            # simple everyday Hindi in Devanagari (see STORY_SPEC "Hindi Shorts-first")
   audience: "children aged 3 to 8"
   scenes: [8, 10]                # scenes per episode -> roughly 3-4 minute videos
   themes:                        # the daily task rotates through these
@@ -58,14 +58,14 @@ voice:
   # Child voices: en-US-AnaNeural (American girl), en-GB-MaisieNeural (British girl).
   # Grown-up options: en-IN-NeerjaNeural (Indian English), en-US-JennyNeural, en-GB-SoniaNeural.
   # Run the "Voice samples" workflow in GitHub Actions to hear them before changing.
-  narrator: "en-IN-NeerjaNeural"   # Indian-English storyteller, shifted to sound like a cheerful kid
+  narrator: "hi-IN-SwaraNeural"   # Indian-English storyteller, shifted to sound like a cheerful kid
   rate: "-6%"        # a little slower so 3-5 year olds can follow
   pitch: "+0Hz"
-  shift: 1.0         # Microsoft voice only: semitones of pitch shift (keep 0-1.5; more sounds like a chipmunk)
+  shift: 0.5         # Microsoft voice only: semitones of pitch shift (keep 0-1.5; more sounds like a chipmunk)
   engine: "auto"     # auto = Gemini voices if GEMINI_API_KEY is set, else Microsoft, else the free Kokoro voices
   gemini:            # expressive Google Gemini voice for the narrator (characters: see characters/*.json)
     voice: "Leda"
-    style: "a cheerful 8-year-old Indian girl telling a funny story to her friends in playful Hinglish (Hindi words with a natural Indian accent), warm, lively and expressive"
+    style: "a warm, cheerful Indian storyteller didi telling a story to small children in simple Hindi, lively, expressive, smiling"
   backup:            # free Kokoro voice used when Gemini/Microsoft are unavailable (no pitch tricks: sounds natural)
     voice: "af_heart"
     speed: 0.95
@@ -75,6 +75,8 @@ video:
   width: 1920
   height: 1080
   fps: 24
+  short_render_width: 2880     # Shorts are rendered big and cut to a full-screen 9:16 picture
+  short_render_height: 1620
   captions: true
   music_volume: 0.10
   ambience_volume: 0.16
@@ -86,11 +88,14 @@ youtube:
   made_for_kids: true            # required for children's content (COPPA)
   contains_synthetic_media: false # no AI label: fully animated cartoons need no disclosure (YouTube help 14328491).
                                  # The realistic AI-video Shorts (clips/, now off) always keep their label.
-  default_language: "en"
-  # CHANNEL RULE: one video and one Short a day. The Short is the episode's own Short; everything else is off.
-  videos_per_day: 1               # at most this many episodes upload per India day (each = video + its own Short)
+  default_language: "hi"
+  # CHANNEL PLAN (from 14 Dec 2026): Hindi, Shorts first. 3 standalone Shorts a day (minis/) + a long episode
+  # on Mon/Wed/Fri (episodes/). Long episodes get their own Short as before.
+  videos_per_day: 1               # at most this many long episodes upload per India day (each = video + its own Short)
   shorts: true                   # the daily Short: a vertical Short (< 60 s) of each episode's funniest part
-  minis: false                   # mini "small courage" story Shorts (minis/): off, to keep one Short a day
+  minis: true                    # standalone Hindi Shorts in minis/<date>-1, -2, -3 (full-screen, 20-40 s)
+  minis_per_run: 3
+  minis_publish_at: ["08:00", "13:00", "19:00"]   # India time; each Short goes public at the next free slot
   shorts_backfill_per_run: 0     # Shorts for OLDER episodes: off, to keep one Short a day
   shorts_backfill_from_history: false  # true = also rebuild Shorts for deleted (October) episodes from git history
   playlists: true                # put every video into topic playlists (Learn Counting, Bedtime Stories, ...)
@@ -106,3 +111,7 @@ youtube:
     music_volume: 0.10
     delete_clips_after_upload: true
   playlist_id: ""                # optional: add each upload to this playlist
+
+# Daily Hindi Shorts written in GitHub Actions with the Claude API (secret ANTHROPIC_API_KEY)
+writer:
+  model: "claude-sonnet-5-5"

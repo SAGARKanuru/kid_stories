@@ -192,6 +192,30 @@ def pending_shorts(cfg) -> list:
     return out
 
 
+def next_short_slot(cfg) -> str | None:
+    """Next free publish time from youtube.minis_publish_at (India time), skipping slots already booked."""
+    from datetime import datetime, timedelta, timezone
+    slots = cfg["youtube"].get("minis_publish_at") or []
+    if not slots:
+        return None
+    ist = timezone(timedelta(hours=5, minutes=30))
+    booked = set()
+    for u in (ROOT / "minis").glob("*/upload.json"):
+        pa = json.loads(u.read_text()).get("publish_at")
+        if pa:
+            booked.add(datetime.fromisoformat(pa.replace("Z", "+00:00")).astimezone(ist).strftime("%Y-%m-%d %H:%M"))
+    now = datetime.now(ist)
+    day = now.date()
+    for _ in range(30):
+        for hm in sorted(slots):
+            h, m = (int(x) for x in hm.split(":"))
+            t = datetime(day.year, day.month, day.day, h, m, tzinfo=ist)
+            if t - now >= timedelta(minutes=20) and t.strftime("%Y-%m-%d %H:%M") not in booked:
+                return t.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        day += timedelta(days=1)
+    return None
+
+
 def process_minis(cfg, upload: bool, limit: int = 1) -> int:
     """30-second narrated story Shorts in minis/<date>/story.json ("format": "mini"): render, upload the Short only."""
     done = 0
@@ -200,7 +224,8 @@ def process_minis(cfg, upload: bool, limit: int = 1) -> int:
         if (ep / "upload.json").exists() or done >= limit:
             continue
         story = json.loads(m.read_text())
-        story["format"] = "mini"
+        if story.get("format") not in ("mini", "short"):
+            story["format"] = "mini"
         errs = validate(story)
         if errs:
             print(f"::warning title=Mini story {ep.name}::" + "; ".join(errs)[:400])
@@ -211,7 +236,7 @@ def process_minis(cfg, upload: bool, limit: int = 1) -> int:
                 raise RuntimeError("no Short was made")
             if upload:
                 from .upload import upload_short
-                info = upload_short(ep, story, cfg, None)
+                info = upload_short(ep, story, cfg, None, next_short_slot(cfg))
                 (ep / "upload.json").write_text(json.dumps(info, indent=2))
                 commit_files([ep / "upload.json"], f"Uploaded mini story {ep.name} [skip ci]")
             done += 1
@@ -321,7 +346,8 @@ def main():
         summary.append(f"| {ep.name} | {story['title']} | {meta['duration']:.0f}s | {(info or {}).get('url', 'not uploaded')} |")
     shorts_made = 0
     if not args.episode and cfg["youtube"].get("minis", False):
-        shorts_made += process_minis(cfg, upload=not args.no_upload)
+        shorts_made += process_minis(cfg, upload=not args.no_upload,
+                                     limit=int(cfg["youtube"].get("minis_per_run", 1)))
     if not args.episode and cfg["youtube"].get("realistic", {}).get("enabled", False):
         from .clips import process as realistic
         shorts_made += realistic(cfg, upload=not args.no_upload)

@@ -4,6 +4,7 @@ import json
 import math
 import os
 import random
+import re
 import subprocess
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -14,7 +15,7 @@ from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
 from . import ROOT, rig, sound, svgtools
 
-FONT = str(ROOT / "assets" / "fonts" / "Fredoka.ttf")
+FONT = str(ROOT / "assets" / "fonts" / "Baloo2.ttf")  # rounded, Latin + Devanagari (Hindi)
 OVERSCAN = {"sky": 1.05, "mid": 1.12, "fore": 1.22}
 PARALLAX = {"sky": 0.35, "mid": 1.0, "fore": 1.0}
 BLUR = {"sky": 1.2, "mid": 0, "fore": 3.5}
@@ -311,6 +312,39 @@ def grade_overlay(W, H, tod):
     return over
 
 
+def _fallback_scene_svg(tod):
+    sky = {"night": ("#1B2456", "#4A3C8C"), "sunset": ("#FF9A6B", "#FFD39A"), "morning": ("#8FD3FF", "#FFE9B8"),
+           "indoor": ("#F6D9A8", "#F9E7C6")}.get(tod, ("#6EC6FF", "#CDEFFF"))
+    ground = "#B98A55" if tod == "indoor" else "#7CC66A"
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080"><defs>'
+            f'<linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{sky[0]}"/>'
+            f'<stop offset="1" stop-color="{sky[1]}"/></linearGradient></defs>'
+            f'<rect width="1920" height="1080" fill="url(#s)"/>'
+            f'<ellipse cx="400" cy="760" rx="700" ry="220" fill="#5FAE5A" opacity=".7"/>'
+            f'<ellipse cx="1500" cy="780" rx="760" ry="240" fill="#4E9E50" opacity=".7"/>'
+            f'<path d="M0 840 C500 800 1400 800 1920 840 V1080 H0Z" fill="{ground}"/></svg>')
+
+
+def _painted_sky(path, lw, lh, vertical, W):
+    """AI-painted square background -> layer of lw x lh. In vertical (Shorts) mode the painting fills the
+    frame's middle (what the 9:16 Short shows) at full height; the edges get a soft blurred extension."""
+    src = Image.open(path).convert("RGB")
+    src = ImageEnhance.Color(src).enhance(1.08)
+    if vertical:
+        side = lh
+        core = src.resize((side, side), Image.LANCZOS)
+        wide = src.resize((lw, lh), Image.BILINEAR).filter(ImageFilter.GaussianBlur(24 * W / 1920))
+        wide.paste(core, ((lw - side) // 2, 0))
+        img = wide
+    else:  # cover the 16:9 frame (crop the square's middle band)
+        k = max(lw / src.width, lh / src.height)
+        img = src.resize((int(src.width * k) + 1, int(src.height * k) + 1), Image.LANCZOS)
+        x0, y0 = (img.width - lw) // 2, int((img.height - lh) * 0.55)
+        img = img.crop((x0, y0, x0 + lw, y0 + lh))
+    img = img.filter(ImageFilter.GaussianBlur(0.6 * W / 1920))
+    return img.convert("RGBA")
+
+
 class SceneRenderer:
     def __init__(self, scene: dict, characters: dict, W: int, H: int, fps: int, dur: float,
                  mouths: dict, talk: dict, seed: int, overlay: Image.Image | None = None, overlay_pop=False,
@@ -318,15 +352,19 @@ class SceneRenderer:
         self.W, self.H, self.fps, self.dur = W, H, fps, dur
         self.captions = captions or []
         self.shakes = shakes or []
-        self.popups = [(p["_t0"], p["_t1"], learn_card(p, W), p.get("position", "top")) for p in (popups or [])]
+        self.popups = [(p["_t0"], p["_t1"], learn_card(p, W * (0.62 if scene.get("_vertical") else 1)),
+                        "top" if scene.get("_vertical") else p.get("position", "top")) for p in (popups or [])]
         self._cap_cache = {}
         self.scene = scene
         self.tod = scene.get("time_of_day", "day")
         sx, sy = W / 1920, H / 1080
         self.layers = {}
+        if scene.get("_bg"):
+            self.layers["sky"] = _painted_sky(scene["_bg"], int(W * OVERSCAN["sky"]), int(H * OVERSCAN["sky"]),
+                                              bool(scene.get("_vertical")), W)
         for name in ("sky", "mid", "fore"):
             svg = scene.get("layers", {}).get(name)
-            if not svg:
+            if not svg or (name == "sky" and "sky" in self.layers):
                 continue
             os_ = OVERSCAN[name]
             lw, lh = int(W * os_), int(H * os_)
@@ -342,8 +380,10 @@ class SceneRenderer:
                 bg.alpha_composite(img)
                 img = bg
             self.layers[name] = img
-        if "sky" not in self.layers:
-            self.layers["sky"] = Image.new("RGBA", (int(W * 1.05), int(H * 1.05)), (135, 190, 235, 255))
+        if "sky" not in self.layers:  # no painting and no drawing: a simple sky + village ground
+            os_ = OVERSCAN["sky"]
+            self.layers["sky"] = vivid(svgtools.render(_fallback_scene_svg(self.tod), int(W * os_), int(H * os_),
+                                                       1920, 1080)).convert("RGBA")
 
         self.camera = camera_override or scene.get("camera", "pan_right")
         mid_os = OVERSCAN["mid"]
@@ -374,7 +414,8 @@ class SceneRenderer:
         placed = {pl["id"]: pl for pl, _ in self.sprites}
         if not placed or self.scene.get("closeups") is False:
             return
-        close = 1.22 if len(placed) == 1 else 1.38
+        vertical = bool(self.scene.get("_vertical"))
+        close = (1.18 if len(placed) == 1 else 1.10) if vertical else (1.22 if len(placed) == 1 else 1.38)
         heads = {}
         for cid, pl in placed.items():
             x = pl.get("to_x", pl["x"]) if pl.get("action") == "walk" else pl["x"]
@@ -395,6 +436,8 @@ class SceneRenderer:
                 best = last
             tz = close if best else 1.0
             tx, ty = heads[best] if best else (self.W / 2, self.H / 2)
+            if vertical and best and len(heads) > 1:  # Shorts: keep everyone in the narrow 9:16 picture
+                tx = sum(hx for hx, _ in heads.values()) / len(heads)
             z += (tz - z) * 0.06
             cx += (tx - cx) * 0.07
             cy += (ty - cy) * 0.07
@@ -499,7 +542,7 @@ class SceneRenderer:
                     c = c.copy()
                     c.putalpha(a)
                 bob = int(6 * self.H / 1080 * math.sin(2 * math.pi * (t - p0) / 1.6))
-                cy = int(self.H * 0.05) + (card.height - c.height) // 2 + bob
+                cy = int(self.H * (0.17 if self.scene.get("_vertical") else 0.05)) + (card.height - c.height) // 2 + bob
                 if pos == "left":
                     cx = int(self.W * 0.04) + (card.width - c.width) // 2
                 elif pos == "right":
@@ -686,7 +729,7 @@ def build_timeline(story, cfg, characters, cache):
         return narrator
 
     segs = []
-    mini = story.get("format") == "mini"  # 30-second narrated Short: no intro, no outro
+    mini = story.get("format") in ("mini", "short")  # 30-second narrated Short: no intro, no outro
     title_idx = story.get("title_scene", 0)
     intro_line = {"text": story.get("intro") or f"Hi friends! Welcome to {cfg['channel_name']}! Today's story is... {story['title']}!",
                   "speaker": None}
@@ -888,7 +931,7 @@ COMEDY = {"bonk", "boing", "honk", "slide_up", "slide_down", "zip", "tummy", "id
 def pick_short_window(story, segs):
     """Choose the funniest stretch of the episode: explicit story['short_scene'] or the scene with the most
     comedy sound effects / learning cards, plus following scenes while it fits."""
-    if story.get("format") == "mini":
+    if story.get("format") in ("mini", "short"):
         return 0.0, min(58.0, segs[-1]["start"] + segs[-1]["dur"])
     scene_segs = [k for k, sg in enumerate(segs) if sg["kind"] == "scene"]
     if not scene_segs:
@@ -929,7 +972,7 @@ def _short_overlay(story, cfg, characters, cast, W=1080, H=1920):
     img.alpha_composite(top, ((W - top.width) // 2, int(150 * k)))
     title = text_block(story.get("thumbnail_text") or story["title"], 980 * k, int(92 * k), fill=(255, 255, 255))
     img.alpha_composite(title, ((W - title.width) // 2, int(150 * k) + top.height))
-    if story.get("format") == "mini":
+    if story.get("format") in ("mini", "short"):
         cta = text_block(story.get("cta") or "Follow for a new story every day!", 960 * k, int(56 * k),
                          fill=(255, 236, 140))
         img.alpha_composite(cta, ((W - cta.width) // 2, H - int(420 * k)))
@@ -945,6 +988,73 @@ def _short_overlay(story, cfg, characters, cast, W=1080, H=1920):
     return img
 
 
+VERTICAL_FORMATS = ("mini", "short")
+
+
+_EMOJI = re.compile("[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F\u200d]")
+
+
+def _plain(text):
+    """Drop emoji (the font has none) and extra spaces."""
+    return re.sub(r"\s+", " ", _EMOJI.sub("", text or "")).strip()
+
+
+def _vertical_overlays(story, segs, work, total):
+    """Title band (whole Short), timed captions, and the end call-to-action as full-frame 1080x1920 PNGs."""
+    W, H = 1080, 1920
+    outs = []
+    top = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    g = np.zeros((H, W, 4), np.uint8)
+    g[:380, :, 3] = (np.linspace(150, 0, 380)[:, None]).astype(np.uint8)
+    g[H - 620:, :, 3] = (np.linspace(0, 170, 620)[:, None]).astype(np.uint8)
+    top.alpha_composite(Image.fromarray(g, "RGBA"))
+    hook = _plain(story.get("thumbnail_text") or story["title"])
+    tb = text_block(hook, 980, 92, fill=(255, 226, 70), stroke=(60, 20, 70), weight="ExtraBold")
+    top.alpha_composite(tb, ((W - tb.width) // 2, 70))
+    top.save(work / "v_top.png")
+    outs.append((work / "v_top.png", 0.0, total))
+    k = 0
+    for sg in segs:
+        for c0, c1, text, talk in segment_captions(sg):
+            ci = text_block(_plain(text), 960, 74, fill=(255, 240, 150) if talk else (255, 255, 255), stroke=(25, 15, 45),
+                            weight="ExtraBold")
+            im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+            im.alpha_composite(ci, ((W - ci.width) // 2, H - 360 - ci.height // 2))
+            path = work / f"v_cap{k:03d}.png"
+            im.save(path)
+            outs.append((path, sg["start"] + c0, min(total, sg["start"] + c1)))
+            k += 1
+    cta = _plain(story.get("cta") or "Subscribe karo!")
+    cb = text_block(cta, 940, 80, fill=(255, 255, 255), stroke=(200, 30, 80), weight="ExtraBold")
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    im.alpha_composite(cb, ((W - cb.width) // 2, 330))
+    im.save(work / "v_cta.png")
+    outs.append((work / "v_cta.png", max(0.0, total - 2.2), total))
+    return outs
+
+
+def make_vertical_short(ep_dir, story, segs, total):
+    """Full-screen 1080x1920 Short: the middle of the (high-resolution) frame, title on top, big timed captions."""
+    work = ep_dir / "build"
+    dur = min(total, 59.0)
+    ovs = _vertical_overlays(story, segs, work, dur)
+    args = ["ffmpeg", "-v", "error", "-y", "-t", f"{dur:.3f}", "-i", str(ep_dir / "video.mp4")]
+    for path, _, _ in ovs:
+        args += ["-loop", "1", "-t", f"{dur:.3f}", "-i", str(path)]
+    chain = ["[0:v]crop=ih*9/16:ih,scale=1080:1920:flags=lanczos,setsar=1[b0]"]
+    last = "[b0]"
+    for i, (_, a, b) in enumerate(ovs):
+        chain.append(f"{last}[{i + 1}:v]overlay=0:0:enable='between(t,{a:.2f},{b:.2f})'[b{i + 1}]")
+        last = f"[b{i + 1}]"
+    chain.append(f"{last}fade=t=out:st={dur - 0.5:.2f}:d=0.5,format=yuv420p[v]")
+    out = ep_dir / "short.mp4"
+    args += ["-filter_complex", ";".join(chain), "-map", "[v]", "-map", "0:a", "-r", "30", "-c:v", "libx264",
+             "-preset", "medium", "-crf", "19", "-c:a", "aac", "-b:a", "160k", "-t", f"{dur:.3f}",
+             "-movflags", "+faststart", str(out)]
+    subprocess.run(args, check=True)
+    return {"short": str(out), "short_window": [0.0, round(dur, 2)]}
+
+
 def make_short(ep_dir, story, cfg, characters, segs):
     """Vertical 1080x1920 YouTube Short cut from the finished episode: blurred backdrop, the scene in the middle,
     the title on top and two cheering characters at the bottom."""
@@ -958,7 +1068,7 @@ def make_short(ep_dir, story, cfg, characters, segs):
     ov_path = ep_dir / "build" / "short_overlay.png"
     _short_overlay(story, cfg, characters, cast).save(ov_path)
     out = ep_dir / "short.mp4"
-    fg = "[b]scale=1280:-2,crop=1080:ih[fg];" if story.get("format") == "mini" else "[b]scale=1080:-2[fg];"
+    fg = "[b]scale=1280:-2,crop=1080:ih[fg];" if story.get("format") in ("mini", "short") else "[b]scale=1080:-2[fg];"
     fl = ("[0:v]split[a][b];"
           "[a]scale=-2:1920,crop=1080:1920,boxblur=28:2,eq=brightness=-0.10:saturation=1.2[bg];"
           + fg +
@@ -978,6 +1088,11 @@ def render_episode(ep_dir: Path, workers: int | None = None, preview_only=False)
     cfg = load_config()
     vc = cfg["video"]
     W, H, fps = vc["width"], vc["height"], vc["fps"]
+    vertical = story.get("format") in VERTICAL_FORMATS
+    if vertical:  # Shorts: render big, then cut the full-height middle as a 9:16 picture
+        W, H = vc.get("short_render_width", 2880), vc.get("short_render_height", 1620)
+        for sc in story["scenes"]:
+            sc["_vertical"] = True
     seed = int(hashlib.sha1(story.get("date", story["title"]).encode()).hexdigest()[:8], 16)
     extra = story.get("new_characters") or {}
     cast = set()
@@ -991,6 +1106,8 @@ def render_episode(ep_dir: Path, workers: int | None = None, preview_only=False)
     work = ep_dir / "build"
     work.mkdir(exist_ok=True)
 
+    from . import backgrounds
+    backgrounds.prepare(story, ROOT / ".bgcache")
     make_thumbnail(story, characters, cfg, ep_dir / "thumbnail.jpg")
     if preview_only:
         return {"thumbnail": str(ep_dir / "thumbnail.jpg")}
@@ -1027,7 +1144,7 @@ def render_episode(ep_dir: Path, workers: int | None = None, preview_only=False)
             cam = "pull_out"
         elif "camera" not in seg["scene"]:
             cam = cams[k % len(cams)]
-        caps = segment_captions(seg) if vc.get("captions", True) else []
+        caps = segment_captions(seg) if vc.get("captions", True) and not vertical else []
         jobs.append((seg["scene"], characters, W, H, fps, dur, seg["mouths"], seg["talk"], seed + k,
                      work / f"seg_{k:02d}.mp4", ov, cam, caps, seg.get("popups", []),
                      [resolve_at(seg, e.get("at", 0)) + 0.1 for e in seg.get("sfx", []) if e.get("name") in SHAKE_SFX]))
@@ -1055,7 +1172,9 @@ def render_episode(ep_dir: Path, workers: int | None = None, preview_only=False)
            "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(out)]
     subprocess.run(cmd, check=True)
     meta = {"video": str(out), "thumbnail": str(ep_dir / "thumbnail.jpg"), "duration": round(total, 2)}
-    if cfg["youtube"].get("shorts"):
+    if vertical:
+        meta.update(make_vertical_short(ep_dir, story, segs, total))
+    elif cfg["youtube"].get("shorts"):
         try:
             meta.update(make_short(ep_dir, story, cfg, characters, segs))
         except Exception as e:
