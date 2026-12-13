@@ -1,0 +1,196 @@
+{
+ "date": "2026-12-14-3",
+ "format": "short",
+ "short_type": "moral",
+ "title": "Pinky Ki Race 🏃❤️ Jeet Se Badi Dosti | Moral Story #shorts",
+ "thumbnail_text": "पिंकी रुक क्यों गई?",
+ "description": "Race mein Pinky sabse aage thi. Tabhi peeche Chintu gir gaya... ab Pinky kya karegi?",
+ "moral": "जीत से बड़ी है दोस्ती।",
+ "tags": [
+  "moral story",
+  "hindi kahani",
+  "kindness",
+  "bacchon ki kahani",
+  "race story",
+  "pinky"
+ ],
+ "hashtags": [
+  "#MoralStory",
+  "#HindiKahani"
+ ],
+ "music": "gentle",
+ "cta": "रोज़ नई कहानी! सब्सक्राइब करो!",
+ "narrator_gemini": {
+  "voice": "Leda",
+  "style": "a warm, cheerful Indian storyteller didi talking to small children"
+ },
+ "trend": "emotional small-kindness story Short",
+ "scenes": [
+  {
+   "time_of_day": "day",
+   "camera": "pan_right",
+   "ambience": "birds",
+   "particles": "none",
+   "transition": "fade",
+   "background": "a sunny Indian village school playground with a white chalk running track, colourful bunting flags and a banyan tree",
+   "characters": [
+    {
+     "id": "pinky",
+     "x": 760,
+     "y": 955,
+     "height": 420,
+     "facing": "right",
+     "action": "walk",
+     "to_x": 1180
+    },
+    {
+     "id": "chintu",
+     "x": 720,
+     "y": 955,
+     "height": 440,
+     "facing": "right",
+     "action": "walk",
+     "to_x": 900,
+     "start": 0.8
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "whistle"
+    },
+    {
+     "at": "line:1",
+     "name": "zip"
+    }
+   ],
+   "narration": [
+    {
+     "emotion": "excited",
+     "text": "रेस शुरू! पिंकी सबसे आगे!"
+    },
+    {
+     "speaker": "pinky",
+     "emotion": "determined, running",
+     "text": "मैं जीतने वाली हूँ!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "day",
+   "camera": "still",
+   "ambience": "birds",
+   "particles": "none",
+   "transition": "dissolve",
+   "background": "a sunny Indian village school playground with a white chalk running track, colourful bunting flags and a banyan tree",
+   "characters": [
+    {
+     "id": "chintu",
+     "x": 820,
+     "y": 955,
+     "height": 440,
+     "facing": "right",
+     "action": "wobble"
+    },
+    {
+     "id": "pinky",
+     "x": 1150,
+     "y": 955,
+     "height": 420,
+     "facing": "left",
+     "action": "idle"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "bonk"
+    }
+   ],
+   "narration": [
+    {
+     "emotion": "sudden, gentle",
+     "text": "तभी... धड़ाम! चिंटू गिर गया।"
+    },
+    {
+     "speaker": "chintu",
+     "emotion": "worried, close to tears",
+     "text": "उफ़! मैं गिर गया... अब मैं हार जाऊँगा!"
+    },
+    {
+     "emotion": "soft, thoughtful",
+     "text": "पिंकी के आगे थी जीत... और पीछे था दोस्त।"
+    }
+   ]
+  },
+  {
+   "time_of_day": "day",
+   "camera": "pull_out",
+   "ambience": "birds",
+   "particles": "confetti",
+   "transition": "circleopen",
+   "background": "a sunny Indian village school playground with a white chalk running track, colourful bunting flags and a banyan tree",
+   "layers": {
+    "mid": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><rect x=\"700\" y=\"640\" width=\"14\" height=\"320\" fill=\"#8B5A2B\"/><rect x=\"1206\" y=\"640\" width=\"14\" height=\"320\" fill=\"#8B5A2B\"/><path d=\"M714 700 Q960 740 1206 700\" stroke=\"#E8333E\" stroke-width=\"12\" fill=\"none\"/></svg>"
+   },
+   "characters": [
+    {
+     "id": "pinky",
+     "x": 820,
+     "y": 955,
+     "height": 420,
+     "facing": "right",
+     "action": "bounce"
+    },
+    {
+     "id": "chintu",
+     "x": 1100,
+     "y": 955,
+     "height": 440,
+     "facing": "left",
+     "action": "dance"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:1",
+     "name": "tada"
+    },
+    {
+     "at": "line:3",
+     "name": "chime"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "pinky",
+     "emotion": "warm, smiling",
+     "text": "उठो चिंटू! मेरा हाथ पकड़ो, साथ चलें!"
+    },
+    {
+     "emotion": "happy",
+     "text": "दोनों ने हाथ पकड़ा और साथ में लाइन पार की!"
+    },
+    {
+     "speaker": "chintu",
+     "emotion": "overjoyed",
+     "text": "थैंक यू, पिंकी!"
+    },
+    {
+     "emotion": "warm, heartfelt",
+     "text": "जीत से बड़ी है दोस्ती।"
+    }
+   ],
+   "popups": [
+    {
+     "at": "line:3",
+     "shape": "heart",
+     "color": "#E8414E",
+     "text": "दोस्ती",
+     "sub": "Friendship",
+     "sound": ""
+    }
+   ]
+  }
+ ]
+}

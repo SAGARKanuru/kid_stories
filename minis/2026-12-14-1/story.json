@@ -1,0 +1,197 @@
+{
+ "date": "2026-12-14-1",
+ "format": "short",
+ "short_type": "healthy-vs-junk",
+ "title": "Healthy Ya Junk? 🍎🍬 Laddu Ki Plate | Hindi Kids Learning #shorts",
+ "thumbnail_text": "हेल्दी या जंक?",
+ "description": "Laddu ko bhookh lagi hai! Seb ya chips, gajar ya toffee? Bachcho, sahi khana chuno aur zor se bolo.",
+ "moral": "",
+ "tags": [
+  "healthy food for kids",
+  "healthy vs junk food",
+  "hindi kahani",
+  "kids learning",
+  "good habits",
+  "laddu"
+ ],
+ "hashtags": [
+  "#HealthyFood",
+  "#HindiKahani"
+ ],
+ "music": "playful",
+ "cta": "कल नया खेल! सब्सक्राइब करो!",
+ "narrator_gemini": {
+  "voice": "Leda",
+  "style": "a warm, cheerful Indian storyteller didi talking to small children"
+ },
+ "trend": "healthy vs unhealthy food question-and-reveal Shorts",
+ "scenes": [
+  {
+   "time_of_day": "day",
+   "camera": "push_in",
+   "ambience": "birds",
+   "particles": "none",
+   "transition": "fade",
+   "background": "a bright, colourful Indian village kitchen verandah with a wooden table, brass pots, a fruit basket and sunlight through a window",
+   "layers": {
+    "mid": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><ellipse cx=\"1130\" cy=\"840\" rx=\"58\" ry=\"54\" fill=\"#E8333E\"/><ellipse cx=\"1110\" cy=\"822\" rx=\"12\" ry=\"18\" fill=\"#fff\" opacity=\".5\"/><rect x=\"1126\" y=\"770\" width=\"8\" height=\"26\" rx=\"4\" fill=\"#6B3E1E\"/><ellipse cx=\"1152\" cy=\"782\" rx=\"20\" ry=\"10\" fill=\"#3DAA4A\"/><rect x=\"1100\" y=\"600\" width=\"110\" height=\"140\" rx=\"14\" fill=\"#F5C518\"/><rect x=\"1100\" y=\"600\" width=\"110\" height=\"22\" fill=\"#E8A010\"/><rect x=\"1100\" y=\"718\" width=\"110\" height=\"22\" fill=\"#E8A010\"/><circle cx=\"1155\" cy=\"670\" r=\"28\" fill=\"#F58220\"/></svg>"
+   },
+   "characters": [
+    {
+     "id": "laddu",
+     "x": 840,
+     "y": 955,
+     "height": 440,
+     "facing": "right",
+     "action": "bounce"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "tummy"
+    },
+    {
+     "at": "line:2",
+     "name": "ding"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "laddu",
+     "emotion": "hungry, excited",
+     "text": "भूख लगी! सेब खाऊँ... या चिप्स?"
+    },
+    {
+     "emotion": "playful question",
+     "text": "बच्चों, बताओ! कौन सा हमें ताकतवर बनाता है?",
+     "pause": 2.0
+    },
+    {
+     "emotion": "cheering",
+     "text": "सेब! सेब है हेल्दी! शाबाश!"
+    }
+   ],
+   "popups": [
+    {
+     "at": "line:2",
+     "text": "सेब",
+     "sub": "Apple = Healthy",
+     "shape": "heart",
+     "color": "#E8333E",
+     "sound": "ding"
+    }
+   ]
+  },
+  {
+   "time_of_day": "day",
+   "camera": "drift",
+   "ambience": "birds",
+   "particles": "none",
+   "transition": "smoothleft",
+   "background": "a bright, colourful Indian village kitchen verandah with a wooden table, brass pots, a fruit basket and sunlight through a window",
+   "layers": {
+    "mid": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><g transform=\"translate(0,-70)\"><path d=\"M1090 640 L1180 660 L1110 820 Z\" fill=\"#F58220\"/><path d=\"M1120 690 L1140 694 M1112 730 L1130 734\" stroke=\"#C85A10\" stroke-width=\"5\"/><path d=\"M1130 650 L1160 600 M1140 655 L1185 615 M1125 648 L1135 595\" stroke=\"#3DAA4A\" stroke-width=\"12\" stroke-linecap=\"round\"/></g><circle cx=\"1130\" cy=\"870\" r=\"34\" fill=\"#E84FA8\"/><path d=\"M1108 870 a22 22 0 0 1 44 0\" stroke=\"#fff\" stroke-width=\"8\" fill=\"none\"/><path d=\"M1096 870 L1066 850 L1066 890 Z M1164 870 L1194 850 L1194 890 Z\" fill=\"#E84FA8\"/></svg>"
+   },
+   "characters": [
+    {
+     "id": "laddu",
+     "x": 840,
+     "y": 955,
+     "height": 440,
+     "facing": "right",
+     "action": "hop"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "pop"
+    },
+    {
+     "at": "line:2",
+     "name": "ding"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "laddu",
+     "emotion": "curious, licking lips",
+     "text": "अब गाजर... या टॉफ़ी?"
+    },
+    {
+     "emotion": "playful question",
+     "text": "सोचो... सोचो... ज़ोर से बोलो!",
+     "pause": 2.0
+    },
+    {
+     "emotion": "happy, sing-song",
+     "text": "गाजर! गाजर खाओ, आँखें चमकाओ!"
+    }
+   ],
+   "popups": [
+    {
+     "at": "line:2",
+     "text": "गाजर",
+     "sub": "Carrot = Healthy",
+     "shape": "triangle",
+     "color": "#F58220",
+     "sound": "ding"
+    }
+   ]
+  },
+  {
+   "time_of_day": "day",
+   "camera": "pull_out",
+   "ambience": "birds",
+   "particles": "confetti",
+   "transition": "circleopen",
+   "background": "a bright, colourful Indian village kitchen verandah with a wooden table, brass pots, a fruit basket and sunlight through a window",
+   "characters": [
+    {
+     "id": "laddu",
+     "x": 820,
+     "y": 955,
+     "height": 440,
+     "facing": "right",
+     "action": "dance"
+    },
+    {
+     "id": "golu",
+     "x": 1110,
+     "y": 955,
+     "height": 250,
+     "facing": "left",
+     "action": "hop",
+     "enter": "pop"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "boing"
+    },
+    {
+     "at": "line:1",
+     "name": "bleat"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "laddu",
+     "emotion": "proud, flexing",
+     "text": "सेब और गाजर खाकर... मैं बन गया पहलवान!"
+    },
+    {
+     "speaker": "golu",
+     "emotion": "cheeky, crunching",
+     "text": "में-में! कुरकुर!"
+    },
+    {
+     "emotion": "cheering",
+     "text": "हेल्दी खाओ, मज़बूत बन जाओ!"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,180 @@
+{
+ "date": "2026-12-14-2",
+ "format": "short",
+ "short_type": "gag",
+ "title": "Baag Mein Sher?! 🦁😂 Laddu Ka Raaz | Funny Hindi Cartoon #shorts",
+ "thumbnail_text": "बाग़ में शेर?!",
+ "description": "Baag se aayi zor ki dahaad! Chintu ko laga sher aa gaya... par aawaz aa kahaan se rahi thi?",
+ "moral": "",
+ "tags": [
+  "funny cartoon",
+  "hindi comedy",
+  "kids cartoon",
+  "sher",
+  "laddu chintu"
+ ],
+ "hashtags": [
+  "#FunnyCartoon",
+  "#HindiCartoon"
+ ],
+ "music": "playful",
+ "cta": "और हँसी कल! सब्सक्राइब करो!",
+ "narrator_gemini": {
+  "voice": "Leda",
+  "style": "a warm, cheerful Indian storyteller didi talking to small children"
+ },
+ "trend": "scary lion roar with a funny reveal (comedy Shorts)",
+ "scenes": [
+  {
+   "time_of_day": "day",
+   "camera": "push_in",
+   "ambience": "birds",
+   "particles": "none",
+   "transition": "fade",
+   "background": "a lush green Indian village garden with tall bushes, a guava tree, marigold flowers and a little stone path",
+   "characters": [
+    {
+     "id": "chintu",
+     "x": 820,
+     "y": 955,
+     "height": 440,
+     "facing": "right",
+     "action": "shake"
+    },
+    {
+     "id": "laddu",
+     "x": 1100,
+     "y": 955,
+     "height": 430,
+     "facing": "left",
+     "action": "idle"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "tummy"
+    },
+    {
+     "at": "line:1",
+     "name": "zip"
+    }
+   ],
+   "narration": [
+    {
+     "emotion": "scared whisper",
+     "text": "ग्र्र्र्र्र! अरे... ये शेर की आवाज़ है?!"
+    },
+    {
+     "speaker": "chintu",
+     "emotion": "panicking, glasses sliding",
+     "text": "लड्डू! बाग़ में शेर है! छुप जाओ!"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "scared, shaking",
+     "text": "श-श-शेर? कहाँ?"
+    }
+   ]
+  },
+  {
+   "time_of_day": "day",
+   "camera": "still",
+   "ambience": "birds",
+   "particles": "none",
+   "transition": "dissolve",
+   "background": "a lush green Indian village garden with tall bushes, a guava tree, marigold flowers and a little stone path",
+   "characters": [
+    {
+     "id": "chintu",
+     "x": 800,
+     "y": 955,
+     "height": 440,
+     "facing": "right",
+     "action": "spin"
+    },
+    {
+     "id": "laddu",
+     "x": 1100,
+     "y": 955,
+     "height": 430,
+     "facing": "left",
+     "action": "shake"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "tummy"
+    },
+    {
+     "at": "line:1",
+     "name": "steps"
+    }
+   ],
+   "narration": [
+    {
+     "emotion": "suspense, louder",
+     "text": "फिर से... ग्र्र्र्र्र्र्र!"
+    },
+    {
+     "speaker": "chintu",
+     "emotion": "tiptoeing, nervous",
+     "text": "आवाज़ यहीं पास से आ रही है... बहुत पास!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "day",
+   "camera": "push_in",
+   "ambience": "birds",
+   "particles": "leaves",
+   "transition": "smoothright",
+   "background": "a lush green Indian village garden with tall bushes, a guava tree, marigold flowers and a little stone path",
+   "characters": [
+    {
+     "id": "chintu",
+     "x": 900,
+     "y": 955,
+     "height": 440,
+     "facing": "right",
+     "action": "shake"
+    },
+    {
+     "id": "laddu",
+     "x": 1080,
+     "y": 955,
+     "height": 430,
+     "facing": "left",
+     "action": "laugh"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "tummy"
+    },
+    {
+     "at": "line:2",
+     "name": "giggle"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "chintu",
+     "emotion": "shocked, ear to tummy",
+     "text": "रुको... ये आवाज़... तुम्हारे पेट से?!"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "sheepish, giggling",
+     "text": "हे हे... शेर नहीं, मेरा पेट! भूख लगी है!"
+    },
+    {
+     "emotion": "giggling",
+     "text": "लड्डू का पेट... जंगल का राजा!"
+    }
+   ]
+  }
+ ]
+}
