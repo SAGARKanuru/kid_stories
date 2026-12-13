@@ -1,0 +1,165 @@
+{
+ "date": "2026-12-13-2",
+ "format": "short",
+ "short_type": "gag",
+ "title": "Chintu Ka Jadoo! 🪄😂 Laddoo Gayab | Funny Hindi Cartoon #shorts",
+ "thumbnail_text": "जादू से लड्डू गायब!",
+ "description": "Chintu ne kaha woh jadoo se laddoo gayab kar dega. Aur laddoo sach mein gayab ho gaya... par kaise?",
+ "moral": "",
+ "tags": [
+  "funny cartoon",
+  "hindi comedy",
+  "kids cartoon",
+  "jadoo",
+  "laddoo"
+ ],
+ "hashtags": [
+  "#FunnyCartoon",
+  "#HindiCartoon"
+ ],
+ "music": "playful",
+ "cta": "और हँसी कल! सब्सक्राइब करो!",
+ "narrator_gemini": {
+  "voice": "Leda",
+  "style": "a warm, cheerful Indian storyteller didi talking to small children"
+ },
+ "trend": "one-joke comedy Short with a surprise reveal",
+ "scenes": [
+  {
+   "time_of_day": "day",
+   "camera": "push_in",
+   "ambience": "birds",
+   "particles": "sparkles",
+   "transition": "fade",
+   "background": "a colourful Indian village street corner with a small sweet shop, marigold garlands and a wooden bench",
+   "characters": [
+    {
+     "id": "chintu",
+     "x": 800,
+     "y": 955,
+     "height": 440,
+     "facing": "right",
+     "action": "bounce"
+    },
+    {
+     "id": "laddu",
+     "x": 1100,
+     "y": 955,
+     "height": 430,
+     "facing": "left",
+     "action": "idle"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "drumroll"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "chintu",
+     "emotion": "grand, show-off magician",
+     "text": "देवियों और सज्जनों! मैं जादू से लड्डू गायब करूँगा!"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "worried, hugging his sweet",
+     "text": "मेरा लड्डू? नहीं-नहीं-नहीं!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "day",
+   "camera": "still",
+   "ambience": "birds",
+   "particles": "none",
+   "transition": "dissolve",
+   "background": "a colourful Indian village street corner with a small sweet shop, marigold garlands and a wooden bench",
+   "characters": [
+    {
+     "id": "chintu",
+     "x": 800,
+     "y": 955,
+     "height": 440,
+     "facing": "right",
+     "action": "spin"
+    },
+    {
+     "id": "laddu",
+     "x": 1100,
+     "y": 955,
+     "height": 430,
+     "facing": "left",
+     "action": "shake"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "twinkle"
+    },
+    {
+     "at": "line:1",
+     "name": "whoosh"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "chintu",
+     "emotion": "dramatic chant",
+     "text": "आँखें बंद! गिली-गिली... छू!"
+    },
+    {
+     "emotion": "amazed",
+     "text": "और लड्डू... सच में गायब!"
+    },
+    {
+     "speaker": "chintu",
+     "emotion": "shocked at himself",
+     "text": "अरे! ये तो सच में काम कर गया!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "day",
+   "camera": "drift",
+   "ambience": "birds",
+   "particles": "none",
+   "transition": "smoothright",
+   "background": "a colourful Indian village street corner with a small sweet shop, marigold garlands and a wooden bench",
+   "characters": [
+    {
+     "id": "golu",
+     "x": 960,
+     "y": 955,
+     "height": 255,
+     "facing": "right",
+     "action": "dance",
+     "enter": "pop"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "tummy"
+    },
+    {
+     "at": "line:1",
+     "name": "bleat"
+    }
+   ],
+   "narration": [
+    {
+     "emotion": "giggling",
+     "text": "पर असली जादूगर तो... गोलू निकला!"
+    },
+    {
+     "speaker": "golu",
+     "emotion": "full and happy, burping",
+     "text": "में-में... बुर्प!"
+    }
+   ]
+  }
+ ]
+}

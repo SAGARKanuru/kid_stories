@@ -159,4 +159,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except RuntimeError as e:  # e.g. no API credit: the daily scheduled task writes the Shorts instead
+        print(f"::warning title=Shorts writer::{str(e)[:300]}")

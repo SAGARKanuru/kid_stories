@@ -1,0 +1,202 @@
+{
+ "date": "2026-12-13-1",
+ "format": "short",
+ "short_type": "colours",
+ "title": "Kaunsa Rang Hai? 🎈 Laddu Ke Gubbare | Colours Seekho #shorts",
+ "thumbnail_text": "ये कौन सा रंग है?",
+ "description": "Laddu ke paas hain teen rang-birange gubbare! Bachcho, rang pehchaano aur zor se bolo.",
+ "moral": "",
+ "tags": [
+  "colours for kids",
+  "rang seekho",
+  "hindi kahani",
+  "kids learning",
+  "balloons"
+ ],
+ "hashtags": [
+  "#RangSeekho",
+  "#HindiKahani"
+ ],
+ "music": "playful",
+ "cta": "कल नया खेल! सब्सक्राइब करो!",
+ "narrator_gemini": {
+  "voice": "Leda",
+  "style": "a warm, cheerful Indian storyteller didi talking to small children"
+ },
+ "trend": "learn colours with a question and reveal",
+ "scenes": [
+  {
+   "time_of_day": "day",
+   "camera": "push_in",
+   "ambience": "birds",
+   "particles": "none",
+   "transition": "fade",
+   "background": "a sunny Indian village courtyard with a big mango tree, a bright blue painted house and colourful flower pots",
+   "layers": {
+    "mid": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><path d=\"M1040 720 C1045 780 1030 840 1010 900\" stroke=\"#555\" stroke-width=\"4\" fill=\"none\"/><ellipse cx=\"1040\" cy=\"640\" rx=\"70\" ry=\"88\" fill=\"#E8333E\"/><ellipse cx=\"1018\" cy=\"612\" rx=\"16\" ry=\"26\" fill=\"#fff\" opacity=\".55\"/></svg>"
+   },
+   "characters": [
+    {
+     "id": "laddu",
+     "x": 860,
+     "y": 955,
+     "height": 430,
+     "facing": "right",
+     "action": "bounce"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:2",
+     "name": "ding"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "laddu",
+     "emotion": "excited",
+     "text": "देखो! मेरा गुब्बारा! ये किस रंग का है?"
+    },
+    {
+     "emotion": "playful question",
+     "text": "बच्चों, ज़ोर से बोलो!",
+     "pause": 2.0
+    },
+    {
+     "emotion": "happy",
+     "text": "लाल! शाबाश!"
+    }
+   ],
+   "popups": [
+    {
+     "at": "line:2",
+     "text": "लाल",
+     "sub": "Red",
+     "shape": "circle",
+     "color": "#E8333E",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "time_of_day": "day",
+   "camera": "drift",
+   "ambience": "birds",
+   "particles": "none",
+   "transition": "smoothleft",
+   "background": "a sunny Indian village courtyard with a big mango tree, a bright blue painted house and colourful flower pots",
+   "layers": {
+    "mid": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><path d=\"M1050 720 C1055 780 1040 840 1020 900\" stroke=\"#555\" stroke-width=\"4\" fill=\"none\"/><ellipse cx=\"1050\" cy=\"640\" rx=\"70\" ry=\"88\" fill=\"#2F7BE8\"/><ellipse cx=\"1028\" cy=\"612\" rx=\"16\" ry=\"26\" fill=\"#fff\" opacity=\".55\"/></svg>"
+   },
+   "characters": [
+    {
+     "id": "laddu",
+     "x": 850,
+     "y": 955,
+     "height": 430,
+     "facing": "right",
+     "action": "hop"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "pop"
+    },
+    {
+     "at": "line:2",
+     "name": "ding"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "laddu",
+     "emotion": "proud",
+     "text": "और ये वाला? ये किस रंग का है?"
+    },
+    {
+     "emotion": "playful question",
+     "text": "सोचो... सोचो...",
+     "pause": 2.0
+    },
+    {
+     "emotion": "cheering",
+     "text": "नीला! बिल्कुल सही!"
+    }
+   ],
+   "popups": [
+    {
+     "at": "line:2",
+     "text": "नीला",
+     "sub": "Blue",
+     "shape": "circle",
+     "color": "#2F7BE8",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "time_of_day": "day",
+   "camera": "pull_out",
+   "ambience": "birds",
+   "particles": "confetti",
+   "transition": "circleopen",
+   "background": "a sunny Indian village courtyard with a big mango tree, a bright blue painted house and colourful flower pots",
+   "characters": [
+    {
+     "id": "laddu",
+     "x": 820,
+     "y": 955,
+     "height": 430,
+     "facing": "right",
+     "action": "laugh"
+    },
+    {
+     "id": "golu",
+     "x": 1110,
+     "y": 955,
+     "height": 250,
+     "facing": "left",
+     "action": "hop",
+     "enter": "pop"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "bonk"
+    },
+    {
+     "at": "line:1",
+     "name": "bleat"
+    }
+   ],
+   "narration": [
+    {
+     "emotion": "funny surprise",
+     "text": "पर तीसरा पीला गुब्बारा... गोलू ने फोड़ दिया!"
+    },
+    {
+     "speaker": "golu",
+     "emotion": "cheeky",
+     "text": "में-में!"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "laughing",
+     "text": "अरे गोलू! पीला तो गया!"
+    }
+   ],
+   "popups": [
+    {
+     "at": "line:0",
+     "text": "पीला",
+     "sub": "Yellow",
+     "shape": "circle",
+     "color": "#F5C518",
+     "count": 1
+    }
+   ]
+  }
+ ]
+}

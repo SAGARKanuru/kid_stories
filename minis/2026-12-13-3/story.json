@@ -1,0 +1,148 @@
+{
+ "date": "2026-12-13-3",
+ "format": "short",
+ "short_type": "moral",
+ "title": "Pinky Ki Aadhi Pencil ✏️❤️ Baantne Ki Kahani | Moral Story #shorts",
+ "thumbnail_text": "पिंकी ने पेंसिल तोड़ दी!",
+ "description": "Exam se pehle Chintu ki pencil kho gayi. Pinky ke paas sirf ek pencil thi... phir usne kya kiya?",
+ "moral": "बाँटने से खुशी दुगनी होती है।",
+ "tags": [
+  "moral story",
+  "hindi kahani",
+  "sharing",
+  "bacchon ki kahani",
+  "school story"
+ ],
+ "hashtags": [
+  "#MoralStory",
+  "#HindiKahani"
+ ],
+ "music": "gentle",
+ "cta": "रोज़ नई कहानी! सब्सक्राइब करो!",
+ "narrator_gemini": {
+  "voice": "Leda",
+  "style": "a warm, cheerful Indian storyteller didi talking to small children"
+ },
+ "trend": "emotional small-kindness story Short",
+ "scenes": [
+  {
+   "time_of_day": "indoor",
+   "camera": "push_in",
+   "ambience": "indoor",
+   "particles": "dust",
+   "transition": "fade",
+   "background": "a bright, cheerful Indian village school classroom with wooden desks, a green chalkboard and sunlight through windows",
+   "characters": [
+    {
+     "id": "chintu",
+     "x": 1100,
+     "y": 955,
+     "height": 440,
+     "facing": "left",
+     "action": "shake"
+    },
+    {
+     "id": "pinky",
+     "x": 810,
+     "y": 955,
+     "height": 420,
+     "facing": "right",
+     "action": "idle"
+    }
+   ],
+   "narration": [
+    {
+     "emotion": "tense, gentle",
+     "text": "टेस्ट शुरू होने वाला था... और चिंटू की पेंसिल खो गई।"
+    },
+    {
+     "speaker": "chintu",
+     "emotion": "panicking, close to tears",
+     "text": "मेरी पेंसिल! अब मैं कैसे लिखूँगा?"
+    }
+   ]
+  },
+  {
+   "time_of_day": "indoor",
+   "camera": "still",
+   "ambience": "indoor",
+   "particles": "none",
+   "transition": "dissolve",
+   "background": "a bright, cheerful Indian village school classroom with wooden desks, a green chalkboard and sunlight through windows",
+   "characters": [
+    {
+     "id": "pinky",
+     "x": 900,
+     "y": 955,
+     "height": 420,
+     "facing": "right",
+     "action": "idle"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:1",
+     "name": "knock"
+    }
+   ],
+   "narration": [
+    {
+     "emotion": "soft, thoughtful",
+     "text": "पिंकी के पास भी बस एक ही पेंसिल थी।"
+    },
+    {
+     "emotion": "surprised",
+     "text": "उसने सोचा... और... कट्ट! पेंसिल के दो टुकड़े कर दिए!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "indoor",
+   "camera": "pull_out",
+   "ambience": "indoor",
+   "particles": "sparkles",
+   "transition": "circleopen",
+   "background": "a bright, cheerful Indian village school classroom with wooden desks, a green chalkboard and sunlight through windows",
+   "characters": [
+    {
+     "id": "pinky",
+     "x": 810,
+     "y": 955,
+     "height": 420,
+     "facing": "right",
+     "action": "bounce"
+    },
+    {
+     "id": "chintu",
+     "x": 1100,
+     "y": 955,
+     "height": 440,
+     "facing": "left",
+     "action": "dance"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "chime"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "pinky",
+     "emotion": "warm, smiling",
+     "text": "ये लो चिंटू, आधी तुम्हारी!"
+    },
+    {
+     "speaker": "chintu",
+     "emotion": "overjoyed",
+     "text": "थैंक यू पिंकी! तुम सबसे अच्छी दोस्त हो!"
+    },
+    {
+     "emotion": "warm, heartfelt",
+     "text": "बाँटने से खुशी दुगनी होती है।"
+    }
+   ]
+  }
+ ]
+}
