@@ -1,0 +1,182 @@
+{
+ "date": "2026-12-15-2",
+ "format": "short",
+ "short_type": "spooky-funny",
+ "title": "Amrood Ke Ped Mein Bhoot?! 👻😱 Raat Ka Raaz | Funny Hindi Cartoon #shorts",
+ "thumbnail_text": "पेड़ में कौन है?",
+ "description": "Raat ko amrood ke ped se aayi 'Aaaa-uuuu!' ki aawaz. Chintu ko laga bhoot hai... par asli raaz kya tha?",
+ "moral": "",
+ "tags": [
+  "funny cartoon",
+  "hindi cartoon",
+  "spooky funny",
+  "bhoot wali kahani",
+  "kids cartoon"
+ ],
+ "hashtags": [
+  "#FunnyCartoon",
+  "#HindiCartoon"
+ ],
+ "music": "playful",
+ "cta": "और हँसी कल! सब्सक्राइब करो!",
+ "narrator_gemini": {
+  "voice": "Leda",
+  "style": "a warm, cheerful Indian storyteller didi talking to small children"
+ },
+ "trend": "scary-then-funny mystery Short with a silly reveal",
+ "scenes": [
+  {
+   "time_of_day": "night",
+   "camera": "push_in",
+   "ambience": "night",
+   "particles": "fireflies",
+   "transition": "fade",
+   "background": "a quiet Indian village courtyard at night with a big guava tree, a glowing clay lamp on a doorstep and a round moon",
+   "characters": [
+    {
+     "id": "chintu",
+     "x": 820,
+     "y": 955,
+     "height": 440,
+     "facing": "right",
+     "action": "shake"
+    },
+    {
+     "id": "pinky",
+     "x": 1100,
+     "y": 955,
+     "height": 420,
+     "facing": "left",
+     "action": "idle"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "whoosh"
+    }
+   ],
+   "narration": [
+    {
+     "emotion": "spooky whisper",
+     "text": "आआआ-ऊऊऊ! पेड़ से अजीब आवाज़!"
+    },
+    {
+     "speaker": "chintu",
+     "emotion": "nervous, glasses sliding",
+     "text": "पिंकी! अमरूद के पेड़ में भूत है!"
+    },
+    {
+     "speaker": "pinky",
+     "emotion": "brave, rolling her eyes",
+     "text": "भूत-वूत कुछ नहीं। चलो देखते हैं!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "night",
+   "camera": "still",
+   "ambience": "night",
+   "particles": "fireflies",
+   "transition": "dissolve",
+   "background": "a quiet Indian village courtyard at night with a big guava tree, a glowing clay lamp on a doorstep and a round moon",
+   "characters": [
+    {
+     "id": "chintu",
+     "x": 800,
+     "y": 955,
+     "height": 440,
+     "facing": "right",
+     "action": "wobble"
+    },
+    {
+     "id": "pinky",
+     "x": 1060,
+     "y": 955,
+     "height": 420,
+     "facing": "right",
+     "action": "walk"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "steps"
+    },
+    {
+     "at": "line:1",
+     "name": "drumroll"
+    }
+   ],
+   "narration": [
+    {
+     "emotion": "suspense",
+     "text": "धीरे... धीरे... दबे पाँव..."
+    },
+    {
+     "emotion": "louder, spooky",
+     "text": "फिर से... आआआ-ऊऊऊ!"
+    },
+    {
+     "speaker": "chintu",
+     "emotion": "whispering, scared",
+     "text": "उह-ओह! मैं तो चला!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "night",
+   "camera": "pull_out",
+   "ambience": "night",
+   "particles": "sparkles",
+   "transition": "circleopen",
+   "background": "a quiet Indian village courtyard at night with a big guava tree, a glowing clay lamp on a doorstep and a round moon",
+   "characters": [
+    {
+     "id": "mirchi",
+     "x": 960,
+     "y": 955,
+     "height": 240,
+     "facing": "left",
+     "action": "bounce",
+     "enter": "pop"
+    },
+    {
+     "id": "dadaji",
+     "x": 1180,
+     "y": 955,
+     "height": 460,
+     "facing": "left",
+     "action": "sleep",
+     "enter": "pop"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "pop"
+    },
+    {
+     "at": "line:2",
+     "name": "giggle"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "mirchi",
+     "emotion": "squawky sing-song, yawning",
+     "text": "आआआ-ऊऊऊ! सो जाओ! सो जाओ!"
+    },
+    {
+     "emotion": "giggling reveal",
+     "text": "भूत नहीं... मिर्ची! दादाजी की जम्हाई की नकल!"
+    },
+    {
+     "speaker": "dadaji",
+     "emotion": "big sleepy yawn",
+     "text": "आआआ-ऊऊऊ... हो हो हो!"
+    }
+   ]
+  }
+ ]
+}

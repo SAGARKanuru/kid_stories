@@ -1,0 +1,171 @@
+{
+ "date": "2026-12-15-3",
+ "format": "short",
+ "short_type": "moral",
+ "title": "Laddu Ka Sach ❤️👓 Toota Chashma | Moral Story #shorts",
+ "thumbnail_text": "चश्मा किसने तोड़ा?",
+ "description": "Laddu se Dadaji ka chashma toot gaya, aur ilzaam aaya Golu par! Ab Laddu chup rahega ya sach bolega?",
+ "moral": "सच बोलना ही सबसे बड़ी बहादुरी है।",
+ "tags": [
+  "moral story",
+  "hindi kahani",
+  "honesty",
+  "bacchon ki kahani",
+  "sach bolo"
+ ],
+ "hashtags": [
+  "#MoralStory",
+  "#HindiKahani"
+ ],
+ "music": "gentle",
+ "cta": "रोज़ नई कहानी! सब्सक्राइब करो!",
+ "narrator_gemini": {
+  "voice": "Leda",
+  "style": "a warm, cheerful Indian storyteller didi talking to small children"
+ },
+ "trend": "good habits and saying sorry story Short",
+ "scenes": [
+  {
+   "time_of_day": "indoor",
+   "camera": "push_in",
+   "ambience": "indoor",
+   "particles": "none",
+   "transition": "fade",
+   "background": "a cosy Indian village home sitting room with a wooden charpai, a small low table, a window and a colourful rug",
+   "layers": {
+    "mid": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><g transform=\"rotate(-8 1000 930)\"><circle cx=\"965\" cy=\"925\" r=\"24\" fill=\"#DDEFFF\" opacity=\".6\" stroke=\"#D9A632\" stroke-width=\"6\"/><circle cx=\"1035\" cy=\"925\" r=\"24\" fill=\"#DDEFFF\" opacity=\".6\" stroke=\"#D9A632\" stroke-width=\"6\"/><path d=\"M989 922 q11 -8 22 0\" stroke=\"#D9A632\" stroke-width=\"5\" fill=\"none\"/><path d=\"M952 910 L978 940 M1022 912 L1046 936\" stroke=\"#555\" stroke-width=\"3\"/></g></svg>"
+   },
+   "characters": [
+    {
+     "id": "laddu",
+     "x": 1100,
+     "y": 955,
+     "height": 430,
+     "facing": "left",
+     "action": "shake"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "bonk"
+    }
+   ],
+   "narration": [
+    {
+     "emotion": "surprised, worried",
+     "text": "कड़क! लड्डू दादाजी के चश्मे पर बैठ गया!"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "panicking whisper",
+     "text": "अरे नहीं! दादाजी का चश्मा टूट गया!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "indoor",
+   "camera": "still",
+   "ambience": "indoor",
+   "particles": "none",
+   "transition": "dissolve",
+   "background": "a cosy Indian village home sitting room with a wooden charpai, a small low table, a window and a colourful rug",
+   "characters": [
+    {
+     "id": "dadaji",
+     "x": 780,
+     "y": 955,
+     "height": 460,
+     "facing": "right",
+     "action": "idle"
+    },
+    {
+     "id": "golu",
+     "x": 1000,
+     "y": 955,
+     "height": 245,
+     "facing": "left",
+     "action": "idle"
+    },
+    {
+     "id": "laddu",
+     "x": 1190,
+     "y": 955,
+     "height": 430,
+     "facing": "left",
+     "action": "wobble"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:1",
+     "name": "bleat"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "dadaji",
+     "emotion": "puzzled, gentle",
+     "text": "मेरा चश्मा किसने तोड़ा? गोलू, तुमने?"
+    },
+    {
+     "speaker": "golu",
+     "emotion": "sad, confused",
+     "text": "में-में..."
+    },
+    {
+     "emotion": "soft, thoughtful",
+     "text": "लड्डू चुप रह सकता था... पर उसने हिम्मत की।"
+    }
+   ]
+  },
+  {
+   "time_of_day": "indoor",
+   "camera": "pull_out",
+   "ambience": "indoor",
+   "particles": "sparkles",
+   "transition": "circleopen",
+   "background": "a cosy Indian village home sitting room with a wooden charpai, a small low table, a window and a colourful rug",
+   "characters": [
+    {
+     "id": "laddu",
+     "x": 820,
+     "y": 955,
+     "height": 430,
+     "facing": "right",
+     "action": "idle"
+    },
+    {
+     "id": "dadaji",
+     "x": 1100,
+     "y": 955,
+     "height": 460,
+     "facing": "left",
+     "action": "laugh"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:1",
+     "name": "chime"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "laddu",
+     "emotion": "brave, honest, a bit shy",
+     "text": "दादाजी, गोलू ने नहीं, मैंने तोड़ा। सॉरी!"
+    },
+    {
+     "speaker": "dadaji",
+     "emotion": "warm, proud, chuckling",
+     "text": "शाबाश बेटा! सच बोलना सबसे बड़ी बहादुरी है। हो हो हो!"
+    },
+    {
+     "emotion": "warm, heartfelt",
+     "text": "सच बोलो, तो दिल हल्का हो जाता है।"
+    }
+   ]
+  }
+ ]
+}

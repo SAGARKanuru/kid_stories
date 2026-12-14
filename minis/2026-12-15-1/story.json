@@ -1,0 +1,197 @@
+{
+ "date": "2026-12-15-1",
+ "format": "short",
+ "short_type": "shapes",
+ "title": "Gol, Tikona, Chaukor! 🔺🟡 Golu Ki Thaali | Shapes Seekho #shorts",
+ "thumbnail_text": "ये कौन सी शेप है?",
+ "description": "Golu ki thaali mein hai roti, samosa aur biscuit! Bachcho, shape pehchaano aur zor se bolo.",
+ "moral": "",
+ "tags": [
+  "shapes for kids",
+  "shapes seekho",
+  "hindi kahani",
+  "kids learning",
+  "toddler learning"
+ ],
+ "hashtags": [
+  "#ShapesSeekho",
+  "#HindiKahani"
+ ],
+ "music": "playful",
+ "cta": "कल नया खेल! सब्सक्राइब करो!",
+ "narrator_gemini": {
+  "voice": "Leda",
+  "style": "a warm, cheerful Indian storyteller didi talking to small children"
+ },
+ "trend": "food vocabulary learning Short with a question and reveal",
+ "scenes": [
+  {
+   "time_of_day": "indoor",
+   "camera": "push_in",
+   "ambience": "indoor",
+   "particles": "none",
+   "transition": "fade",
+   "background": "a bright, cosy Indian village kitchen with a low wooden table, brass pots on shelves and a sunny window",
+   "layers": {
+    "mid": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><ellipse cx=\"1110\" cy=\"900\" rx=\"120\" ry=\"26\" fill=\"#E9EEF2\" stroke=\"#9AA7B0\" stroke-width=\"5\"/><circle cx=\"1110\" cy=\"860\" r=\"62\" fill=\"#E2B36A\" stroke=\"#B9823E\" stroke-width=\"5\"/><circle cx=\"1090\" cy=\"845\" r=\"9\" fill=\"#A86A2E\" opacity=\".6\"/><circle cx=\"1130\" cy=\"872\" r=\"7\" fill=\"#A86A2E\" opacity=\".6\"/></svg>"
+   },
+   "characters": [
+    {
+     "id": "golu",
+     "x": 860,
+     "y": 955,
+     "height": 250,
+     "facing": "right",
+     "action": "bounce"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "bleat"
+    },
+    {
+     "at": "line:2",
+     "name": "ding"
+    }
+   ],
+   "narration": [
+    {
+     "emotion": "excited",
+     "text": "गोलू की थाली में रोटी! रोटी कैसी है?"
+    },
+    {
+     "emotion": "playful question",
+     "text": "बच्चों, ज़ोर से बोलो!",
+     "pause": 2.0
+    },
+    {
+     "emotion": "cheering",
+     "text": "गोल! शाबाश!"
+    }
+   ],
+   "popups": [
+    {
+     "at": "line:2",
+     "text": "गोल",
+     "sub": "Circle",
+     "shape": "circle",
+     "color": "#F5A623",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "time_of_day": "indoor",
+   "camera": "drift",
+   "ambience": "indoor",
+   "particles": "none",
+   "transition": "smoothleft",
+   "background": "a bright, cosy Indian village kitchen with a low wooden table, brass pots on shelves and a sunny window",
+   "layers": {
+    "mid": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><ellipse cx=\"1110\" cy=\"900\" rx=\"120\" ry=\"26\" fill=\"#E9EEF2\" stroke=\"#9AA7B0\" stroke-width=\"5\"/><path d=\"M1110 790 L1180 890 L1040 890Z\" fill=\"#E8A13A\" stroke=\"#B36F1C\" stroke-width=\"6\" stroke-linejoin=\"round\"/></svg>"
+   },
+   "characters": [
+    {
+     "id": "golu",
+     "x": 850,
+     "y": 955,
+     "height": 250,
+     "facing": "right",
+     "action": "hop"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "pop"
+    },
+    {
+     "at": "line:2",
+     "name": "ding"
+    }
+   ],
+   "narration": [
+    {
+     "emotion": "curious",
+     "text": "अब आया समोसा! समोसा कैसा है?"
+    },
+    {
+     "emotion": "playful question",
+     "text": "सोचो... सोचो...",
+     "pause": 2.0
+    },
+    {
+     "emotion": "happy",
+     "text": "तिकोना! बिल्कुल सही!"
+    }
+   ],
+   "popups": [
+    {
+     "at": "line:2",
+     "text": "तिकोना",
+     "sub": "Triangle",
+     "shape": "triangle",
+     "color": "#3BA55C",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "time_of_day": "indoor",
+   "camera": "pull_out",
+   "ambience": "indoor",
+   "particles": "confetti",
+   "transition": "circleopen",
+   "background": "a bright, cosy Indian village kitchen with a low wooden table, brass pots on shelves and a sunny window",
+   "layers": {
+    "mid": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><ellipse cx=\"1110\" cy=\"900\" rx=\"120\" ry=\"26\" fill=\"#E9EEF2\" stroke=\"#9AA7B0\" stroke-width=\"5\"/><rect x=\"1050\" y=\"805\" width=\"120\" height=\"85\" rx=\"8\" fill=\"#D9A55B\" stroke=\"#9E6B2C\" stroke-width=\"5\"/><circle cx=\"1080\" cy=\"830\" r=\"6\" fill=\"#9E6B2C\"/><circle cx=\"1140\" cy=\"830\" r=\"6\" fill=\"#9E6B2C\"/><circle cx=\"1110\" cy=\"865\" r=\"6\" fill=\"#9E6B2C\"/></svg>"
+   },
+   "characters": [
+    {
+     "id": "golu",
+     "x": 840,
+     "y": 955,
+     "height": 250,
+     "facing": "right",
+     "action": "dance"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:1",
+     "name": "ding"
+    },
+    {
+     "at": "line:2",
+     "name": "tummy"
+    }
+   ],
+   "narration": [
+    {
+     "emotion": "playful question",
+     "text": "और ये बिस्कुट कैसा है?",
+     "pause": 2.0
+    },
+    {
+     "emotion": "cheering",
+     "text": "चौकोर! वाह!"
+    },
+    {
+     "emotion": "giggling",
+     "text": "पर गोलू ने सब खा लिया... अब गोलू का पेट गोल!"
+    }
+   ],
+   "popups": [
+    {
+     "at": "line:1",
+     "text": "चौकोर",
+     "sub": "Square",
+     "shape": "square",
+     "color": "#2F7BE8",
+     "count": 1
+    }
+   ]
+  }
+ ]
+}
