@@ -115,11 +115,17 @@ def main():
     if not todo:
         print(f"Shorts for {date} already written")
         return
+    kinds = dict(KINDS)
+    if datetime.strptime(date, "%Y-%m-%d").weekday() in (1, 3, 5):  # Tue, Thu, Sat
+        kinds[2] = ("spooky-funny gag (ages 4-10), short_type 'spooky-funny': a spooky hook (a 'ghost', glowing "
+                    "eyes in the dark, a strange sound at night), a little suspense, then a silly or sweet reveal "
+                    "(Golu under a bedsheet, Mirchi copying a sound, a lost kitten) - suspense, never horror; follow "
+                    "'Spooky-funny' in the rules")
     system = ("You write original, kind, very funny Hindi YouTube Shorts for small children for the channel "
               f"{cfg_all['channel_name']}, starring our own cast in the village Masti Nagar. You follow the rules "
               "exactly and answer with JSON only.\n\n" + _context(date))
     ask = (f"Write {len(todo)} Shorts for {date}: "
-           + "; ".join(f"minis/{date}-{k} = {KINDS[k]}" for k in todo)
+           + "; ".join(f"minis/{date}-{k} = {kinds[k]}" for k in todo)
            + ". Each one is a complete story.json like this example (same keys; set date to "
            f"'{date}-N'):\n```json\n{json.dumps(EXAMPLE, ensure_ascii=False)}\n```\n"
            "Rules: Hindi Devanagari in every narration text, cta and thumbnail_text; Roman-Hindi title with 1-2 emoji "
