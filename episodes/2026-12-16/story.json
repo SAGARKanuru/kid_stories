@@ -1,0 +1,777 @@
+{
+ "date": "2026-12-16",
+ "format": "transformation",
+ "trend": "ice videos and tiny science questions for kids (ice madness, ice pops, \"is snow clean?\") + opposites",
+ "title": "Thanda Ya Garam? 🧊 Golu Ki Ghanti Song | Hindi Rhymes for Kids",
+ "theme": "asking for help",
+ "learning": "opposites: hot and cold (ठंडा और गरम)",
+ "moral": "मदद माँगना समझदारी है।",
+ "cold_open": true,
+ "intro": "नमस्ते दोस्तों! लिटिल लैंटर्न स्टोरीज़ में स्वागत है! आज का गाना... ठंडा या गरम!",
+ "outro": "द एंड! याद रखना: मदद माँगना समझदारी है। फिर मिलेंगे... बाय-बाय!",
+ "description": "ठंडा या गरम? गोलू की घंटी का गाना | बच्चों की हिंदी कविताएँ\nGolu ki sunehri ghanti barf mein jam gayi! Barah baje mela shuru hona hai, aur ghanti ke bina mela nahi. Pankha, jhappi aur kambal... kya kisi se barf pighlegi? Laddu, Chintu, Pinky, Dadaji aur Golu ke saath seekho thanda aur garam (hot and cold), ek mazedaar gaane ke saath.",
+ "tags": [
+  "thanda garam",
+  "hot and cold for kids",
+  "opposites in hindi",
+  "ice melting",
+  "hindi rhymes",
+  "kids songs",
+  "hindi kids story",
+  "toddler learning",
+  "science for kids",
+  "Laddu and Chintu",
+  "Golu",
+  "Masti Nagar",
+  "hindi cartoon"
+ ],
+ "music": "playful",
+ "narrator_gemini": {
+  "voice": "Leda",
+  "style": "a warm, cheerful Indian storyteller didi telling a story to small children in simple Hindi, lively, expressive, smiling"
+ },
+ "title_scene": 1,
+ "thumbnail_scene": 0,
+ "thumbnail_text": "घंटी जम गई?!",
+ "short_scene": 3,
+ "scenes": [
+  {
+   "time_of_day": "morning",
+   "camera": "push_in",
+   "ambience": "birds",
+   "particles": "sparkles",
+   "transition": "fade",
+   "background": "a sunny Indian village courtyard with a mango tree, a turquoise painted house, rangoli on the ground and festival paper flags",
+   "layers": {
+    "mid": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><g transform=\"translate(1190 950) scale(1)\"><ellipse cx=\"10\" cy=\"4\" rx=\"165\" ry=\"18\" fill=\"#000\" opacity=\".15\"/><path d=\"M-140 -210 L-100 -250 L160 -250 L160 -30 L125 0 L-140 0Z\" fill=\"#8FD8F5\" stroke=\"#2C86B8\" stroke-width=\"7\" stroke-linejoin=\"round\"/><path d=\"M-140 -210 L-100 -250 L160 -250 L125 -210Z\" fill=\"#E4F8FF\"/><path d=\"M125 -210 L160 -250 L160 -30 L125 0Z\" fill=\"#5DB8E0\"/></g><g transform=\"translate(1185 852) scale(1.15)\"><path d=\"M-12 -62 Q0 -86 12 -62\" stroke=\"#8A5A00\" stroke-width=\"9\" fill=\"none\"/><path d=\"M-52 38 Q-40 20 -38 -14 Q-34 -62 0 -62 Q34 -62 38 -14 Q40 20 52 38Z\" fill=\"#FFC928\" stroke=\"#8A5A00\" stroke-width=\"7\" stroke-linejoin=\"round\"/><path d=\"M-20 -30 Q-24 0 -28 22\" stroke=\"#FFF0A8\" stroke-width=\"9\" fill=\"none\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"48\" r=\"14\" fill=\"#E39A00\" stroke=\"#8A5A00\" stroke-width=\"6\"/></g><g transform=\"translate(1190 950) scale(1)\"><path d=\"M-140 -210 H125 V0 H-140Z\" fill=\"#BFEBFF\" opacity=\".42\"/><path d=\"M-115 -185 L-75 -185 L-115 -120Z M-115 -95 L-50 -185 L-32 -185 L-115 -68Z\" fill=\"#fff\" opacity=\".85\"/><path d=\"M60 -30 l45 -45\" stroke=\"#fff\" stroke-width=\"8\" stroke-linecap=\"round\" opacity=\".8\"/></g></svg>"
+   },
+   "characters": [
+    {
+     "id": "laddu",
+     "x": 480,
+     "y": 955,
+     "height": 410,
+     "facing": "right",
+     "action": "shake"
+    },
+    {
+     "id": "golu",
+     "x": 830,
+     "y": 955,
+     "height": 255,
+     "facing": "right",
+     "action": "hop"
+    },
+    {
+     "id": "chintu",
+     "x": 1530,
+     "y": 955,
+     "height": 430,
+     "facing": "left",
+     "action": "shake"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "whoosh"
+    },
+    {
+     "at": "line:1",
+     "name": "bleat"
+    },
+    {
+     "at": "line:2",
+     "name": "bonk"
+    },
+    {
+     "at": "line:4",
+     "name": "tummy"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "laddu",
+     "emotion": "shocked, pointing",
+     "text": "अरे! गोलू की घंटी... बर्फ़ के अंदर?!"
+    },
+    {
+     "speaker": "golu",
+     "emotion": "panicking",
+     "text": "में?! में-में-में!"
+    },
+    {
+     "emotion": "fast, giggling",
+     "text": "धड़ाम! गोलू ने टक्कर मारी... पर बर्फ़ नहीं टूटी!"
+    },
+    {
+     "speaker": "chintu",
+     "emotion": "panicking, talking fast",
+     "text": "बारह बजे मेला है! घंटी नहीं, तो मेला नहीं!"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "dramatic despair",
+     "text": "मेला नहीं... तो जलेबी नहीं! नहींईईई!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "morning",
+   "camera": "pan_right",
+   "ambience": "birds",
+   "particles": "dust",
+   "transition": "circleopen",
+   "background": "a cosy Indian village verandah with painted pillars, a wooden swing, clay pots, a tulsi plant and soft morning sunlight",
+   "layers": {
+    "mid": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><g><rect x=\"1010\" y=\"850\" width=\"190\" height=\"20\" rx=\"8\" fill=\"#B5713C\" stroke=\"#5E3414\" stroke-width=\"5\"/><path d=\"M1035 870 V950 M1175 870 V950\" stroke=\"#5E3414\" stroke-width=\"14\"/></g><g transform=\"translate(1105 838)\"><path d=\"M-34 -50 L34 -50 L24 10 Q0 18 -24 10Z\" fill=\"#C8643A\" stroke=\"#6E2F16\" stroke-width=\"5\"/><ellipse cx=\"0\" cy=\"-50\" rx=\"34\" ry=\"9\" fill=\"#FFF6E0\" stroke=\"#6E2F16\" stroke-width=\"4\"/><path d=\"M-14 -72 q-12 -18 0 -34 q12 -16 0 -34 M14 -72 q-12 -18 0 -34 q12 -16 0 -34\" stroke=\"#fff\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\" opacity=\".9\"/></g></svg>"
+   },
+   "characters": [
+    {
+     "id": "laddu",
+     "x": 420,
+     "y": 955,
+     "height": 410,
+     "facing": "right",
+     "action": "bounce"
+    },
+    {
+     "id": "chintu",
+     "x": 750,
+     "y": 955,
+     "height": 430,
+     "facing": "right",
+     "action": "bounce"
+    },
+    {
+     "id": "dadaji",
+     "x": 1370,
+     "y": 955,
+     "height": 480,
+     "facing": "left",
+     "action": "idle"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "giggle"
+    },
+    {
+     "at": "line:3",
+     "name": "boing"
+    },
+    {
+     "at": "line:4",
+     "name": "pop"
+    },
+    {
+     "at": "line:6",
+     "name": "twinkle"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "laddu",
+     "emotion": "sheepish giggle",
+     "text": "मैंने घंटी धोकर... बर्फ़ के डिब्बे में रख दी थी। ही ही!"
+    },
+    {
+     "speaker": "dadaji",
+     "emotion": "warm, twinkling",
+     "text": "हो हो हो! बर्फ़ ठंडी, मेरी चाय गरम! मैं मदद करूँ?"
+    },
+    {
+     "speaker": "chintu",
+     "emotion": "over-confident",
+     "text": "नहीं दादाजी! हम खुद कर लेंगे! गाना गाओ!"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "rhythmic sing-song chant, like a nursery rhyme",
+     "text": "ठंडा-ठंडा, ब्र्र्र-ब्र्र्र!"
+    },
+    {
+     "speaker": "chintu",
+     "emotion": "rhythmic sing-song chant, like a nursery rhyme",
+     "text": "गरम-गरम, फू-फू-फू!"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "rhythmic sing-song chant, like a nursery rhyme",
+     "text": "ठंडा पानी बर्फ़ बने!"
+    },
+    {
+     "speaker": "chintu",
+     "emotion": "rhythmic sing-song chant, like a nursery rhyme",
+     "text": "गरम लगे तो टप-टप-टप!"
+    }
+   ],
+   "popups": [
+    {
+     "at": "line:3",
+     "text": "ठंडा",
+     "sub": "Cold • बर्फ़",
+     "shape": "diamond",
+     "color": "#2F9BE8"
+    },
+    {
+     "at": "line:4",
+     "text": "गरम",
+     "sub": "Hot • चाय",
+     "shape": "circle",
+     "color": "#F2612E"
+    }
+   ]
+  },
+  {
+   "time_of_day": "day",
+   "camera": "drift",
+   "ambience": "indoor",
+   "particles": "dust",
+   "transition": "smoothleft",
+   "background": "a cheerful village inventor's shed with a wooden workbench, colourful gears, tools on a yellow wall and a big open window",
+   "layers": {
+    "mid": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><g transform=\"translate(1010 700)\"><rect x=\"-12\" y=\"90\" width=\"24\" height=\"140\" fill=\"#6A5ACD\" stroke=\"#332A78\" stroke-width=\"5\"/><path d=\"M-80 245 Q0 205 80 245Z\" fill=\"#6A5ACD\" stroke=\"#332A78\" stroke-width=\"5\"/><circle r=\"112\" fill=\"#EAF6FF\" opacity=\".75\" stroke=\"#332A78\" stroke-width=\"8\"/><path d=\"M0 0 Q50 -70 8 -98 Q-44 -78 0 0Z\" transform=\"rotate(0)\" fill=\"#FF6B6B\" stroke=\"#332A78\" stroke-width=\"4\"/><path d=\"M0 0 Q50 -70 8 -98 Q-44 -78 0 0Z\" transform=\"rotate(90)\" fill=\"#FFD24A\" stroke=\"#332A78\" stroke-width=\"4\"/><path d=\"M0 0 Q50 -70 8 -98 Q-44 -78 0 0Z\" transform=\"rotate(180)\" fill=\"#FF6B6B\" stroke=\"#332A78\" stroke-width=\"4\"/><path d=\"M0 0 Q50 -70 8 -98 Q-44 -78 0 0Z\" transform=\"rotate(270)\" fill=\"#FFD24A\" stroke=\"#332A78\" stroke-width=\"4\"/><circle r=\"17\" fill=\"#332A78\"/></g><path d=\"M1145 640 q40 -22 75 0 t75 0 M1150 700 q40 -22 75 0 t75 0 M1145 760 q40 -22 75 0 t75 0\" stroke=\"#fff\" stroke-width=\"9\" fill=\"none\" stroke-linecap=\"round\" opacity=\".9\"/></svg>"
+   },
+   "characters": [
+    {
+     "id": "chintu",
+     "x": 560,
+     "y": 955,
+     "height": 430,
+     "facing": "right",
+     "action": "hop"
+    },
+    {
+     "id": "laddu",
+     "x": 1440,
+     "y": 955,
+     "height": 410,
+     "facing": "left",
+     "action": "wobble"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "idea"
+    },
+    {
+     "at": "line:1",
+     "name": "whoosh"
+    },
+    {
+     "at": "line:2",
+     "name": "boing"
+    },
+    {
+     "at": "line:4",
+     "name": "ding"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "chintu",
+     "emotion": "proud inventor, fast",
+     "text": "आइडिया! सुपर पंखा! हवा से बर्फ़ पिघलेगी!"
+    },
+    {
+     "emotion": "fast, giggling",
+     "text": "व्हूऊऊऊश! लड्डू के बाल खड़े... दाँत बजे कट-कट-कट!"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "shivering, teeth chattering",
+     "text": "ब्र्र्र! चिंटू, मैं कुल्फ़ी बन रहा हूँ!"
+    },
+    {
+     "speaker": "chintu",
+     "emotion": "puzzled, asking the viewer",
+     "text": "बच्चों, पंखे की हवा कैसी है? ठंडी... या गरम?",
+     "pause": 2.5
+    },
+    {
+     "speaker": "chintu",
+     "emotion": "realising, sheepish",
+     "text": "ठंडी! उफ़... मेरा प्लान थोड़ा डगमग था!"
+    }
+   ],
+   "popups": [
+    {
+     "at": "line:4",
+     "text": "ठंडी हवा",
+     "sub": "Cold air",
+     "shape": "diamond",
+     "color": "#2F9BE8",
+     "sound": "ding"
+    }
+   ]
+  },
+  {
+   "time_of_day": "day",
+   "camera": "pan_left",
+   "ambience": "wind",
+   "particles": "leaves",
+   "transition": "wipeleft",
+   "background": "a gentle green hill outside an Indian village with yellow mustard fields, a winding path and a bright blue winter sky",
+   "layers": {
+    "mid": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><g transform=\"translate(1080 950) scale(0.95)\"><ellipse cx=\"10\" cy=\"4\" rx=\"165\" ry=\"18\" fill=\"#000\" opacity=\".15\"/><path d=\"M-140 -210 L-100 -250 L160 -250 L160 -30 L125 0 L-140 0Z\" fill=\"#8FD8F5\" stroke=\"#2C86B8\" stroke-width=\"7\" stroke-linejoin=\"round\"/><path d=\"M-140 -210 L-100 -250 L160 -250 L125 -210Z\" fill=\"#E4F8FF\"/><path d=\"M125 -210 L160 -250 L160 -30 L125 0Z\" fill=\"#5DB8E0\"/></g><g transform=\"translate(1075.25 856.9) scale(1.0924999999999998)\"><path d=\"M-12 -62 Q0 -86 12 -62\" stroke=\"#8A5A00\" stroke-width=\"9\" fill=\"none\"/><path d=\"M-52 38 Q-40 20 -38 -14 Q-34 -62 0 -62 Q34 -62 38 -14 Q40 20 52 38Z\" fill=\"#FFC928\" stroke=\"#8A5A00\" stroke-width=\"7\" stroke-linejoin=\"round\"/><path d=\"M-20 -30 Q-24 0 -28 22\" stroke=\"#FFF0A8\" stroke-width=\"9\" fill=\"none\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"48\" r=\"14\" fill=\"#E39A00\" stroke=\"#8A5A00\" stroke-width=\"6\"/></g><g transform=\"translate(1080 950) scale(0.95)\"><path d=\"M-140 -210 H125 V0 H-140Z\" fill=\"#BFEBFF\" opacity=\".42\"/><path d=\"M-115 -185 L-75 -185 L-115 -120Z M-115 -95 L-50 -185 L-32 -185 L-115 -68Z\" fill=\"#fff\" opacity=\".85\"/><path d=\"M60 -30 l45 -45\" stroke=\"#fff\" stroke-width=\"8\" stroke-linecap=\"round\" opacity=\".8\"/></g></svg>"
+   },
+   "characters": [
+    {
+     "id": "laddu",
+     "x": 760,
+     "y": 955,
+     "height": 410,
+     "facing": "right",
+     "action": "wobble"
+    },
+    {
+     "id": "chintu",
+     "x": 420,
+     "y": 955,
+     "height": 430,
+     "facing": "right",
+     "action": "shake"
+    },
+    {
+     "id": "golu",
+     "x": 1560,
+     "y": 955,
+     "height": 250,
+     "facing": "left",
+     "action": "hop"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "tummy"
+    },
+    {
+     "at": "line:1",
+     "name": "boing"
+    },
+    {
+     "at": "line:3",
+     "name": "slide_down"
+    },
+    {
+     "at": "line:4",
+     "name": "bleat"
+    },
+    {
+     "at": "line:5",
+     "name": "bonk"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "laddu",
+     "emotion": "heroic, silly",
+     "text": "मेरा पेट सबसे गरम है! बर्फ़ को झप्पी दूँगा!"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "squealing, shivering",
+     "text": "ब्र्र्र्र! मेरा पेट... जम गया!"
+    },
+    {
+     "speaker": "chintu",
+     "emotion": "alarmed",
+     "text": "लड्डू, बर्फ़ फिसल रही है! रुको!"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "sliding, half scared, half thrilled",
+     "text": "रुकूँ कैसे?! व्हीईईई!"
+    },
+    {
+     "speaker": "golu",
+     "emotion": "laughing goat, cheering",
+     "text": "में-में! में-में!"
+    },
+    {
+     "emotion": "giggling, sports commentator",
+     "text": "और लड्डू... सीधा घास के ढेर में! फुस्स!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "day",
+   "camera": "push_in",
+   "ambience": "birds",
+   "particles": "leaves",
+   "transition": "dissolve",
+   "background": "a shady spot under a huge banyan tree in an Indian village with hanging roots, a stone platform and cool green light",
+   "layers": {
+    "mid": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><g transform=\"translate(1200 950)\"><ellipse cx=\"0\" cy=\"4\" rx=\"205\" ry=\"20\" fill=\"#000\" opacity=\".15\"/><path d=\"M-185 0 Q-190 -130 -150 -230 Q-60 -290 60 -275 Q165 -260 172 -150 Q200 -60 190 0Z\" fill=\"#D8345F\" stroke=\"#7A1230\" stroke-width=\"8\" stroke-linejoin=\"round\"/><path d=\"M-176 -90 Q0 -50 182 -90 M-165 -165 Q0 -120 174 -165\" stroke=\"#FFC928\" stroke-width=\"14\" fill=\"none\"/><path d=\"M-182 -35 Q0 5 190 -35\" stroke=\"#36C2B4\" stroke-width=\"14\" fill=\"none\"/><path d=\"M-60 -265 Q-50 -140 -70 0 M70 -272 Q80 -140 75 0\" stroke=\"#A81E45\" stroke-width=\"7\" fill=\"none\"/></g></svg>"
+   },
+   "characters": [
+    {
+     "id": "pinky",
+     "x": 480,
+     "y": 955,
+     "height": 410,
+     "facing": "right",
+     "action": "bounce"
+    },
+    {
+     "id": "laddu",
+     "x": 805,
+     "y": 955,
+     "height": 410,
+     "facing": "right",
+     "action": "idle"
+    },
+    {
+     "id": "golu",
+     "x": 1580,
+     "y": 955,
+     "height": 250,
+     "facing": "left",
+     "action": "shake"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "whistle"
+    },
+    {
+     "at": "line:1",
+     "name": "drumroll"
+    },
+    {
+     "at": "line:2",
+     "name": "boing"
+    },
+    {
+     "at": "line:4",
+     "name": "bleat"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "pinky",
+     "emotion": "bold, bossy",
+     "text": "लड़कों, हटो! पिंकी पर छोड़ दो! कंबल गरम होता है!"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "excited counting",
+     "text": "एक... दो... तीन... खोलो!"
+    },
+    {
+     "speaker": "pinky",
+     "emotion": "shocked, jaw dropping",
+     "text": "ये तो वैसी की वैसी है!"
+    },
+    {
+     "emotion": "amazed, explaining",
+     "text": "कंबल ने ठंड को अंदर ही रोक लिया!"
+    },
+    {
+     "speaker": "golu",
+     "emotion": "sad, sniffling",
+     "text": "में... में..."
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "gentle, worried",
+     "text": "मत रो गोलू। अब... अब किससे पूछें?"
+    }
+   ]
+  },
+  {
+   "time_of_day": "day",
+   "camera": "drift",
+   "ambience": "birds",
+   "particles": "sparkles",
+   "transition": "smoothright",
+   "background": "an open village square in bright warm noon sunshine with a stone well, marigold flower beds and colourful festival flags",
+   "layers": {
+    "mid": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><ellipse cx=\"1120\" cy=\"952\" rx=\"230\" ry=\"26\" fill=\"#5EC4F2\" stroke=\"#2C86B8\" stroke-width=\"5\"/><ellipse cx=\"1051.0\" cy=\"945\" rx=\"69.0\" ry=\"6\" fill=\"#fff\" opacity=\".7\"/><g transform=\"translate(1110 950) scale(0.72)\"><ellipse cx=\"10\" cy=\"4\" rx=\"165\" ry=\"18\" fill=\"#000\" opacity=\".15\"/><path d=\"M-140 -210 L-100 -250 L160 -250 L160 -30 L125 0 L-140 0Z\" fill=\"#8FD8F5\" stroke=\"#2C86B8\" stroke-width=\"7\" stroke-linejoin=\"round\"/><path d=\"M-140 -210 L-100 -250 L160 -250 L125 -210Z\" fill=\"#E4F8FF\"/><path d=\"M125 -210 L160 -250 L160 -30 L125 0Z\" fill=\"#5DB8E0\"/></g><g transform=\"translate(1106.4 879.44) scale(0.828)\"><path d=\"M-12 -62 Q0 -86 12 -62\" stroke=\"#8A5A00\" stroke-width=\"9\" fill=\"none\"/><path d=\"M-52 38 Q-40 20 -38 -14 Q-34 -62 0 -62 Q34 -62 38 -14 Q40 20 52 38Z\" fill=\"#FFC928\" stroke=\"#8A5A00\" stroke-width=\"7\" stroke-linejoin=\"round\"/><path d=\"M-20 -30 Q-24 0 -28 22\" stroke=\"#FFF0A8\" stroke-width=\"9\" fill=\"none\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"48\" r=\"14\" fill=\"#E39A00\" stroke=\"#8A5A00\" stroke-width=\"6\"/></g><g transform=\"translate(1110 950) scale(0.72)\"><path d=\"M-140 -210 H125 V0 H-140Z\" fill=\"#BFEBFF\" opacity=\".42\"/><path d=\"M-115 -185 L-75 -185 L-115 -120Z M-115 -95 L-50 -185 L-32 -185 L-115 -68Z\" fill=\"#fff\" opacity=\".85\"/><path d=\"M60 -30 l45 -45\" stroke=\"#fff\" stroke-width=\"8\" stroke-linecap=\"round\" opacity=\".8\"/></g><path d=\"M945 800 q-11 18 0 26 q11 -8 0 -26Z\" fill=\"#3FB4EC\" stroke=\"#1C7CB0\" stroke-width=\"3\"/><path d=\"M950 880 q-11 18 0 26 q11 -8 0 -26Z\" fill=\"#3FB4EC\" stroke=\"#1C7CB0\" stroke-width=\"3\"/><path d=\"M1290 830 q-11 18 0 26 q11 -8 0 -26Z\" fill=\"#3FB4EC\" stroke=\"#1C7CB0\" stroke-width=\"3\"/><path d=\"M1286 900 q-11 18 0 26 q11 -8 0 -26Z\" fill=\"#3FB4EC\" stroke=\"#1C7CB0\" stroke-width=\"3\"/></svg>"
+   },
+   "characters": [
+    {
+     "id": "chintu",
+     "x": 430,
+     "y": 955,
+     "height": 430,
+     "facing": "right",
+     "action": "idle"
+    },
+    {
+     "id": "dadaji",
+     "x": 760,
+     "y": 955,
+     "height": 480,
+     "facing": "right",
+     "action": "idle"
+    },
+    {
+     "id": "golu",
+     "x": 1480,
+     "y": 955,
+     "height": 250,
+     "facing": "left",
+     "action": "sleep"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:1",
+     "name": "chime"
+    },
+    {
+     "at": "line:3",
+     "name": "idea"
+    },
+    {
+     "at": "line:4",
+     "name": "pop"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "chintu",
+     "emotion": "small, honest voice",
+     "text": "दादाजी... हमें आपकी मदद चाहिए।"
+    },
+    {
+     "speaker": "dadaji",
+     "emotion": "proud, hinting",
+     "text": "शाबाश! मदद माँगना समझदारी है। देखो, गोलू कहाँ लेटा है?"
+    },
+    {
+     "speaker": "chintu",
+     "emotion": "curious, asking the viewer",
+     "text": "धूप में! बच्चों, धूप कैसी है? ठंडी... या गरम?",
+     "pause": 2.5
+    },
+    {
+     "speaker": "chintu",
+     "emotion": "eureka, cheering",
+     "text": "गरम! बर्फ़ को धूप में रखो!"
+    },
+    {
+     "speaker": "dadaji",
+     "emotion": "rhythmic sing-song chant, like a nursery rhyme",
+     "text": "गरम लगे तो... टप! टप! टप!"
+    }
+   ],
+   "popups": [
+    {
+     "at": "line:3",
+     "text": "गरम धूप",
+     "sub": "Hot sun",
+     "shape": "star",
+     "color": "#F2612E",
+     "sound": "ding"
+    }
+   ]
+  },
+  {
+   "time_of_day": "day",
+   "camera": "pull_out",
+   "ambience": "birds",
+   "particles": "confetti",
+   "transition": "circleopen",
+   "background": "an open village square in bright warm noon sunshine with a stone well, marigold flower beds and colourful festival flags",
+   "layers": {
+    "mid": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><ellipse cx=\"1110\" cy=\"950\" rx=\"180\" ry=\"26\" fill=\"#5EC4F2\" stroke=\"#2C86B8\" stroke-width=\"5\"/><ellipse cx=\"1056.0\" cy=\"943\" rx=\"54.0\" ry=\"6\" fill=\"#fff\" opacity=\".7\"/><g transform=\"translate(1110 885) scale(1.2)\"><path d=\"M-12 -62 Q0 -86 12 -62\" stroke=\"#8A5A00\" stroke-width=\"9\" fill=\"none\"/><path d=\"M-52 38 Q-40 20 -38 -14 Q-34 -62 0 -62 Q34 -62 38 -14 Q40 20 52 38Z\" fill=\"#FFC928\" stroke=\"#8A5A00\" stroke-width=\"7\" stroke-linejoin=\"round\"/><path d=\"M-20 -30 Q-24 0 -28 22\" stroke=\"#FFF0A8\" stroke-width=\"9\" fill=\"none\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"48\" r=\"14\" fill=\"#E39A00\" stroke=\"#8A5A00\" stroke-width=\"6\"/></g></svg>"
+   },
+   "characters": [
+    {
+     "id": "laddu",
+     "x": 440,
+     "y": 955,
+     "height": 410,
+     "facing": "right",
+     "action": "dance"
+    },
+    {
+     "id": "pinky",
+     "x": 760,
+     "y": 955,
+     "height": 410,
+     "facing": "right",
+     "action": "bounce"
+    },
+    {
+     "id": "golu",
+     "x": 1420,
+     "y": 955,
+     "height": 255,
+     "facing": "left",
+     "action": "dance"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "splash"
+    },
+    {
+     "at": "line:1",
+     "name": "ding"
+    },
+    {
+     "at": "line:2",
+     "name": "tada"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "pinky",
+     "emotion": "triumphant, amazed",
+     "text": "बर्फ़ बन गई पानी... और निकली घंटी!"
+    },
+    {
+     "speaker": "golu",
+     "emotion": "overjoyed, ringing",
+     "text": "टन-टन-टन! में-में-मेंऊँ!"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "cheering",
+     "text": "बारह बज गए! मेला शुरू!"
+    },
+    {
+     "speaker": "pinky",
+     "emotion": "rhythmic sing-song chant, like a nursery rhyme",
+     "text": "ठंडा-ठंडा, ब्र्र्र-ब्र्र्र!"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "rhythmic sing-song chant, like a nursery rhyme",
+     "text": "गरम-गरम, फू-फू-फू!"
+    }
+   ],
+   "popups": [
+    {
+     "at": "line:0",
+     "text": "बर्फ़ → पानी",
+     "sub": "Ice turns into water",
+     "shape": "none",
+     "color": "#2F9BE8",
+     "sound": "tada"
+    }
+   ]
+  },
+  {
+   "time_of_day": "sunset",
+   "camera": "push_in",
+   "ambience": "city",
+   "particles": "sparkles",
+   "transition": "fadeblack",
+   "background": "a colourful Indian village fair at dusk with a giant wheel, glowing string lights, a sweet stall with jalebis and striped tents",
+   "layers": {
+    "mid": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><g><rect x=\"1010\" y=\"850\" width=\"190\" height=\"20\" rx=\"8\" fill=\"#B5713C\" stroke=\"#5E3414\" stroke-width=\"5\"/><path d=\"M1035 870 V950 M1175 870 V950\" stroke=\"#5E3414\" stroke-width=\"14\"/></g><g transform=\"translate(1105 815) scale(0.8)\"><path d=\"M0 0 q10 -12 18 0 q4 22 -20 24 q-32 -4 -28 -34 q10 -34 46 -28 q34 12 28 48 q-12 36 -50 34\" stroke=\"#B85A00\" stroke-width=\"17\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M0 0 q10 -12 18 0 q4 22 -20 24 q-32 -4 -28 -34 q10 -34 46 -28 q34 12 28 48 q-12 36 -50 34\" stroke=\"#FF9A1F\" stroke-width=\"10\" fill=\"none\" stroke-linecap=\"round\"/></g></svg>"
+   },
+   "characters": [
+    {
+     "id": "dadaji",
+     "x": 450,
+     "y": 955,
+     "height": 480,
+     "facing": "right",
+     "action": "idle"
+    },
+    {
+     "id": "laddu",
+     "x": 820,
+     "y": 955,
+     "height": 410,
+     "facing": "right",
+     "action": "bounce"
+    },
+    {
+     "id": "golu",
+     "x": 1330,
+     "y": 955,
+     "height": 255,
+     "facing": "left",
+     "action": "hop"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:1",
+     "name": "ding"
+    },
+    {
+     "at": "line:3",
+     "name": "ding"
+    },
+    {
+     "at": "line:4",
+     "name": "bleat"
+    },
+    {
+     "at": "line:5",
+     "name": "boing"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "dadaji",
+     "emotion": "playful quiz master",
+     "text": "चलो याद करें! बर्फ़ कैसी होती है?",
+     "pause": 2.5
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "proud, shivering",
+     "text": "ठंडी! ब्र्र्र!"
+    },
+    {
+     "speaker": "dadaji",
+     "emotion": "playful quiz master",
+     "text": "और ताज़ी जलेबी?",
+     "pause": 2.5
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "careful, blowing",
+     "text": "गरम! इसलिए पहले... फू... फू... फू..."
+    },
+    {
+     "speaker": "golu",
+     "emotion": "cheeky, mouth full",
+     "text": "चप! में-में!"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "outraged, then laughing",
+     "text": "गोलू! फूँक मैंने मारी, जलेबी तुमने खाई!"
+    },
+    {
+     "speaker": "dadaji",
+     "emotion": "booming laugh",
+     "text": "हो हो हो!"
+    }
+   ],
+   "popups": [
+    {
+     "at": "line:1",
+     "text": "ठंडी",
+     "sub": "बर्फ़ • Cold",
+     "shape": "diamond",
+     "color": "#2F9BE8",
+     "sound": "ding"
+    },
+    {
+     "at": "line:3",
+     "text": "गरम",
+     "sub": "जलेबी • Hot",
+     "shape": "circle",
+     "color": "#F2612E",
+     "sound": "ding"
+    }
+   ]
+  }
+ ]
+}
