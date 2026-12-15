@@ -1,0 +1,234 @@
+{
+ "date": "2026-12-16-1",
+ "format": "short",
+ "short_type": "guess-who",
+ "title": "Ye Poonch Kiski? 🐄🦜 Laddu Ka Guess Game | Animals Seekho #shorts",
+ "thumbnail_text": "ये पूँछ किसकी है?",
+ "description": "Ghaas ke dher ke peeche se nikli ek poonch! Bachcho, dekh kar batao... ye poonch kiski hai? Teesri wali sabko hairaan kar degi!",
+ "moral": "",
+ "tags": [
+  "guess the animal",
+  "animals for kids",
+  "hindi kids learning",
+  "jaanwar seekho",
+  "toddler learning",
+  "kids cartoon"
+ ],
+ "hashtags": [
+  "#AnimalsSeekho",
+  "#HindiKahani"
+ ],
+ "music": "playful",
+ "cta": "कल नया खेल! सब्सक्राइब करो!",
+ "narrator_gemini": {
+  "voice": "Leda",
+  "style": "a warm, cheerful Indian storyteller didi talking to small children"
+ },
+ "trend": "toddler animal learning with a guess-and-reveal question",
+ "scenes": [
+  {
+   "time_of_day": "day",
+   "camera": "push_in",
+   "ambience": "birds",
+   "particles": "none",
+   "transition": "fade",
+   "background": "a bright sunny Indian village farmyard with a red-roofed cowshed, a wooden fence, marigold flowers and green fields",
+   "layers": {
+    "mid": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><path d=\"M1035 700 Q1010 600 960 520 Q1010 530 1060 690Z\" fill=\"#2FB354\" stroke=\"#14602F\" stroke-width=\"5\"/><path d=\"M1050 700 Q1050 590 1040 490 Q1085 560 1082 700Z\" fill=\"#1E7FD0\" stroke=\"#0E4578\" stroke-width=\"5\"/><path d=\"M1070 700 Q1100 600 1145 535 Q1140 620 1100 700Z\" fill=\"#45C45E\" stroke=\"#14602F\" stroke-width=\"5\"/><ellipse cx=\"1050\" cy=\"945\" rx=\"195\" ry=\"18\" fill=\"#000\" opacity=\".15\"/><path d=\"M870 945 Q870 690 1050 670 Q1230 690 1230 945Z\" fill=\"#F2C24B\" stroke=\"#A8761C\" stroke-width=\"7\"/><path d=\"M905 800 l60 -30 M950 880 l70 -26 M1010 740 l58 22 M1090 830 l66 -24 M1120 750 l46 34 M1050 910 l70 -18 M900 915 l50 -20 M1150 900 l50 14 M985 820 l50 18\" stroke=\"#C98F2A\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M930 750 l44 -26 M1080 700 l44 22 M1040 790 l52 -18\" stroke=\"#FFE28A\" stroke-width=\"7\" stroke-linecap=\"round\"/></svg>"
+   },
+   "characters": [
+    {
+     "id": "laddu",
+     "x": 805,
+     "y": 955,
+     "height": 430,
+     "facing": "right",
+     "action": "bounce"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "pop"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "laddu",
+     "emotion": "surprised, excited",
+     "text": "अरे! ये पूँछ किसकी है?"
+    },
+    {
+     "emotion": "playful question",
+     "text": "हरी-नीली, लंबी पूँछ! बच्चों, बोलो!",
+     "pause": 2.0
+    }
+   ]
+  },
+  {
+   "time_of_day": "day",
+   "camera": "drift",
+   "ambience": "birds",
+   "particles": "none",
+   "transition": "smoothleft",
+   "background": "a bright sunny Indian village farmyard with a red-roofed cowshed, a wooden fence, marigold flowers and green fields",
+   "layers": {
+    "mid": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><path d=\"M1060 700 Q1050 590 1110 560 Q1150 545 1160 590\" stroke=\"#7A4A28\" stroke-width=\"28\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M1060 700 Q1050 590 1110 560 Q1150 545 1160 590\" stroke=\"#C98B5A\" stroke-width=\"18\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M1160 580 Q1120 620 1150 680 Q1165 650 1172 686 Q1205 630 1160 580Z\" fill=\"#3B2415\"/><ellipse cx=\"1050\" cy=\"945\" rx=\"195\" ry=\"18\" fill=\"#000\" opacity=\".15\"/><path d=\"M870 945 Q870 690 1050 670 Q1230 690 1230 945Z\" fill=\"#F2C24B\" stroke=\"#A8761C\" stroke-width=\"7\"/><path d=\"M905 800 l60 -30 M950 880 l70 -26 M1010 740 l58 22 M1090 830 l66 -24 M1120 750 l46 34 M1050 910 l70 -18 M900 915 l50 -20 M1150 900 l50 14 M985 820 l50 18\" stroke=\"#C98F2A\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M930 750 l44 -26 M1080 700 l44 22 M1040 790 l52 -18\" stroke=\"#FFE28A\" stroke-width=\"7\" stroke-linecap=\"round\"/></svg>"
+   },
+   "characters": [
+    {
+     "id": "mirchi",
+     "x": 800,
+     "y": 955,
+     "height": 330,
+     "facing": "right",
+     "action": "hop",
+     "enter": "pop",
+     "start": 0.1
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "ding"
+    },
+    {
+     "at": "line:1",
+     "name": "pop"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "mirchi",
+     "emotion": "squawky, showing off",
+     "text": "मेरी! मेरी! मैं हूँ तोता!"
+    },
+    {
+     "emotion": "playful, giving a clue",
+     "text": "अब ये पूँछ किसकी? मूँऊऊ...",
+     "pause": 2.0
+    }
+   ],
+   "popups": [
+    {
+     "at": "line:0",
+     "text": "तोता",
+     "sub": "Parrot",
+     "shape": "circle",
+     "color": "#27A04A"
+    }
+   ]
+  },
+  {
+   "time_of_day": "day",
+   "camera": "still",
+   "ambience": "birds",
+   "particles": "none",
+   "transition": "smoothright",
+   "background": "a bright sunny Indian village farmyard with a red-roofed cowshed, a wooden fence, marigold flowers and green fields",
+   "layers": {
+    "mid": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><path d=\"M968 560 Q930 520 950 480 Q970 520 1005 535Z M1132 560 Q1170 520 1150 480 Q1130 520 1095 535Z\" fill=\"#F3E3C3\" stroke=\"#5A3A22\" stroke-width=\"5\"/><ellipse cx=\"935\" cy=\"600\" rx=\"48\" ry=\"24\" fill=\"#C98B5A\" stroke=\"#5A3A22\" stroke-width=\"5\"/><ellipse cx=\"1165\" cy=\"600\" rx=\"48\" ry=\"24\" fill=\"#C98B5A\" stroke=\"#5A3A22\" stroke-width=\"5\"/><path d=\"M965 590 Q965 525 1050 525 Q1135 525 1135 590 L1125 690 Q1110 740 1050 740 Q990 740 975 690Z\" fill=\"#D79A68\" stroke=\"#5A3A22\" stroke-width=\"6\"/><path d=\"M1050 527 Q1020 580 1050 640 Q1080 580 1050 527Z\" fill=\"#fff\"/><ellipse cx=\"1012\" cy=\"605\" rx=\"17\" ry=\"21\" fill=\"#fff\"/><ellipse cx=\"1088\" cy=\"605\" rx=\"17\" ry=\"21\" fill=\"#fff\"/><circle cx=\"1014\" cy=\"608\" r=\"12\" fill=\"#2B1A12\"/><circle cx=\"1086\" cy=\"608\" r=\"12\" fill=\"#2B1A12\"/><circle cx=\"1018\" cy=\"603\" r=\"4\" fill=\"#fff\"/><circle cx=\"1090\" cy=\"603\" r=\"4\" fill=\"#fff\"/><ellipse cx=\"1050\" cy=\"672\" rx=\"56\" ry=\"34\" fill=\"#F7C6B5\" stroke=\"#5A3A22\" stroke-width=\"4\"/><ellipse cx=\"1030\" cy=\"664\" rx=\"7\" ry=\"9\" fill=\"#8A4A3A\"/><ellipse cx=\"1070\" cy=\"664\" rx=\"7\" ry=\"9\" fill=\"#8A4A3A\"/><path d=\"M1032 685 Q1050 698 1068 685\" stroke=\"#8A4A3A\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"1050\" cy=\"945\" rx=\"195\" ry=\"18\" fill=\"#000\" opacity=\".15\"/><path d=\"M870 945 Q870 690 1050 670 Q1230 690 1230 945Z\" fill=\"#F2C24B\" stroke=\"#A8761C\" stroke-width=\"7\"/><path d=\"M905 800 l60 -30 M950 880 l70 -26 M1010 740 l58 22 M1090 830 l66 -24 M1120 750 l46 34 M1050 910 l70 -18 M900 915 l50 -20 M1150 900 l50 14 M985 820 l50 18\" stroke=\"#C98F2A\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M930 750 l44 -26 M1080 700 l44 22 M1040 790 l52 -18\" stroke=\"#FFE28A\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M1185 800 Q1240 770 1236 830 Q1240 890 1215 925 Q1190 880 1180 850Z\" fill=\"#1E1512\" stroke=\"#000\" stroke-width=\"4\"/><path d=\"M1196 830 Q1215 842 1234 826 M1194 862 Q1215 874 1232 858\" stroke=\"#5A4038\" stroke-width=\"5\" fill=\"none\"/><path d=\"M1190 800 l-26 -26 l0 48Z M1190 800 l28 -28 l4 48Z\" fill=\"#E8333E\" stroke=\"#8E1620\" stroke-width=\"4\"/><circle cx=\"1190\" cy=\"800\" r=\"9\" fill=\"#FF6A72\"/></svg>"
+   },
+   "characters": [
+    {
+     "id": "laddu",
+     "x": 805,
+     "y": 955,
+     "height": 430,
+     "facing": "right",
+     "action": "hop"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "ding"
+    },
+    {
+     "at": "line:1",
+     "name": "drumroll"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "laddu",
+     "emotion": "cheering",
+     "text": "गाय! शाबाश!"
+    },
+    {
+     "emotion": "sneaky, curious",
+     "text": "और ये काली पूँछ? सोचो... सोचो...",
+     "pause": 2.0
+    }
+   ],
+   "popups": [
+    {
+     "at": "line:0",
+     "text": "गाय",
+     "sub": "Cow",
+     "shape": "circle",
+     "color": "#B5713C"
+    }
+   ]
+  },
+  {
+   "time_of_day": "day",
+   "camera": "pull_out",
+   "ambience": "birds",
+   "particles": "confetti",
+   "transition": "circleopen",
+   "background": "a bright sunny Indian village farmyard with a red-roofed cowshed, a wooden fence, marigold flowers and green fields",
+   "characters": [
+    {
+     "id": "laddu",
+     "x": 800,
+     "y": 955,
+     "height": 430,
+     "facing": "right",
+     "action": "laugh"
+    },
+    {
+     "id": "pinky",
+     "x": 1090,
+     "y": 955,
+     "height": 420,
+     "facing": "left",
+     "action": "shake",
+     "enter": "pop",
+     "start": 0.1
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "boing"
+    },
+    {
+     "at": "line:1",
+     "name": "giggle"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "pinky",
+     "emotion": "pretend-cross, then giggling",
+     "text": "ओहो! ये पूँछ नहीं... मेरी चोटी है!"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "belly laughing",
+     "text": "हा हा! पिंकी की पूँछ!"
+    }
+   ],
+   "popups": [
+    {
+     "at": "line:0",
+     "text": "चोटी",
+     "sub": "Pigtail",
+     "shape": "heart",
+     "color": "#E8333E"
+    }
+   ]
+  }
+ ]
+}
