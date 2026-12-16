@@ -1,0 +1,255 @@
+{
+ "date": "2026-12-17-1",
+ "format": "short",
+ "short_type": "counting",
+ "title": "Ande Mein Kaun Hai? 🥚🐣 Laddu Ki Ginti | 1 2 3 Counting Seekho #shorts",
+ "thumbnail_text": "बड़े अंडे में कौन?",
+ "description": "Laddu ko mile teen ande... aur ek toh bahut bada hai! Bachcho, saath mein gino: ek, do, teen! Par bade ande mein kaun chhupa hai?",
+ "moral": "",
+ "tags": [
+  "counting for kids",
+  "123 counting",
+  "hindi ginti",
+  "surprise egg",
+  "hindi kids learning",
+  "toddler learning",
+  "kids cartoon"
+ ],
+ "hashtags": [
+  "#Ginti",
+  "#HindiKidsLearning"
+ ],
+ "music": "playful",
+ "cta": "कल नया खेल! सब्सक्राइब करो!",
+ "narrator_gemini": {
+  "voice": "Leda",
+  "style": "a warm, cheerful Indian storyteller didi talking to small children"
+ },
+ "trend": "numbers 1-10 toddler Short combined with a surprise-egg reveal",
+ "scenes": [
+  {
+   "time_of_day": "morning",
+   "camera": "push_in",
+   "ambience": "birds",
+   "particles": "none",
+   "transition": "fade",
+   "background": "a bright sunny Indian village hen yard with a small painted wooden hen house, golden hay, a low mud wall with white folk patterns and marigold flowers",
+   "layers": {
+    "mid": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><ellipse cx=\"1080\" cy=\"945\" rx=\"165\" ry=\"16\" fill=\"#000\" opacity=\".16\"/><ellipse cx=\"1080\" cy=\"868\" rx=\"152\" ry=\"36\" fill=\"#9A6420\" stroke=\"#6E4412\" stroke-width=\"7\"/><path d=\"M1088 638 C1157 638 1180 780 1180 820 C1180 894 1139 908 1088 908 C1037 908 996 894 996 820 C996 780 1019 638 1088 638Z\" fill=\"#8FE3C0\" stroke=\"#1E6B52\" stroke-width=\"7\"/><ellipse cx=\"1049\" cy=\"726\" rx=\"15\" ry=\"30\" fill=\"#fff\" opacity=\".75\" transform=\"rotate(20 1049 726)\"/><circle cx=\"1120\" cy=\"726\" r=\"14\" fill=\"#FFD24A\"/><circle cx=\"1079\" cy=\"766\" r=\"12\" fill=\"#FFD24A\"/><circle cx=\"1134\" cy=\"807\" r=\"13\" fill=\"#FFD24A\"/><circle cx=\"1037\" cy=\"814\" r=\"14\" fill=\"#FFD24A\"/><circle cx=\"1093\" cy=\"834\" r=\"11\" fill=\"#FFD24A\"/><circle cx=\"1097\" cy=\"678\" r=\"8\" fill=\"#FFD24A\"/><path d=\"M975 789 C1008 789 1019 850 1019 867 C1019 899 999 905 975 905 C951 905 931 899 931 867 C931 850 942 789 975 789Z\" fill=\"#FFF6E4\" stroke=\"#8A5A36\" stroke-width=\"7\"/><ellipse cx=\"957\" cy=\"827\" rx=\"7\" ry=\"13\" fill=\"#fff\" opacity=\".75\" transform=\"rotate(20 957 827)\"/><path d=\"M1194 789 C1227 789 1238 850 1238 867 C1238 899 1218 905 1194 905 C1170 905 1150 899 1150 867 C1150 850 1161 789 1194 789Z\" fill=\"#FFF6E4\" stroke=\"#8A5A36\" stroke-width=\"7\"/><ellipse cx=\"1176\" cy=\"827\" rx=\"7\" ry=\"13\" fill=\"#fff\" opacity=\".75\" transform=\"rotate(20 1176 827)\"/><path d=\"M925 868 Q935 948 1080 948 Q1225 948 1235 868 Q1080 925 925 868Z\" fill=\"#E2A93A\" stroke=\"#6E4412\" stroke-width=\"7\" stroke-linejoin=\"round\"/><path d=\"M950 895 l60 22 M1010 935 l70 -18 M1060 925 l70 14 M1130 910 l70 -20 M1150 935 l40 -20 M965 915 l30 18\" stroke=\"#8A5A1A\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M985 900 l50 18 M1100 918 l50 -10 M1190 890 l26 -8\" stroke=\"#FFDf80\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M932 880 l-26 -14 M940 905 l-30 6 M1228 880 l22 -16 M1222 908 l26 4\" stroke=\"#C98F2A\" stroke-width=\"8\" stroke-linecap=\"round\"/></svg>"
+   },
+   "characters": [
+    {
+     "id": "laddu",
+     "x": 795,
+     "y": 955,
+     "height": 430,
+     "facing": "right",
+     "action": "shake"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "boing"
+    },
+    {
+     "at": "line:1",
+     "name": "pop"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "laddu",
+     "emotion": "shocked, amazed",
+     "text": "अरे! इतना बड़ा अंडा?!"
+    },
+    {
+     "emotion": "playful question",
+     "text": "कुल कितने अंडे हैं? ज़ोर से गिनो!",
+     "pause": 2.5
+    }
+   ]
+  },
+  {
+   "time_of_day": "morning",
+   "camera": "still",
+   "ambience": "birds",
+   "particles": "none",
+   "transition": "dissolve",
+   "background": "a bright sunny Indian village hen yard with a small painted wooden hen house, golden hay, a low mud wall with white folk patterns and marigold flowers",
+   "layers": {
+    "mid": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><ellipse cx=\"1080\" cy=\"945\" rx=\"165\" ry=\"16\" fill=\"#000\" opacity=\".16\"/><ellipse cx=\"1080\" cy=\"868\" rx=\"152\" ry=\"36\" fill=\"#9A6420\" stroke=\"#6E4412\" stroke-width=\"7\"/><path d=\"M1088 638 C1157 638 1180 780 1180 820 C1180 894 1139 908 1088 908 C1037 908 996 894 996 820 C996 780 1019 638 1088 638Z\" fill=\"#8FE3C0\" stroke=\"#1E6B52\" stroke-width=\"7\"/><ellipse cx=\"1049\" cy=\"726\" rx=\"15\" ry=\"30\" fill=\"#fff\" opacity=\".75\" transform=\"rotate(20 1049 726)\"/><circle cx=\"1120\" cy=\"726\" r=\"14\" fill=\"#FFD24A\"/><circle cx=\"1079\" cy=\"766\" r=\"12\" fill=\"#FFD24A\"/><circle cx=\"1134\" cy=\"807\" r=\"13\" fill=\"#FFD24A\"/><circle cx=\"1037\" cy=\"814\" r=\"14\" fill=\"#FFD24A\"/><circle cx=\"1093\" cy=\"834\" r=\"11\" fill=\"#FFD24A\"/><circle cx=\"1097\" cy=\"678\" r=\"8\" fill=\"#FFD24A\"/><path d=\"M1019 749 L1042 776 L1065 749 L1088 776 L1111 749 L1134 776 L1157 749\" fill=\"none\" stroke=\"#4A2C18\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M975 789 C1008 789 1019 850 1019 867 C1019 899 999 905 975 905 C951 905 931 899 931 867 C931 850 942 789 975 789Z\" fill=\"#FFF6E4\" stroke=\"#8A5A36\" stroke-width=\"7\"/><ellipse cx=\"957\" cy=\"827\" rx=\"7\" ry=\"13\" fill=\"#fff\" opacity=\".75\" transform=\"rotate(20 957 827)\"/><path d=\"M942 837 L953 848 L964 837 L975 848 L986 837 L997 848 L1008 837\" fill=\"none\" stroke=\"#4A2C18\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M1194 789 C1227 789 1238 850 1238 867 C1238 899 1218 905 1194 905 C1170 905 1150 899 1150 867 C1150 850 1161 789 1194 789Z\" fill=\"#FFF6E4\" stroke=\"#8A5A36\" stroke-width=\"7\"/><ellipse cx=\"1176\" cy=\"827\" rx=\"7\" ry=\"13\" fill=\"#fff\" opacity=\".75\" transform=\"rotate(20 1176 827)\"/><path d=\"M1161 837 L1172 848 L1183 837 L1194 848 L1205 837 L1216 848 L1227 837\" fill=\"none\" stroke=\"#4A2C18\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M925 868 Q935 948 1080 948 Q1225 948 1235 868 Q1080 925 925 868Z\" fill=\"#E2A93A\" stroke=\"#6E4412\" stroke-width=\"7\" stroke-linejoin=\"round\"/><path d=\"M950 895 l60 22 M1010 935 l70 -18 M1060 925 l70 14 M1130 910 l70 -20 M1150 935 l40 -20 M965 915 l30 18\" stroke=\"#8A5A1A\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M985 900 l50 18 M1100 918 l50 -10 M1190 890 l26 -8\" stroke=\"#FFDf80\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M932 880 l-26 -14 M940 905 l-30 6 M1228 880 l22 -16 M1222 908 l26 4\" stroke=\"#C98F2A\" stroke-width=\"8\" stroke-linecap=\"round\"/></svg>"
+   },
+   "characters": [
+    {
+     "id": "laddu",
+     "x": 795,
+     "y": 955,
+     "height": 430,
+     "facing": "right",
+     "action": "bounce"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "ding"
+    },
+    {
+     "at": "line:1",
+     "name": "knock"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "laddu",
+     "emotion": "counting slowly, then cheering",
+     "text": "एक... दो... तीन! शाबाश!"
+    },
+    {
+     "emotion": "whispering, excited",
+     "text": "अरे, सुनो... खट-खट! खट-खट!"
+    }
+   ],
+   "popups": [
+    {
+     "at": "line:0",
+     "text": "3",
+     "sub": "तीन अंडे",
+     "shape": "circle",
+     "count": 3,
+     "color": "#F08A1E"
+    }
+   ]
+  },
+  {
+   "time_of_day": "morning",
+   "camera": "push_in",
+   "ambience": "birds",
+   "particles": "none",
+   "transition": "smoothleft",
+   "background": "a bright sunny Indian village hen yard with a small painted wooden hen house, golden hay, a low mud wall with white folk patterns and marigold flowers",
+   "layers": {
+    "mid": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><ellipse cx=\"1080\" cy=\"945\" rx=\"165\" ry=\"16\" fill=\"#000\" opacity=\".16\"/><ellipse cx=\"1080\" cy=\"868\" rx=\"152\" ry=\"36\" fill=\"#9A6420\" stroke=\"#6E4412\" stroke-width=\"7\"/><path d=\"M1088 638 C1157 638 1180 780 1180 820 C1180 894 1139 908 1088 908 C1037 908 996 894 996 820 C996 780 1019 638 1088 638Z\" fill=\"#8FE3C0\" stroke=\"#1E6B52\" stroke-width=\"7\"/><ellipse cx=\"1049\" cy=\"726\" rx=\"15\" ry=\"30\" fill=\"#fff\" opacity=\".75\" transform=\"rotate(20 1049 726)\"/><circle cx=\"1120\" cy=\"726\" r=\"14\" fill=\"#FFD24A\"/><circle cx=\"1079\" cy=\"766\" r=\"12\" fill=\"#FFD24A\"/><circle cx=\"1134\" cy=\"807\" r=\"13\" fill=\"#FFD24A\"/><circle cx=\"1037\" cy=\"814\" r=\"14\" fill=\"#FFD24A\"/><circle cx=\"1093\" cy=\"834\" r=\"11\" fill=\"#FFD24A\"/><circle cx=\"1097\" cy=\"678\" r=\"8\" fill=\"#FFD24A\"/><path d=\"M1019 749 L1042 776 L1065 749 L1088 776 L1111 749 L1134 776 L1157 749\" fill=\"none\" stroke=\"#4A2C18\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><g transform=\"translate(970 888) scale(0.95)\"><path d=\"M-14 0 l-4 16 M14 0 l4 16\" stroke=\"#E8801A\" stroke-width=\"7\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-34\" r=\"42\" fill=\"#FFD93A\" stroke=\"#A8700C\" stroke-width=\"6\"/><path d=\"M-6 -74 q-4 -18 6 -22 q2 12 2 20 M4 -74 q6 -14 14 -12 q-2 10 -8 15\" fill=\"#FFD93A\" stroke=\"#A8700C\" stroke-width=\"4\"/><path d=\"M-40 -34 q-22 4 -18 24 q18 2 26 -10Z M40 -34 q22 4 18 24 q-18 2 -26 -10Z\" fill=\"#FFC21A\" stroke=\"#A8700C\" stroke-width=\"5\"/><circle cx=\"-15\" cy=\"-42\" r=\"9\" fill=\"#2B1A12\"/><circle cx=\"15\" cy=\"-42\" r=\"9\" fill=\"#2B1A12\"/><circle cx=\"-12\" cy=\"-45\" r=\"3.4\" fill=\"#fff\"/><circle cx=\"18\" cy=\"-45\" r=\"3.4\" fill=\"#fff\"/><path d=\"M-9 -30 h18 l-9 13z\" fill=\"#F08A1E\" stroke=\"#A8560C\" stroke-width=\"3\"/><circle cx=\"-26\" cy=\"-27\" r=\"6\" fill=\"#FF9A7A\" opacity=\".8\"/><circle cx=\"26\" cy=\"-27\" r=\"6\" fill=\"#FF9A7A\" opacity=\".8\"/></g><g transform=\"translate(1200 888) scale(0.95)\"><path d=\"M-14 0 l-4 16 M14 0 l4 16\" stroke=\"#E8801A\" stroke-width=\"7\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-34\" r=\"42\" fill=\"#FFD93A\" stroke=\"#A8700C\" stroke-width=\"6\"/><path d=\"M-6 -74 q-4 -18 6 -22 q2 12 2 20 M4 -74 q6 -14 14 -12 q-2 10 -8 15\" fill=\"#FFD93A\" stroke=\"#A8700C\" stroke-width=\"4\"/><path d=\"M-40 -34 q-22 4 -18 24 q18 2 26 -10Z M40 -34 q22 4 18 24 q-18 2 -26 -10Z\" fill=\"#FFC21A\" stroke=\"#A8700C\" stroke-width=\"5\"/><circle cx=\"-15\" cy=\"-42\" r=\"9\" fill=\"#2B1A12\"/><circle cx=\"15\" cy=\"-42\" r=\"9\" fill=\"#2B1A12\"/><circle cx=\"-12\" cy=\"-45\" r=\"3.4\" fill=\"#fff\"/><circle cx=\"18\" cy=\"-45\" r=\"3.4\" fill=\"#fff\"/><path d=\"M-9 -30 h18 l-9 13z\" fill=\"#F08A1E\" stroke=\"#A8560C\" stroke-width=\"3\"/><circle cx=\"-26\" cy=\"-27\" r=\"6\" fill=\"#FF9A7A\" opacity=\".8\"/><circle cx=\"26\" cy=\"-27\" r=\"6\" fill=\"#FF9A7A\" opacity=\".8\"/></g><path d=\"M925 868 Q935 948 1080 948 Q1225 948 1235 868 Q1080 925 925 868Z\" fill=\"#E2A93A\" stroke=\"#6E4412\" stroke-width=\"7\" stroke-linejoin=\"round\"/><path d=\"M950 895 l60 22 M1010 935 l70 -18 M1060 925 l70 14 M1130 910 l70 -20 M1150 935 l40 -20 M965 915 l30 18\" stroke=\"#8A5A1A\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M985 900 l50 18 M1100 918 l50 -10 M1190 890 l26 -8\" stroke=\"#FFDf80\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M932 880 l-26 -14 M940 905 l-30 6 M1228 880 l22 -16 M1222 908 l26 4\" stroke=\"#C98F2A\" stroke-width=\"8\" stroke-linecap=\"round\"/></svg>"
+   },
+   "characters": [
+    {
+     "id": "laddu",
+     "x": 795,
+     "y": 955,
+     "height": 430,
+     "facing": "right",
+     "action": "hop"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "pop"
+    },
+    {
+     "at": "line:1",
+     "name": "drumroll"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "laddu",
+     "emotion": "delighted, giggling",
+     "text": "एक, दो! दो चूज़े निकले!"
+    },
+    {
+     "emotion": "sneaky, curious",
+     "text": "पर बड़े अंडे में कौन है? सोचो... सोचो...",
+     "pause": 2.0
+    }
+   ],
+   "popups": [
+    {
+     "at": "line:0",
+     "text": "2",
+     "sub": "दो चूज़े",
+     "shape": "circle",
+     "count": 2,
+     "color": "#E0A800"
+    }
+   ]
+  },
+  {
+   "time_of_day": "morning",
+   "camera": "pull_out",
+   "ambience": "birds",
+   "particles": "confetti",
+   "transition": "circleopen",
+   "background": "a bright sunny Indian village hen yard with a small painted wooden hen house, golden hay, a low mud wall with white folk patterns and marigold flowers",
+   "layers": {
+    "mid": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><g transform=\"translate(930 950) scale(1)\"><path d=\"M-44 -34 l15 14 l14 -16 l15 16 l15 -16 l14 16 l15 -14 Q44 0 0 0 Q-44 0 -44 -34Z\" fill=\"#FFF6E4\" stroke=\"#8A5A36\" stroke-width=\"6\" stroke-linejoin=\"round\"/></g><g transform=\"translate(1215 952) scale(2.0)\"><path d=\"M-44 -34 l15 14 l14 -16 l15 16 l15 -16 l14 16 l15 -14 Q44 0 0 0 Q-44 0 -44 -34Z\" fill=\"#8FE3C0\" stroke=\"#1E6B52\" stroke-width=\"6\" stroke-linejoin=\"round\"/></g><g transform=\"translate(1015 955) scale(1.5)\"><path d=\"M-44 -34 l15 14 l14 -16 l15 16 l15 -16 l14 16 l15 -14 Q44 0 0 0 Q-44 0 -44 -34Z\" fill=\"#8FE3C0\" stroke=\"#1E6B52\" stroke-width=\"6\" stroke-linejoin=\"round\"/></g><g transform=\"translate(955 948) scale(0.9)\"><path d=\"M-14 0 l-4 16 M14 0 l4 16\" stroke=\"#E8801A\" stroke-width=\"7\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-34\" r=\"42\" fill=\"#FFD93A\" stroke=\"#A8700C\" stroke-width=\"6\"/><path d=\"M-6 -74 q-4 -18 6 -22 q2 12 2 20 M4 -74 q6 -14 14 -12 q-2 10 -8 15\" fill=\"#FFD93A\" stroke=\"#A8700C\" stroke-width=\"4\"/><path d=\"M-40 -34 q-22 4 -18 24 q18 2 26 -10Z M40 -34 q22 4 18 24 q-18 2 -26 -10Z\" fill=\"#FFC21A\" stroke=\"#A8700C\" stroke-width=\"5\"/><circle cx=\"-15\" cy=\"-42\" r=\"9\" fill=\"#2B1A12\"/><circle cx=\"15\" cy=\"-42\" r=\"9\" fill=\"#2B1A12\"/><circle cx=\"-12\" cy=\"-45\" r=\"3.4\" fill=\"#fff\"/><circle cx=\"18\" cy=\"-45\" r=\"3.4\" fill=\"#fff\"/><path d=\"M-9 -30 h18 l-9 13z\" fill=\"#F08A1E\" stroke=\"#A8560C\" stroke-width=\"3\"/><circle cx=\"-26\" cy=\"-27\" r=\"6\" fill=\"#FF9A7A\" opacity=\".8\"/><circle cx=\"26\" cy=\"-27\" r=\"6\" fill=\"#FF9A7A\" opacity=\".8\"/></g><g transform=\"translate(1222 948) scale(0.9)\"><path d=\"M-14 0 l-4 16 M14 0 l4 16\" stroke=\"#E8801A\" stroke-width=\"7\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"-34\" r=\"42\" fill=\"#FFD93A\" stroke=\"#A8700C\" stroke-width=\"6\"/><path d=\"M-6 -74 q-4 -18 6 -22 q2 12 2 20 M4 -74 q6 -14 14 -12 q-2 10 -8 15\" fill=\"#FFD93A\" stroke=\"#A8700C\" stroke-width=\"4\"/><path d=\"M-40 -34 q-22 4 -18 24 q18 2 26 -10Z M40 -34 q22 4 18 24 q-18 2 -26 -10Z\" fill=\"#FFC21A\" stroke=\"#A8700C\" stroke-width=\"5\"/><circle cx=\"-15\" cy=\"-42\" r=\"9\" fill=\"#2B1A12\"/><circle cx=\"15\" cy=\"-42\" r=\"9\" fill=\"#2B1A12\"/><circle cx=\"-12\" cy=\"-45\" r=\"3.4\" fill=\"#fff\"/><circle cx=\"18\" cy=\"-45\" r=\"3.4\" fill=\"#fff\"/><path d=\"M-9 -30 h18 l-9 13z\" fill=\"#F08A1E\" stroke=\"#A8560C\" stroke-width=\"3\"/><circle cx=\"-26\" cy=\"-27\" r=\"6\" fill=\"#FF9A7A\" opacity=\".8\"/><circle cx=\"26\" cy=\"-27\" r=\"6\" fill=\"#FF9A7A\" opacity=\".8\"/></g></svg>"
+   },
+   "characters": [
+    {
+     "id": "laddu",
+     "x": 795,
+     "y": 955,
+     "height": 430,
+     "facing": "right",
+     "action": "laugh"
+    },
+    {
+     "id": "mirchi",
+     "x": 1105,
+     "y": 955,
+     "height": 340,
+     "facing": "left",
+     "action": "dance",
+     "enter": "pop",
+     "start": 0.1
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "tada"
+    },
+    {
+     "at": "line:1",
+     "name": "giggle"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "mirchi",
+     "emotion": "squawky, pretending to be a baby chick",
+     "text": "चूँ-चूँ! मैं भी चूज़ा! मैं भी चूज़ा!"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "belly laughing",
+     "text": "हा हा हा! चूज़ा नहीं... ये तो मिर्ची है!"
+    }
+   ],
+   "popups": [
+    {
+     "at": "line:1",
+     "text": "मिर्ची!",
+     "sub": "बड़े अंडे में तोता",
+     "shape": "star",
+     "color": "#27A04A"
+    }
+   ]
+  }
+ ],
+ "thumbnail": {
+  "lines": [
+   "अंडे में",
+   "कौन है?"
+  ],
+  "hero": "laddu",
+  "expr": "shock",
+  "prop": "<ellipse cx=\"1080\" cy=\"945\" rx=\"165\" ry=\"16\" fill=\"#000\" opacity=\".16\"/><ellipse cx=\"1080\" cy=\"868\" rx=\"152\" ry=\"36\" fill=\"#9A6420\" stroke=\"#6E4412\" stroke-width=\"7\"/><path d=\"M1088 638 C1157 638 1180 780 1180 820 C1180 894 1139 908 1088 908 C1037 908 996 894 996 820 C996 780 1019 638 1088 638Z\" fill=\"#8FE3C0\" stroke=\"#1E6B52\" stroke-width=\"7\"/><ellipse cx=\"1049\" cy=\"726\" rx=\"15\" ry=\"30\" fill=\"#fff\" opacity=\".75\" transform=\"rotate(20 1049 726)\"/><circle cx=\"1120\" cy=\"726\" r=\"14\" fill=\"#FFD24A\"/><circle cx=\"1079\" cy=\"766\" r=\"12\" fill=\"#FFD24A\"/><circle cx=\"1134\" cy=\"807\" r=\"13\" fill=\"#FFD24A\"/><circle cx=\"1037\" cy=\"814\" r=\"14\" fill=\"#FFD24A\"/><circle cx=\"1093\" cy=\"834\" r=\"11\" fill=\"#FFD24A\"/><circle cx=\"1097\" cy=\"678\" r=\"8\" fill=\"#FFD24A\"/><path d=\"M975 789 C1008 789 1019 850 1019 867 C1019 899 999 905 975 905 C951 905 931 899 931 867 C931 850 942 789 975 789Z\" fill=\"#FFF6E4\" stroke=\"#8A5A36\" stroke-width=\"7\"/><ellipse cx=\"957\" cy=\"827\" rx=\"7\" ry=\"13\" fill=\"#fff\" opacity=\".75\" transform=\"rotate(20 957 827)\"/><path d=\"M1194 789 C1227 789 1238 850 1238 867 C1238 899 1218 905 1194 905 C1170 905 1150 899 1150 867 C1150 850 1161 789 1194 789Z\" fill=\"#FFF6E4\" stroke=\"#8A5A36\" stroke-width=\"7\"/><ellipse cx=\"1176\" cy=\"827\" rx=\"7\" ry=\"13\" fill=\"#fff\" opacity=\".75\" transform=\"rotate(20 1176 827)\"/><path d=\"M1010 790 l18 -44 l26 18 l24 -30 l24 28 l26 -24 l38 52 l-30 30 l-24 -14 l-26 22 l-26 -20 l-28 14z\" fill=\"#2A1636\" stroke=\"#123F30\" stroke-width=\"7\" stroke-linejoin=\"round\"/><circle cx=\"1062\" cy=\"782\" r=\"22\" fill=\"#fff\"/><circle cx=\"1114\" cy=\"782\" r=\"22\" fill=\"#fff\"/><circle cx=\"1057\" cy=\"785\" r=\"12\" fill=\"#2B1A12\"/><circle cx=\"1109\" cy=\"785\" r=\"12\" fill=\"#2B1A12\"/><circle cx=\"1061\" cy=\"780\" r=\"4\" fill=\"#fff\"/><circle cx=\"1113\" cy=\"780\" r=\"4\" fill=\"#fff\"/><path d=\"M925 868 Q935 948 1080 948 Q1225 948 1235 868 Q1080 925 925 868Z\" fill=\"#E2A93A\" stroke=\"#6E4412\" stroke-width=\"7\" stroke-linejoin=\"round\"/><path d=\"M950 895 l60 22 M1010 935 l70 -18 M1060 925 l70 14 M1130 910 l70 -20 M1150 935 l40 -20 M965 915 l30 18\" stroke=\"#8A5A1A\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M985 900 l50 18 M1100 918 l50 -10 M1190 890 l26 -8\" stroke=\"#FFDf80\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M932 880 l-26 -14 M940 905 l-30 6 M1228 880 l22 -16 M1222 908 l26 4\" stroke=\"#C98F2A\" stroke-width=\"8\" stroke-linecap=\"round\"/>",
+  "colors": [
+   "#FFB3D1",
+   "#D12C7C"
+  ],
+  "badge": "?"
+ }
+}

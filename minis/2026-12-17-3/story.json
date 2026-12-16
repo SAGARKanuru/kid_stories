@@ -1,0 +1,364 @@
+{
+ "date": "2026-12-17-3",
+ "format": "short",
+ "short_type": "moral",
+ "title": "Pinky Ka Laal Muffler 🧣❤️ Nanha Puppy | Moral Story #shorts",
+ "thumbnail_text": "कौन काँप रहा है?",
+ "description": "Kadaake ki thand mein ek nanha puppy kaanp raha tha. Pinky ke paas bas ek hi muffler tha... phir usne kya kiya?",
+ "moral": "प्यार बाँटो, तो गरमाहट लौटकर आती है।",
+ "tags": [
+  "moral story",
+  "hindi kahani",
+  "puppy story",
+  "kindness to animals",
+  "emotional story for kids",
+  "bacchon ki kahani",
+  "winter story"
+ ],
+ "hashtags": [
+  "#MoralStory",
+  "#HindiKahani"
+ ],
+ "music": "gentle",
+ "cta": "रोज़ नई कहानी! सब्सक्राइब करो!",
+ "narrator_gemini": {
+  "voice": "Leda",
+  "style": "a warm, cheerful Indian storyteller didi talking to small children"
+ },
+ "trend": "emotional animal-kindness story Short (a small animal is helped and gives love back)",
+ "new_characters": {
+  "pinky_muffler": {
+   "id": "pinky_muffler",
+   "name": "Pinky",
+   "species": "brave, sporty village girl (about 8 years old)",
+   "personality": "brave, bossy-but-kind leader, fastest runner in town, solves problems. FUNNY: rolls her eyes at the boys' silly plans, then does something even sillier herself; super-loud whistle that makes birds fall out of trees; catchphrase 'Leave it to Pinky!'",
+   "look": "girl with warm brown skin, two bouncy black pigtails with red ribbons, pink frock with white polka dots, yellow leggings, white sneakers, star-shaped hair clip",
+   "voice": {
+    "name": "hi-IN-SwaraNeural",
+    "rate": "+4%",
+    "pitch": "+0Hz",
+    "shift": 2.0,
+    "backup": {
+     "voice": "af_bella",
+     "speed": 1.0,
+     "shift": 1.0,
+     "hindi": "hf_alpha"
+    },
+    "gemini": {
+     "voice": "Zephyr",
+     "style": "Pinky, a brave, confident, sporty 8-year-old Indian girl, bright and bossy but kind, speaking simple, natural Hindi"
+    }
+   },
+   "viewbox": [
+    400,
+    520
+   ],
+   "neck": [
+    200,
+    270
+   ],
+   "parts": {
+    "body": "<defs><radialGradient id=\"ps\" cx=\"42%\" cy=\"32%\" r=\"75%\"><stop offset=\"0\" stop-color=\"#E7AD80\"/><stop offset=\"1\" stop-color=\"#B9774B\"/></radialGradient><radialGradient id=\"pf\" cx=\"45%\" cy=\"25%\" r=\"80%\"><stop offset=\"0\" stop-color=\"#FF8FC2\"/><stop offset=\"1\" stop-color=\"#E5458E\"/></radialGradient></defs>\n<rect x=\"164\" y=\"410\" width=\"28\" height=\"84\" rx=\"13\" fill=\"#FFD23F\"/><rect x=\"208\" y=\"410\" width=\"28\" height=\"84\" rx=\"13\" fill=\"#FFD23F\"/>\n<path d=\"M144 490 q32 -22 60 -2 v14 h-60z M196 488 q30 -20 60 2 v12 h-60z\" fill=\"#fff\"/><path d=\"M144 500 h60 M196 500 h60\" stroke=\"#E5458E\" stroke-width=\"5\"/>\n<path d=\"M158 276 Q200 262 242 276 L284 430 Q200 452 116 430Z\" fill=\"url(#pf)\"/>\n<g fill=\"#fff\" opacity=\".9\"><circle cx=\"170\" cy=\"330\" r=\"7\"/><circle cx=\"214\" cy=\"306\" r=\"7\"/><circle cx=\"236\" cy=\"360\" r=\"7\"/><circle cx=\"184\" cy=\"392\" r=\"7\"/><circle cx=\"148\" cy=\"410\" r=\"7\"/><circle cx=\"256\" cy=\"414\" r=\"7\"/><circle cx=\"210\" cy=\"424\" r=\"6\"/></g>\n<path d=\"M118 428 Q200 450 282 428\" stroke=\"#C02E70\" stroke-width=\"7\" fill=\"none\"/>\n<path d=\"M160 282 Q126 304 116 352 L134 358 Q144 316 168 300Z\" fill=\"url(#pf)\"/><path d=\"M240 282 Q274 304 284 352 L266 358 Q256 316 232 300Z\" fill=\"url(#pf)\"/>\n<rect x=\"112\" y=\"350\" width=\"22\" height=\"56\" rx=\"11\" fill=\"url(#ps)\"/><rect x=\"266\" y=\"350\" width=\"22\" height=\"56\" rx=\"11\" fill=\"url(#ps)\"/>\n<circle cx=\"123\" cy=\"408\" r=\"15\" fill=\"url(#ps)\"/><circle cx=\"277\" cy=\"408\" r=\"15\" fill=\"url(#ps)\"/>",
+    "head": "<path d=\"M118 262 Q200 330 282 262 L290 292 Q200 356 110 292Z\" fill=\"#E8232F\" stroke=\"#8E1018\" stroke-width=\"5\" stroke-linejoin=\"round\"/><path d=\"M226 306 l44 -10 l16 92 l-46 8z\" fill=\"#E8232F\" stroke=\"#8E1018\" stroke-width=\"5\" stroke-linejoin=\"round\"/><path d=\"M235 350 l44 -8 M238 370 l45 -8\" stroke=\"#FFD95A\" stroke-width=\"8\"/><path d=\"M244 398 l2 14 M258 396 l2 14 M272 393 l2 14\" stroke=\"#8E1018\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M140 290 l8 22 M170 302 l5 22\" stroke=\"#FFD95A\" stroke-width=\"7\"/><defs><radialGradient id=\"ph\" cx=\"42%\" cy=\"32%\" r=\"75%\"><stop offset=\"0\" stop-color=\"#E7AD80\"/><stop offset=\"1\" stop-color=\"#B9774B\"/></radialGradient></defs>\n<path d=\"M88 150 C40 170 40 250 70 290 C84 300 96 290 92 276 C76 240 86 196 108 172Z\" fill=\"#1A1412\"/>\n<path d=\"M312 150 C360 170 360 250 330 290 C316 300 304 290 308 276 C324 240 314 196 292 172Z\" fill=\"#1A1412\"/>\n<path d=\"M72 150 l-26 -16 l4 30z M72 150 l-30 12 l20 18z\" fill=\"#E8283C\"/><circle cx=\"72\" cy=\"152\" r=\"9\" fill=\"#C0172A\"/>\n<path d=\"M328 150 l26 -16 l-4 30z M328 150 l30 12 l-20 18z\" fill=\"#E8283C\"/><circle cx=\"328\" cy=\"152\" r=\"9\" fill=\"#C0172A\"/>\n<ellipse cx=\"200\" cy=\"176\" rx=\"118\" ry=\"112\" fill=\"url(#ph)\"/>\n<path d=\"M80 184 C70 104 120 56 200 54 C280 56 330 104 320 184 C312 150 296 130 270 120 C240 132 222 128 204 112 C180 136 146 146 110 136 C96 148 86 164 80 184Z\" fill=\"#1A1412\"/><path d=\"M128 84 C154 68 186 62 218 64\" stroke=\"#3E302A\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\" opacity=\".7\"/>\n<path d=\"M262 86 l8 16 l18 2 l-13 12 l4 18 l-17 -9 l-16 9 l3 -18 l-13 -12 l18 -2z\" fill=\"#FFD23F\" stroke=\"#E0A800\" stroke-width=\"2\"/>\n<ellipse cx=\"128\" cy=\"226\" rx=\"24\" ry=\"14\" fill=\"#F07C6E\" opacity=\".55\"/><ellipse cx=\"272\" cy=\"226\" rx=\"24\" ry=\"14\" fill=\"#F07C6E\" opacity=\".55\"/>\n<path d=\"M194 196 q8 18 16 4\" stroke=\"#8E4E2A\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/>",
+    "eyes_open": "<ellipse cx=\"158\" cy=\"168\" rx=\"24\" ry=\"28\" fill=\"#fff\"/><ellipse cx=\"242\" cy=\"168\" rx=\"24\" ry=\"28\" fill=\"#fff\"/><ellipse cx=\"161\" cy=\"171\" rx=\"17\" ry=\"22\" fill=\"#2B1A12\"/><ellipse cx=\"245\" cy=\"171\" rx=\"17\" ry=\"22\" fill=\"#2B1A12\"/><circle cx=\"168\" cy=\"161\" r=\"7.5\" fill=\"#fff\"/><circle cx=\"252\" cy=\"161\" r=\"7.5\" fill=\"#fff\"/><circle cx=\"154\" cy=\"180\" r=\"3.5\" fill=\"#fff\" opacity=\".8\"/><circle cx=\"238\" cy=\"180\" r=\"3.5\" fill=\"#fff\" opacity=\".8\"/><path d=\"M128 142 l-10 -8 M134 134 l-6 -10 M272 142 l10 -8 M266 134 l6 -10\" stroke=\"#1A1412\" stroke-width=\"5\" stroke-linecap=\"round\"/>",
+    "eyes_closed": "<path d=\"M136 172 Q158 188 180 172\" stroke=\"#2B1A12\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M220 172 Q242 188 264 172\" stroke=\"#2B1A12\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\"/>",
+    "mouth_closed": "<path d=\"M174 236 Q200 260 226 236\" stroke=\"#9E2A3A\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/>",
+    "mouth_open": "<path d=\"M172 232 Q200 228 228 232 Q224 272 200 274 Q176 272 172 232Z\" fill=\"#7A1E2A\"/><path d=\"M178 234 h44 v8 q-22 5 -44 0z\" fill=\"#fff\"/><ellipse cx=\"200\" cy=\"264\" rx=\"14\" ry=\"7\" fill=\"#F27B80\"/>"
+   }
+  },
+  "puppy": {
+   "id": "puppy",
+   "name": "Moti",
+   "species": "a tiny stray puppy",
+   "personality": "shy, loving",
+   "look": "small golden-brown puppy with floppy dark ears",
+   "voice": {
+    "name": "hi-IN-SwaraNeural",
+    "rate": "+5%",
+    "pitch": "+0Hz",
+    "shift": 4.0,
+    "backup": {
+     "voice": "af_sky",
+     "speed": 1.05,
+     "shift": 2.0,
+     "hindi": "hf_alpha"
+    },
+    "gemini": {
+     "voice": "Sadachbia",
+     "style": "Golu, a cheeky little pet goat: say it as a funny, long, wobbly goat bleat"
+    }
+   },
+   "viewbox": [
+    400,
+    445
+   ],
+   "neck": [
+    200,
+    270
+   ],
+   "size": 0.6,
+   "parts": {
+    "body": "<defs><radialGradient id=\"pb\" cx=\"40%\" cy=\"30%\" r=\"80%\"><stop offset=\"0\" stop-color=\"#F3C48A\"/><stop offset=\"1\" stop-color=\"#C98640\"/></radialGradient></defs><path d=\"M104 330 q-58 -14 -50 -74 q26 8 34 34 q14 12 34 18z\" fill=\"#D8964E\" stroke=\"#7A4A1C\" stroke-width=\"5\"/><ellipse cx=\"200\" cy=\"350\" rx=\"104\" ry=\"92\" fill=\"url(#pb)\" stroke=\"#7A4A1C\" stroke-width=\"6\"/><ellipse cx=\"200\" cy=\"372\" rx=\"58\" ry=\"62\" fill=\"#FFF1DC\"/><rect x=\"140\" y=\"372\" width=\"42\" height=\"68\" rx=\"20\" fill=\"#E8B070\" stroke=\"#7A4A1C\" stroke-width=\"5\"/><rect x=\"218\" y=\"372\" width=\"42\" height=\"68\" rx=\"20\" fill=\"#E8B070\" stroke=\"#7A4A1C\" stroke-width=\"5\"/>",
+    "head": "<defs><radialGradient id=\"pp\" cx=\"40%\" cy=\"30%\" r=\"80%\"><stop offset=\"0\" stop-color=\"#F8D09A\"/><stop offset=\"1\" stop-color=\"#D4934C\"/></radialGradient></defs><ellipse cx=\"200\" cy=\"180\" rx=\"122\" ry=\"108\" fill=\"url(#pp)\" stroke=\"#7A4A1C\" stroke-width=\"6\"/><path d=\"M110 104 Q40 96 36 176 Q38 236 78 240 Q104 206 118 130Z\" fill=\"#8A5226\" stroke=\"#5E3413\" stroke-width=\"6\"/><path d=\"M290 104 Q360 96 364 176 Q362 236 322 240 Q296 206 282 130Z\" fill=\"#8A5226\" stroke=\"#5E3413\" stroke-width=\"6\"/><path d=\"M200 74 Q176 130 200 190 Q224 130 200 74Z\" fill=\"#FFF1DC\"/><ellipse cx=\"200\" cy=\"228\" rx=\"58\" ry=\"42\" fill=\"#FFF1DC\"/><ellipse cx=\"200\" cy=\"208\" rx=\"20\" ry=\"14\" fill=\"#3B2415\"/><ellipse cx=\"194\" cy=\"203\" rx=\"6\" ry=\"4\" fill=\"#fff\" opacity=\".7\"/><ellipse cx=\"118\" cy=\"222\" rx=\"18\" ry=\"11\" fill=\"#FF9A7A\" opacity=\".6\"/><ellipse cx=\"282\" cy=\"222\" rx=\"18\" ry=\"11\" fill=\"#FF9A7A\" opacity=\".6\"/>",
+    "eyes_open": "<ellipse cx=\"148\" cy=\"172\" rx=\"24\" ry=\"28\" fill=\"#fff\"/><ellipse cx=\"252\" cy=\"172\" rx=\"24\" ry=\"28\" fill=\"#fff\"/><ellipse cx=\"150\" cy=\"176\" rx=\"18\" ry=\"22\" fill=\"#2B1A12\"/><ellipse cx=\"250\" cy=\"176\" rx=\"18\" ry=\"22\" fill=\"#2B1A12\"/><circle cx=\"157\" cy=\"166\" r=\"8\" fill=\"#fff\"/><circle cx=\"257\" cy=\"166\" r=\"8\" fill=\"#fff\"/><path d=\"M122 138 Q138 122 160 128 M278 138 Q262 122 240 128\" stroke=\"#7A4A1C\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\"/>",
+    "eyes_closed": "<path d=\"M126 176 Q148 194 170 176 M230 176 Q252 194 274 176\" stroke=\"#2B1A12\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\"/>",
+    "mouth_closed": "<path d=\"M180 238 Q190 248 200 236 Q210 248 220 238\" stroke=\"#5E3413\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/>",
+    "mouth_open": "<path d=\"M180 236 Q200 244 220 236 Q216 262 200 264 Q184 262 180 236Z\" fill=\"#7A2E2E\"/><ellipse cx=\"200\" cy=\"256\" rx=\"10\" ry=\"6\" fill=\"#F27B80\"/>"
+   }
+  },
+  "puppy_muffler": {
+   "id": "puppy_muffler",
+   "name": "Moti",
+   "species": "a tiny stray puppy",
+   "personality": "shy, loving",
+   "look": "small golden-brown puppy with floppy dark ears",
+   "voice": {
+    "name": "hi-IN-SwaraNeural",
+    "rate": "+5%",
+    "pitch": "+0Hz",
+    "shift": 4.0,
+    "backup": {
+     "voice": "af_sky",
+     "speed": 1.05,
+     "shift": 2.0,
+     "hindi": "hf_alpha"
+    },
+    "gemini": {
+     "voice": "Sadachbia",
+     "style": "Golu, a cheeky little pet goat: say it as a funny, long, wobbly goat bleat"
+    }
+   },
+   "viewbox": [
+    400,
+    445
+   ],
+   "neck": [
+    200,
+    270
+   ],
+   "size": 0.6,
+   "parts": {
+    "body": "<defs><radialGradient id=\"pb\" cx=\"40%\" cy=\"30%\" r=\"80%\"><stop offset=\"0\" stop-color=\"#F3C48A\"/><stop offset=\"1\" stop-color=\"#C98640\"/></radialGradient></defs><path d=\"M104 330 q-58 -14 -50 -74 q26 8 34 34 q14 12 34 18z\" fill=\"#D8964E\" stroke=\"#7A4A1C\" stroke-width=\"5\"/><ellipse cx=\"200\" cy=\"350\" rx=\"104\" ry=\"92\" fill=\"url(#pb)\" stroke=\"#7A4A1C\" stroke-width=\"6\"/><ellipse cx=\"200\" cy=\"372\" rx=\"58\" ry=\"62\" fill=\"#FFF1DC\"/><rect x=\"140\" y=\"372\" width=\"42\" height=\"68\" rx=\"20\" fill=\"#E8B070\" stroke=\"#7A4A1C\" stroke-width=\"5\"/><rect x=\"218\" y=\"372\" width=\"42\" height=\"68\" rx=\"20\" fill=\"#E8B070\" stroke=\"#7A4A1C\" stroke-width=\"5\"/>",
+    "head": "<defs><radialGradient id=\"pp\" cx=\"40%\" cy=\"30%\" r=\"80%\"><stop offset=\"0\" stop-color=\"#F8D09A\"/><stop offset=\"1\" stop-color=\"#D4934C\"/></radialGradient></defs><path d=\"M108 258 Q200 320 292 258 L298 290 Q200 350 102 290Z\" fill=\"#E8232F\" stroke=\"#8E1018\" stroke-width=\"5\" stroke-linejoin=\"round\"/><path d=\"M226 302 l44 -10 l14 78 l-46 8z\" fill=\"#E8232F\" stroke=\"#8E1018\" stroke-width=\"5\" stroke-linejoin=\"round\"/><path d=\"M234 340 l44 -8 M238 358 l44 -8\" stroke=\"#FFD95A\" stroke-width=\"8\"/><path d=\"M244 380 l2 12 M258 378 l2 12 M271 375 l2 12\" stroke=\"#8E1018\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M140 284 l8 22 M170 296 l5 22\" stroke=\"#FFD95A\" stroke-width=\"7\"/><ellipse cx=\"200\" cy=\"180\" rx=\"122\" ry=\"108\" fill=\"url(#pp)\" stroke=\"#7A4A1C\" stroke-width=\"6\"/><path d=\"M110 104 Q40 96 36 176 Q38 236 78 240 Q104 206 118 130Z\" fill=\"#8A5226\" stroke=\"#5E3413\" stroke-width=\"6\"/><path d=\"M290 104 Q360 96 364 176 Q362 236 322 240 Q296 206 282 130Z\" fill=\"#8A5226\" stroke=\"#5E3413\" stroke-width=\"6\"/><path d=\"M200 74 Q176 130 200 190 Q224 130 200 74Z\" fill=\"#FFF1DC\"/><ellipse cx=\"200\" cy=\"228\" rx=\"58\" ry=\"42\" fill=\"#FFF1DC\"/><ellipse cx=\"200\" cy=\"208\" rx=\"20\" ry=\"14\" fill=\"#3B2415\"/><ellipse cx=\"194\" cy=\"203\" rx=\"6\" ry=\"4\" fill=\"#fff\" opacity=\".7\"/><ellipse cx=\"118\" cy=\"222\" rx=\"18\" ry=\"11\" fill=\"#FF9A7A\" opacity=\".6\"/><ellipse cx=\"282\" cy=\"222\" rx=\"18\" ry=\"11\" fill=\"#FF9A7A\" opacity=\".6\"/>",
+    "eyes_open": "<ellipse cx=\"148\" cy=\"172\" rx=\"24\" ry=\"28\" fill=\"#fff\"/><ellipse cx=\"252\" cy=\"172\" rx=\"24\" ry=\"28\" fill=\"#fff\"/><ellipse cx=\"150\" cy=\"176\" rx=\"18\" ry=\"22\" fill=\"#2B1A12\"/><ellipse cx=\"250\" cy=\"176\" rx=\"18\" ry=\"22\" fill=\"#2B1A12\"/><circle cx=\"157\" cy=\"166\" r=\"8\" fill=\"#fff\"/><circle cx=\"257\" cy=\"166\" r=\"8\" fill=\"#fff\"/><path d=\"M122 138 Q138 122 160 128 M278 138 Q262 122 240 128\" stroke=\"#7A4A1C\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\"/>",
+    "eyes_closed": "<path d=\"M126 176 Q148 194 170 176 M230 176 Q252 194 274 176\" stroke=\"#2B1A12\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\"/>",
+    "mouth_closed": "<path d=\"M180 238 Q190 248 200 236 Q210 248 220 238\" stroke=\"#5E3413\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/>",
+    "mouth_open": "<path d=\"M180 236 Q200 244 220 236 Q216 262 200 264 Q184 262 180 236Z\" fill=\"#7A2E2E\"/><ellipse cx=\"200\" cy=\"256\" rx=\"10\" ry=\"6\" fill=\"#F27B80\"/>"
+   }
+  }
+ },
+ "scenes": [
+  {
+   "time_of_day": "morning",
+   "camera": "push_in",
+   "ambience": "wind",
+   "particles": "none",
+   "transition": "fade",
+   "background": "a misty winter morning lane in an Indian village with pastel painted houses, a banyan tree, soft pink and blue fog and a small tea stall glowing warmly",
+   "characters": [
+    {
+     "id": "pinky_muffler",
+     "x": 800,
+     "y": 955,
+     "height": 420,
+     "facing": "right",
+     "action": "idle"
+    },
+    {
+     "id": "puppy",
+     "x": 1095,
+     "y": 950,
+     "height": 245,
+     "facing": "left",
+     "action": "shake"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "whoosh"
+    },
+    {
+     "at": "line:1",
+     "name": "pop"
+    }
+   ],
+   "narration": [
+    {
+     "emotion": "soft, worried",
+     "text": "कूँ-कूँ... कौन काँप रहा है?"
+    },
+    {
+     "speaker": "pinky_muffler",
+     "emotion": "gasping, full of care",
+     "text": "अरे! नन्हा पिल्ला! इसे कितनी ठंड लग रही है!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "morning",
+   "camera": "drift",
+   "ambience": "wind",
+   "particles": "none",
+   "transition": "dissolve",
+   "background": "a misty winter morning lane in an Indian village with pastel painted houses, a banyan tree, soft pink and blue fog and a small tea stall glowing warmly",
+   "characters": [
+    {
+     "id": "pinky_muffler",
+     "x": 960,
+     "y": 955,
+     "height": 450,
+     "facing": "right",
+     "action": "idle"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:1",
+     "name": "idea"
+    }
+   ],
+   "narration": [
+    {
+     "emotion": "gentle, thoughtful",
+     "text": "पिंकी के पास बस एक ही मफ़लर था। नया! लाल! सबसे प्यारा!"
+    },
+    {
+     "speaker": "pinky_muffler",
+     "emotion": "thinking, then decided and brave",
+     "text": "हम्म... मुझे पता है क्या करना है!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "morning",
+   "camera": "still",
+   "ambience": "wind",
+   "particles": "none",
+   "transition": "smoothleft",
+   "background": "a misty winter morning lane in an Indian village with pastel painted houses, a banyan tree, soft pink and blue fog and a small tea stall glowing warmly",
+   "characters": [
+    {
+     "id": "pinky",
+     "x": 800,
+     "y": 955,
+     "height": 420,
+     "facing": "right",
+     "action": "shake"
+    },
+    {
+     "id": "puppy_muffler",
+     "x": 1095,
+     "y": 950,
+     "height": 255,
+     "facing": "left",
+     "action": "bounce"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "twinkle"
+    },
+    {
+     "at": "line:2",
+     "name": "boing"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "pinky",
+     "emotion": "warm, loving",
+     "text": "ये लो दोस्त! अब ये तुम्हारा!"
+    },
+    {
+     "emotion": "tender, a little worried",
+     "text": "पिल्ला तो गर्म हो गया... पर अब पिंकी काँपने लगी!"
+    },
+    {
+     "speaker": "pinky",
+     "emotion": "shivering, teeth chattering",
+     "text": "ब्र्र्र्र!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "sunset",
+   "camera": "push_in",
+   "ambience": "birds",
+   "particles": "sparkles",
+   "transition": "circleopen",
+   "background": "a cosy Indian village veranda at golden sunset with a painted yellow wall, marigold garlands, a wooden swing and warm glowing lamps",
+   "characters": [
+    {
+     "id": "pinky",
+     "x": 890,
+     "y": 955,
+     "height": 430,
+     "facing": "right",
+     "action": "laugh"
+    },
+    {
+     "id": "puppy_muffler",
+     "x": 1035,
+     "y": 965,
+     "height": 270,
+     "facing": "left",
+     "action": "bounce",
+     "enter": "pop",
+     "start": 0.2
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "pop"
+    },
+    {
+     "at": "line:1",
+     "name": "giggle"
+    },
+    {
+     "at": "line:2",
+     "name": "chime"
+    }
+   ],
+   "narration": [
+    {
+     "emotion": "delighted, warm",
+     "text": "तभी पिल्ला आया... और पिंकी से लिपट गया!"
+    },
+    {
+     "speaker": "pinky",
+     "emotion": "giggling, happy",
+     "text": "अरे वाह! ये तो सबसे गर्म मफ़लर है!"
+    },
+    {
+     "emotion": "soft, heartfelt",
+     "text": "प्यार बाँटो, तो गरमाहट लौटकर आती है।"
+    }
+   ],
+   "popups": [
+    {
+     "at": "line:2",
+     "shape": "heart",
+     "text": "प्यार",
+     "color": "#E8232F"
+    }
+   ]
+  }
+ ],
+ "thumbnail": {
+  "lines": [
+   "कौन काँप",
+   "रहा है?"
+  ],
+  "hero": "pinky_muffler",
+  "expr": "sad",
+  "prop": "<g><defs><radialGradient id=\"pb\" cx=\"40%\" cy=\"30%\" r=\"80%\"><stop offset=\"0\" stop-color=\"#F3C48A\"/><stop offset=\"1\" stop-color=\"#C98640\"/></radialGradient></defs><path d=\"M104 330 q-58 -14 -50 -74 q26 8 34 34 q14 12 34 18z\" fill=\"#D8964E\" stroke=\"#7A4A1C\" stroke-width=\"5\"/><ellipse cx=\"200\" cy=\"350\" rx=\"104\" ry=\"92\" fill=\"url(#pb)\" stroke=\"#7A4A1C\" stroke-width=\"6\"/><ellipse cx=\"200\" cy=\"372\" rx=\"58\" ry=\"62\" fill=\"#FFF1DC\"/><rect x=\"140\" y=\"372\" width=\"42\" height=\"68\" rx=\"20\" fill=\"#E8B070\" stroke=\"#7A4A1C\" stroke-width=\"5\"/><rect x=\"218\" y=\"372\" width=\"42\" height=\"68\" rx=\"20\" fill=\"#E8B070\" stroke=\"#7A4A1C\" stroke-width=\"5\"/><defs><radialGradient id=\"pp\" cx=\"40%\" cy=\"30%\" r=\"80%\"><stop offset=\"0\" stop-color=\"#F8D09A\"/><stop offset=\"1\" stop-color=\"#D4934C\"/></radialGradient></defs><ellipse cx=\"200\" cy=\"180\" rx=\"122\" ry=\"108\" fill=\"url(#pp)\" stroke=\"#7A4A1C\" stroke-width=\"6\"/><path d=\"M110 104 Q40 96 36 176 Q38 236 78 240 Q104 206 118 130Z\" fill=\"#8A5226\" stroke=\"#5E3413\" stroke-width=\"6\"/><path d=\"M290 104 Q360 96 364 176 Q362 236 322 240 Q296 206 282 130Z\" fill=\"#8A5226\" stroke=\"#5E3413\" stroke-width=\"6\"/><path d=\"M200 74 Q176 130 200 190 Q224 130 200 74Z\" fill=\"#FFF1DC\"/><ellipse cx=\"200\" cy=\"228\" rx=\"58\" ry=\"42\" fill=\"#FFF1DC\"/><ellipse cx=\"200\" cy=\"208\" rx=\"20\" ry=\"14\" fill=\"#3B2415\"/><ellipse cx=\"194\" cy=\"203\" rx=\"6\" ry=\"4\" fill=\"#fff\" opacity=\".7\"/><ellipse cx=\"118\" cy=\"222\" rx=\"18\" ry=\"11\" fill=\"#FF9A7A\" opacity=\".6\"/><ellipse cx=\"282\" cy=\"222\" rx=\"18\" ry=\"11\" fill=\"#FF9A7A\" opacity=\".6\"/><ellipse cx=\"148\" cy=\"172\" rx=\"24\" ry=\"28\" fill=\"#fff\"/><ellipse cx=\"252\" cy=\"172\" rx=\"24\" ry=\"28\" fill=\"#fff\"/><ellipse cx=\"150\" cy=\"176\" rx=\"18\" ry=\"22\" fill=\"#2B1A12\"/><ellipse cx=\"250\" cy=\"176\" rx=\"18\" ry=\"22\" fill=\"#2B1A12\"/><circle cx=\"157\" cy=\"166\" r=\"8\" fill=\"#fff\"/><circle cx=\"257\" cy=\"166\" r=\"8\" fill=\"#fff\"/><path d=\"M122 138 Q138 122 160 128 M278 138 Q262 122 240 128\" stroke=\"#7A4A1C\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M180 238 Q190 248 200 236 Q210 248 220 238\" stroke=\"#5E3413\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M14 120 q-16 14 0 28 q16 14 0 28 M388 120 q16 14 0 28 q-16 14 0 28\" stroke=\"#2F7FE0\" stroke-width=\"9\" fill=\"none\" stroke-linecap=\"round\"/></g>",
+  "colors": [
+   "#C9FFF0",
+   "#0E9C98"
+  ]
+ }
+}
