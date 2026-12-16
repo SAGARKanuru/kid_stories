@@ -9,7 +9,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw
 
-from . import ROOT, rig, sound, svgtools
+from . import ROOT, rig, sound, svgtools, thumbs
 from .render import SceneRenderer, font, load_config, make_thumbnail
 
 CAMERAS = {"pan_left", "pan_right", "push_in", "pull_out", "drift", "still"}
@@ -41,6 +41,7 @@ def validate(story: dict) -> list[str]:
         for cid in sorted(used & retired - set(extra)):
             errs.append(f"'{cid}' has retired - use the current cast in characters/*.json")
     known |= retired
+    errs += thumbs.problems(story)
     words = 0
     for i, sc in enumerate(story.get("scenes", [])):
         tag = f"scene {i + 1}"

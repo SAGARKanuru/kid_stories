@@ -34,6 +34,9 @@ EXAMPLE = {
     "moral": "", "tags": ["hindi kahani", "kids learning", "animal sounds", "bacchon ki kahani", "hindi cartoon"],
     "hashtags": ["#HindiKahani", "#AnimalSounds"], "music": "playful",
     "cta": "कल नई पहेली! सब्सक्राइब करो!",
+    "thumbnail": {"lines": ["डिब्बे में", "कौन है?"], "hero": "laddu", "expr": "shock",
+                  "colors": ["#8BE8FF", "#1C6FE0"], "badge": "?",
+                  "prop": "<path d=\"M1000 800 L1060 730 L1260 730 L1200 800Z\" fill=\"#E0A764\" stroke=\"#6E4217\" stroke-width=\"7\"/><rect x=\"1000\" y=\"800\" width=\"200\" height=\"150\" fill=\"#C98B4B\" stroke=\"#6E4217\" stroke-width=\"7\"/><ellipse cx=\"1070\" cy=\"860\" rx=\"22\" ry=\"26\" fill=\"#fff\"/><ellipse cx=\"1130\" cy=\"860\" rx=\"22\" ry=\"26\" fill=\"#fff\"/><circle cx=\"1074\" cy=\"862\" r=\"12\" fill=\"#1B0B05\"/><circle cx=\"1134\" cy=\"862\" r=\"12\" fill=\"#1B0B05\"/>"},
     "narrator_gemini": {"voice": "Leda", "style": "a warm, cheerful Indian storyteller didi talking to small children"},
     "scenes": [
         {"time_of_day": "day", "camera": "push_in", "ambience": "birds", "particles": "none", "transition": "fade",
@@ -133,7 +136,8 @@ def main():
            "has an English 'background' (place only, no people or animals); only cast ids that exist; actions from: "
            "idle bounce hop walk shake wobble dance spin laugh sleep; sfx from: chime twinkle pop boing whoosh splash "
            "knock steps honk slide_up slide_down ding tada drumroll bonk zip jingle hiccup giggle bleat snore tummy "
-           "whistle idea. Make each idea fresh, surprising and easy to follow without sound. "
+           "whistle idea. Every Short needs a 'thumbnail' block (see 'Designed thumbnail' in the rules) with its own "
+           "words, prop and colours. Make each idea fresh, surprising and easy to follow without sound. "
            'Answer as {"shorts": [story, ...]} in the order asked.')
     messages = [{"role": "user", "content": ask}]
     text = _claude(wcfg, system, messages)

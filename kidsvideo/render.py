@@ -904,9 +904,12 @@ def segment_captions(seg):
 
 # ====================================================================== thumbnail
 def make_thumbnail(story, characters, cfg, out):
-    if story.get("thumbnail"):  # designed thumbnail (see kidsvideo/thumbs.py)
-        from . import thumbs
-        return thumbs.make(story, out)
+    from . import thumbs
+    if thumbs.designed(story):
+        try:
+            return thumbs.make(story, out)
+        except Exception as e:  # a bad "thumbnail" block must never stop the video
+            print(f"::warning title=Thumbnail::designed thumbnail failed ({str(e)[:200]}); using the simple one")
     W, H = 1280, 720
     sc = story["scenes"][story.get("thumbnail_scene", story.get("title_scene", 0))]
     r = SceneRenderer(sc, characters, W, H, 24, 10, {}, {}, 7, camera_override="still")

@@ -1,6 +1,7 @@
 """Bold, clickable thumbnails: one huge face with a big expression, one bright object, 2-4 giant Hindi words.
 
-Used when story.json has a "thumbnail" block (16:9 for episodes, 9:16 for Shorts):
+Used for every story dated 2026-12-17 or later, and for older ones that have a "thumbnail" block
+(16:9 for episodes, 9:16 for Shorts). Anything left out of the block is filled in automatically:
 
   "thumbnail": {
     "lines": ["घंटी", "जम गई?!"],                     # 1-3 short lines (default: thumbnail_text)
@@ -16,6 +17,7 @@ Used when story.json has a "thumbnail" block (16:9 for episodes, 9:16 for Shorts
 import hashlib
 import json
 import math
+import re
 import sys
 from pathlib import Path
 
@@ -25,8 +27,55 @@ from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter
 from . import ROOT, rig, svgtools
 
 NS = 'xmlns="http://www.w3.org/2000/svg"'
+STYLE_FROM = "2026-12-17"  # older videos keep their thumbnail unless they have a "thumbnail" block
 VERSION = 1  # raise to redraw and re-send every designed thumbnail
 YELLOW, WHITE, INK = (255, 222, 38), (255, 255, 255), (38, 12, 66)
+
+
+def designed(story) -> bool:
+    return bool(story.get("thumbnail")) or story.get("date", "") >= STYLE_FROM
+
+
+def _split(text):
+    """The hook on two lines of about the same length (one word stays on one line)."""
+    w = re.sub(r"[^\w\s\u0900-\u097F?!.,'-]", "", text).split()
+    if len(w) < 2:
+        return [" ".join(w) or "?!"]
+    k = min(range(1, len(w)), key=lambda i: abs(len(" ".join(w[:i])) - len(" ".join(w[i:]))))
+    return [" ".join(w[:k]), " ".join(w[k:])]
+
+
+def problems(story) -> list[str]:
+    """What is wrong with the "thumbnail" block (for kidsvideo.check)."""
+    if story.get("date", "") < STYLE_FROM:
+        return []
+    t = story.get("thumbnail")
+    if not isinstance(t, dict) or not t:
+        return ["thumbnail: add the \"thumbnail\" block (lines, hero, expr, prop, colors) - see STORY_SPEC.md"]
+    errs = []
+    known = {p.stem for p in (ROOT / "characters").glob("*.json")} | set(story.get("new_characters") or {})
+    for k in ("hero", "friend"):
+        if t.get(k) and t[k] not in known:
+            errs.append(f"thumbnail: unknown {k} '{t[k]}'")
+    if not t.get("hero"):
+        errs.append("thumbnail: choose the hero (the one huge face)")
+    for k in ("expr", "friend_expr"):
+        if t.get(k) and t[k] not in ("shock", "happy", "sad", "curious"):
+            errs.append(f"thumbnail: {k} must be shock, happy, sad or curious")
+    lines = t.get("lines") or []
+    if not 1 <= len(lines) <= 3 or len(" ".join(lines).split()) > 5 or any(len(x) > 16 for x in lines):
+        errs.append("thumbnail: lines must be 1-3 short lines (max 5 words in all, 16 characters a line)")
+    if any(not re.search(r"[\u0900-\u097F0-9]", x) for x in lines):
+        errs.append("thumbnail: write the lines in Hindi (Devanagari)")
+    cols = t.get("colors")
+    if cols and (len(cols) != 2 or any(not re.fullmatch(r"#[0-9A-Fa-f]{6}", c) for c in cols)):
+        errs.append("thumbnail: colors must be two hex colours, like [\"#FFE25A\", \"#F0552B\"]")
+    try:
+        if not _prop(t.get("prop"), 400, 400):
+            errs.append("thumbnail: prop must be one bright object drawn in SVG shapes (not a whole scene)")
+    except Exception as e:
+        errs.append(f"thumbnail: prop does not render: {e}")
+    return errs
 
 
 def _rgb(h):
@@ -170,23 +219,24 @@ def _place(img, im, cx, cy):
 
 
 # ---------------------------------------------------------------- the thumbnail
-def make(story, out):
+def make(story, out, vertical=None):
     spec = story.get("thumbnail") or {}
-    vertical = story.get("format") in ("mini", "short")
+    if vertical is None:
+        vertical = story.get("format") in ("mini", "short")
     W, H = (1080, 1920) if vertical else (1280, 720)
     scenes = story["scenes"]
     sc = scenes[min(story.get("thumbnail_scene", 0), len(scenes) - 1)]
     cast = [c["id"] for c in sorted(sc.get("characters", []), key=lambda c: -c.get("height", 400))]
     hero = spec.get("hero") or (cast[0] if cast else "laddu")
-    lines = spec.get("lines") or [story.get("thumbnail_text") or story["title"]]
+    lines = spec.get("lines") or _split(story.get("thumbnail_text") or story["title"])
     extra = story.get("new_characters") or {}
     colors = spec.get("colors") or [["#FFD84A", "#FF6A2B"], ["#5BD6FF", "#1B62DA"], ["#8BEB6B", "#119A6A"],
                                     ["#FF9AC8", "#8A35D6"]][int(hashlib.sha1(story["title"].encode()).hexdigest(), 16) % 4]
     prop_svg = spec.get("prop") or (sc.get("layers") or {}).get("mid")
     if vertical:
-        hx, hh, hb = spec.get("hero_x", 0.40), spec.get("hero_height", 1300), spec.get("hero_bottom", 2120)           # hero: centre x, height, feet below the picture
+        hx, hh, hb = spec.get("hero_x", 0.385), spec.get("hero_height", 1300), spec.get("hero_bottom", 2120)           # hero: centre x, height, feet below the picture
         text_box, text_at = (930, 520), (540, 400)
-        prop_box, prop_at = (560, 560), (775, 1590)
+        prop_box, prop_at = (560, 560), (788, 1590)
         fx, fh, fb, px, badge_at = 0.83, 820, 1560, 13, (920, 880)
     else:
         hx, hh, hb = 0.745, 900, 945
@@ -213,12 +263,11 @@ def make(story, out):
 
 # ---------------------------------------------------------------- YouTube
 def _fingerprint(story):
-    return hashlib.sha1(f'{VERSION}{json.dumps(story["thumbnail"], sort_keys=True)}'.encode()).hexdigest()[:12]
+    return hashlib.sha1(f'{VERSION}{json.dumps(story.get("thumbnail") or story.get("thumbnail_text"), sort_keys=True)}'.encode()).hexdigest()[:12]
 
 
 def sync(limit=8):
-    """Put the designed thumbnail on every already uploaded video whose story.json has a "thumbnail" block and
-    whose thumbnail on YouTube is missing or out of date. Returns the changed upload.json files."""
+    """Put the designed thumbnail on every already uploaded video that uses this style (see designed) and whose thumbnail on YouTube is missing or out of date. Returns the changed upload.json files."""
     from googleapiclient.errors import HttpError
     from googleapiclient.http import MediaFileUpload
     from .upload import _client
@@ -226,7 +275,7 @@ def sync(limit=8):
     for f in sorted([*(ROOT / "minis").glob("*/story.json"), *(ROOT / "episodes").glob("*/story.json")], reverse=True):
         up = f.parent / "upload.json"
         story = json.loads(f.read_text())
-        if not story.get("thumbnail") or not up.exists() or len(changed) >= limit:
+        if not designed(story) or not up.exists() or len(changed) >= limit:
             continue
         info = json.loads(up.read_text())
         fp = _fingerprint(story)
@@ -234,16 +283,24 @@ def sync(limit=8):
             continue
         out = make(story, f.parent / "thumbnail.jpg")
         yt = yt or _client()
-        try:
-            r = yt.thumbnails().set(videoId=info["video_id"],
-                                    media_body=MediaFileUpload(str(out), mimetype="image/jpeg")).execute()
-            print(f"  thumbnail set: {info['url']} -> {json.dumps(r.get('items', r))[:400]}")
-        except HttpError as e:
-            print(f"::warning title=Thumbnail {f.parent.name}::not set ({e.resp.status}): {str(e)[:250]}")
+        targets = [(info["video_id"], out)]
+        if (info.get("short") or {}).get("video_id") and story.get("date", "") >= STYLE_FROM:
+            targets.append((info["short"]["video_id"],  # the long episode's own Short: same design, upright
+                            make(story, f.parent / "thumbnail_short.jpg", vertical=True)))
+        ok = True
+        for vid, pic in targets:
+            try:
+                yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(str(pic), mimetype="image/jpeg")).execute()
+                print(f"  thumbnail set: https://youtu.be/{vid}")
+            except HttpError as e:
+                ok = False
+                print(f"::warning title=Thumbnail {f.parent.name}::https://youtu.be/{vid} not set "
+                      f"({e.resp.status}): {str(e)[:250]}")
+        if not ok:  # try again on the next run
             continue
         info["thumbnail_set"] = fp
         up.write_text(json.dumps(info, indent=2))
-        changed += [up, out]
+        changed += [up] + [p for _, p in targets]
     return changed
 
 
