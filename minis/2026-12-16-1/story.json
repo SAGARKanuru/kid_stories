@@ -230,5 +230,19 @@
     }
    ]
   }
- ]
+ ],
+ "thumbnail": {
+  "lines": [
+   "ये पूँछ",
+   "किसकी है?"
+  ],
+  "hero": "laddu",
+  "expr": "curious",
+  "prop": "<path d=\"M1060 700 Q1050 590 1110 560 Q1150 545 1160 590\" stroke=\"#7A4A28\" stroke-width=\"28\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M1060 700 Q1050 590 1110 560 Q1150 545 1160 590\" stroke=\"#C98B5A\" stroke-width=\"18\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M1160 580 Q1120 620 1150 680 Q1165 650 1172 686 Q1205 630 1160 580Z\" fill=\"#3B2415\"/><ellipse cx=\"1050\" cy=\"945\" rx=\"195\" ry=\"18\" fill=\"#000\" opacity=\".15\"/><path d=\"M870 945 Q870 690 1050 670 Q1230 690 1230 945Z\" fill=\"#F2C24B\" stroke=\"#A8761C\" stroke-width=\"7\"/><path d=\"M905 800 l60 -30 M950 880 l70 -26 M1010 740 l58 22 M1090 830 l66 -24 M1120 750 l46 34 M1050 910 l70 -18 M900 915 l50 -20 M1150 900 l50 14 M985 820 l50 18\" stroke=\"#C98F2A\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M930 750 l44 -26 M1080 700 l44 22 M1040 790 l52 -18\" stroke=\"#FFE28A\" stroke-width=\"7\" stroke-linecap=\"round\"/>",
+  "colors": [
+   "#8BE8FF",
+   "#1C6FE0"
+  ],
+  "badge": "?"
+ }
 }

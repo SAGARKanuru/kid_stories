@@ -221,5 +221,20 @@
     }
    ]
   }
- ]
+ ],
+ "thumbnail": {
+  "lines": [
+   "लड्डू ने गुल्लक",
+   "क्यों तोड़ी?"
+  ],
+  "hero": "laddu",
+  "expr": "sad",
+  "prop": "<ellipse cx=\"1070\" cy=\"945\" rx=\"100\" ry=\"13\" fill=\"#000\" opacity=\".17\"/><path d=\"M970 880 Q970 790 1070 780 Q1170 790 1170 880 Q1165 943 1070 943 Q975 943 970 880Z\" fill=\"#D9723F\" stroke=\"#6E2F16\" stroke-width=\"7\"/><ellipse cx=\"1070\" cy=\"780\" rx=\"20\" ry=\"13\" fill=\"#D9723F\" stroke=\"#6E2F16\" stroke-width=\"6\"/><rect x=\"1038\" y=\"812\" width=\"64\" height=\"13\" rx=\"6\" fill=\"#3A170A\"/><circle cx=\"1070\" cy=\"770\" r=\"26\" fill=\"#FFD24A\" stroke=\"#A87410\" stroke-width=\"6\"/><circle cx=\"1070\" cy=\"770\" r=\"13\" fill=\"none\" stroke=\"#A87410\" stroke-width=\"4\"/><path d=\"M985 870 l20 16 l20 -16 l20 16 l20 -16 l20 16 l20 -16 l20 16 l20 -16\" stroke=\"#FFF1D0\" stroke-width=\"7\" fill=\"none\"/><path d=\"M1120 800 l-22 34 l24 22 l-26 34 l14 30\" stroke=\"#3A170A\" stroke-width=\"7\" fill=\"none\" stroke-linejoin=\"round\"/><ellipse cx=\"955\" cy=\"948\" rx=\"24\" ry=\"12\" fill=\"#FFD24A\" stroke=\"#A87410\" stroke-width=\"5\"/><ellipse cx=\"1000\" cy=\"958\" rx=\"24\" ry=\"12\" fill=\"#FFD24A\" stroke=\"#A87410\" stroke-width=\"5\"/><ellipse cx=\"1185\" cy=\"945\" rx=\"24\" ry=\"12\" fill=\"#FFD24A\" stroke=\"#A87410\" stroke-width=\"5\"/><ellipse cx=\"1205\" cy=\"958\" rx=\"24\" ry=\"12\" fill=\"#FFD24A\" stroke=\"#A87410\" stroke-width=\"5\"/><path d=\"M1120 800 l-22 34 l24 22 l-26 34 l14 30\" stroke=\"#3A170A\" stroke-width=\"7\" fill=\"none\" stroke-linejoin=\"round\"/><ellipse cx=\"955\" cy=\"948\" rx=\"24\" ry=\"12\" fill=\"#FFD24A\" stroke=\"#A87410\" stroke-width=\"5\"/><ellipse cx=\"1000\" cy=\"958\" rx=\"24\" ry=\"12\" fill=\"#FFD24A\" stroke=\"#A87410\" stroke-width=\"5\"/><ellipse cx=\"1185\" cy=\"945\" rx=\"24\" ry=\"12\" fill=\"#FFD24A\" stroke=\"#A87410\" stroke-width=\"5\"/><ellipse cx=\"1205\" cy=\"958\" rx=\"24\" ry=\"12\" fill=\"#FFD24A\" stroke=\"#A87410\" stroke-width=\"5\"/>",
+  "friend": "dadaji",
+  "friend_expr": "curious",
+  "colors": [
+   "#FFC3DC",
+   "#8B3BD0"
+  ]
+ }
 }

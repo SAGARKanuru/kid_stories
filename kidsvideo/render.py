@@ -904,6 +904,9 @@ def segment_captions(seg):
 
 # ====================================================================== thumbnail
 def make_thumbnail(story, characters, cfg, out):
+    if story.get("thumbnail"):  # designed thumbnail (see kidsvideo/thumbs.py)
+        from . import thumbs
+        return thumbs.make(story, out)
     W, H = 1280, 720
     sc = story["scenes"][story.get("thumbnail_scene", story.get("title_scene", 0))]
     r = SceneRenderer(sc, characters, W, H, 24, 10, {}, {}, 7, camera_override="still")

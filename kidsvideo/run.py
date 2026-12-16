@@ -363,6 +363,14 @@ def main():
         except Exception as e:
             print(f"::warning::playlists not updated this run: {str(e)[:300]}")
         commit_files([ROOT / "data" / "playlists.json"], "Update playlist progress [skip ci]")
+    if not args.no_upload and not args.episode:
+        from . import thumbs
+        try:
+            changed = thumbs.sync()
+            if changed:
+                commit_files(changed, "Set designed thumbnails [skip ci]")
+        except Exception as e:
+            print(f"::warning title=Thumbnails::not updated this run: {str(e)[:300]}")
     if os.environ.get("GITHUB_STEP_SUMMARY") and summary:
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
             f.write("| Episode | Title | Length | YouTube |\n|---|---|---|---|\n" + "\n".join(summary) + "\n")

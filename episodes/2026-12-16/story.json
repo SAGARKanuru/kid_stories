@@ -773,5 +773,20 @@
     }
    ]
   }
- ]
+ ],
+ "thumbnail": {
+  "lines": [
+   "घंटी",
+   "जम गई?!"
+  ],
+  "hero": "laddu",
+  "expr": "shock",
+  "prop": "<g transform=\"translate(1100 900) scale(1)\"><ellipse cx=\"10\" cy=\"4\" rx=\"165\" ry=\"18\" fill=\"#000\" opacity=\".15\"/><path d=\"M-140 -210 L-100 -250 L160 -250 L160 -30 L125 0 L-140 0Z\" fill=\"#8FD8F5\" stroke=\"#2C86B8\" stroke-width=\"7\" stroke-linejoin=\"round\"/><path d=\"M-140 -210 L-100 -250 L160 -250 L125 -210Z\" fill=\"#E4F8FF\"/><path d=\"M125 -210 L160 -250 L160 -30 L125 0Z\" fill=\"#5DB8E0\"/></g><g transform=\"translate(1095 802) scale(1.15)\"><path d=\"M-12 -62 Q0 -86 12 -62\" stroke=\"#8A5A00\" stroke-width=\"9\" fill=\"none\"/><path d=\"M-52 38 Q-40 20 -38 -14 Q-34 -62 0 -62 Q34 -62 38 -14 Q40 20 52 38Z\" fill=\"#FFC928\" stroke=\"#8A5A00\" stroke-width=\"7\" stroke-linejoin=\"round\"/><path d=\"M-20 -30 Q-24 0 -28 22\" stroke=\"#FFF0A8\" stroke-width=\"9\" fill=\"none\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"48\" r=\"14\" fill=\"#E39A00\" stroke=\"#8A5A00\" stroke-width=\"6\"/></g><g transform=\"translate(1100 900) scale(1)\"><path d=\"M-140 -210 H125 V0 H-140Z\" fill=\"#BFEBFF\" opacity=\".42\"/><path d=\"M-115 -185 L-75 -185 L-115 -120Z M-115 -95 L-50 -185 L-32 -185 L-115 -68Z\" fill=\"#fff\" opacity=\".85\"/><path d=\"M60 -30 l45 -45\" stroke=\"#fff\" stroke-width=\"8\" stroke-linecap=\"round\" opacity=\".8\"/></g><g opacity=\".9\"><g transform=\"translate(1095 802) scale(1.15)\"><path d=\"M-12 -62 Q0 -86 12 -62\" stroke=\"#8A5A00\" stroke-width=\"9\" fill=\"none\"/><path d=\"M-52 38 Q-40 20 -38 -14 Q-34 -62 0 -62 Q34 -62 38 -14 Q40 20 52 38Z\" fill=\"#FFC928\" stroke=\"#8A5A00\" stroke-width=\"7\" stroke-linejoin=\"round\"/><path d=\"M-20 -30 Q-24 0 -28 22\" stroke=\"#FFF0A8\" stroke-width=\"9\" fill=\"none\" stroke-linecap=\"round\"/><circle cx=\"0\" cy=\"48\" r=\"14\" fill=\"#E39A00\" stroke=\"#8A5A00\" stroke-width=\"6\"/></g></g>",
+  "friend": "golu",
+  "friend_expr": "shock",
+  "colors": [
+   "#FFE25A",
+   "#FF5A36"
+  ]
+ }
 }

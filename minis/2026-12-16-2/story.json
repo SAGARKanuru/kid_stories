@@ -232,5 +232,21 @@
     }
    ]
   }
- ]
+ ],
+ "thumbnail": {
+  "lines": [
+   "मटका",
+   "बोलता है?!"
+  ],
+  "hero": "chintu",
+  "expr": "shock",
+  "hero_x": 0.385,
+  "hero_height": 1500,
+  "hero_bottom": 2240,
+  "prop": "<ellipse cx=\"1080\" cy=\"948\" rx=\"150\" ry=\"16\" fill=\"#000\" opacity=\".18\"/><path d=\"M1000 690 Q900 760 925 860 Q945 945 1080 945 Q1215 945 1235 860 Q1260 760 1160 690Z\" fill=\"#C8643A\" stroke=\"#6E2F16\" stroke-width=\"7\"/><path d=\"M960 770 Q940 830 965 890\" stroke=\"#F0A070\" stroke-width=\"14\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M932 800 Q1080 850 1228 800\" stroke=\"#FFF1D0\" stroke-width=\"9\" fill=\"none\"/><path d=\"M940 835 l25 22 l25 -14 l25 24 l25 -14 l25 20 l25 -16 l25 16 l25 -20 l25 14 l25 -24 l20 10\" stroke=\"#FFD24A\" stroke-width=\"7\" fill=\"none\" stroke-linejoin=\"round\"/><ellipse cx=\"1080\" cy=\"690\" rx=\"92\" ry=\"24\" fill=\"#4A1E0E\" stroke=\"#6E2F16\" stroke-width=\"8\"/><path d=\"M984 690 Q1080 735 1176 690\" stroke=\"#E58A58\" stroke-width=\"12\" fill=\"none\"/><ellipse cx=\"1045\" cy=\"692\" rx=\"24\" ry=\"20\" fill=\"#fff\"/><ellipse cx=\"1113\" cy=\"692\" rx=\"24\" ry=\"20\" fill=\"#fff\"/><circle cx=\"1038\" cy=\"692\" r=\"13\" fill=\"#1B0B05\"/><circle cx=\"1106\" cy=\"692\" r=\"13\" fill=\"#1B0B05\"/><circle cx=\"1034\" cy=\"686\" r=\"4\" fill=\"#fff\"/><circle cx=\"1102\" cy=\"686\" r=\"4\" fill=\"#fff\"/>",
+  "colors": [
+   "#FFE25A",
+   "#F0552B"
+  ]
+ }
 }
