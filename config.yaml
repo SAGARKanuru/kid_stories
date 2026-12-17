@@ -82,6 +82,13 @@ video:
   ambience_volume: 0.16
   sfx_volume: 0.45
 
+# 3D characters and sets, made with Blender (free) on the GitHub machine. enabled: false = the old 2D look.
+# More samples / bigger pictures look finer but take longer (a Short takes roughly 20-40 minutes).
+video3d:
+  enabled: true
+  shorts: {width: 576, height: 1024, fps: 24, samples: 4}
+  long: {width: 960, height: 540, fps: 12, samples: 4}
+
 youtube:
   privacy: "public"              # YouTube keeps API uploads private until Google approves the API audit (see README)
   category_id: "1"               # 1 = Film & Animation, 27 = Education

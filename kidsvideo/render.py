@@ -1121,15 +1121,20 @@ def make_short(ep_dir, story, cfg, characters, segs):
     return {"short": str(out), "short_window": [round(start, 2), round(end, 2)]}
 
 
-def render_episode(ep_dir: Path, workers: int | None = None, preview_only=False) -> dict:
+def render_episode(ep_dir: Path, workers: int | None = None, preview_only=False, allow3d=True) -> dict:
     ep_dir = Path(ep_dir)
     story = json.loads((ep_dir / "story.json").read_text())
     cfg = load_config()
     vc = cfg["video"]
     W, H, fps = vc["width"], vc["height"], vc["fps"]
     vertical = story.get("format") in VERTICAL_FORMATS
-    if vertical:  # Shorts: render big, then cut the full-height middle as a 9:16 picture
+    from . import render3d
+    use3d = bool(allow3d and not preview_only and (cfg.get("video3d") or {}).get("enabled") and render3d.python())
+    outs3d = {}
+    print(f"  pictures: {'3D studio (Blender)' if use3d else '2D characters'}")
+    if vertical and not use3d:  # Shorts in 2D: render big, then cut the full-height middle as a 9:16 picture
         W, H = vc.get("short_render_width", 2880), vc.get("short_render_height", 1620)
+    if vertical:
         for sc in story["scenes"]:
             sc["_vertical"] = True
     seed = int(hashlib.sha1(story.get("date", story["title"]).encode()).hexdigest()[:8], 16)
@@ -1184,12 +1189,23 @@ def render_episode(ep_dir: Path, workers: int | None = None, preview_only=False)
         elif "camera" not in seg["scene"]:
             cam = cams[k % len(cams)]
         caps = segment_captions(seg) if vc.get("captions", True) and not vertical else []
+        if use3d and seg["kind"] != "intro":
+            seg["_fps"] = fps
+            print(f"  3D scene {k + 1}/{len(segs)} ({dur:.1f}s)", flush=True)
+            try:
+                outs3d[k] = render3d.segment(seg, characters, cfg, vertical, dur, work, k, cam or seg["scene"].get("camera", "drift"), caps,
+                                             _build_overlay(ov, W, H) if ov else None, seed + k)
+                continue
+            except Exception as e:
+                print(f"::warning title=3D::{str(e)[:400]} - using the 2D characters for this video")
+                return render_episode(ep_dir, workers, preview_only, allow3d=False)
         jobs.append((seg["scene"], characters, W, H, fps, dur, seg["mouths"], seg["talk"], seed + k,
                      work / f"seg_{k:02d}.mp4", ov, cam, caps, seg.get("popups", []),
                      [resolve_at(seg, e.get("at", 0)) + 0.1 for e in seg.get("sfx", []) if e.get("name") in SHAKE_SFX], seg["faces"]))
-    workers = workers or max(1, min(len(jobs), os.cpu_count() or 2))
+    workers = workers or max(1, min(max(1, len(jobs)), os.cpu_count() or 2))
     with ProcessPoolExecutor(max_workers=workers) as ex:
-        outs = list(ex.map(_render_segment, jobs))
+        flat = iter(ex.map(_render_segment, jobs))
+        outs = [outs3d[k] if k in outs3d else next(flat) for k in range(len(segs))]
 
     out = ep_dir / "video.mp4"
     inputs = []

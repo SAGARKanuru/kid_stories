@@ -76,6 +76,9 @@ def fit(scene: dict, characters: dict) -> tuple[dict, tuple | None]:
     chars = [dict(pl) for pl in scene.get("characters", [])]
     if not chars:
         return scene, None
+    for pl in chars:  # the 2D characters only know how to walk
+        if pl.get("action") == "run" or (pl.get("to_x") is not None and pl.get("action") != "walk"):
+            pl["action"] = "walk"
     vertical = bool(scene.get("_vertical"))
     left, right, floor, kmax = SAFE[vertical]
     to_stage = lambda x, y: (960 + (x - 960) / MID, 540 + (y - 540) / MID)

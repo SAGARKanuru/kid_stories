@@ -16,7 +16,10 @@ CAMERAS = {"pan_left", "pan_right", "push_in", "pull_out", "drift", "still"}
 TODS = set(rig.TINTS)
 PARTICLES = {"none", "fireflies", "sparkles", "leaves", "snow", "rain", "bubbles", "dust", "petals", "confetti"}
 TRANSITIONS = {"fade", "fadeblack", "smoothleft", "smoothright", "circleopen", "dissolve", "wipeleft"}
-ACTIONS = {"idle", "bounce", "hop", "walk", "sleep", "shake", "wobble", "dance", "spin", "laugh"}
+ACTIONS = {"idle", "bounce", "hop", "walk", "sleep", "shake", "wobble", "dance", "spin", "laugh",
+           "run", "jump", "sit", "wave", "clap", "point", "give", "eat", "cheer"}
+PROPS = set("matka pot egg big_egg nest basket laddoo jalebi box gift ball table lantern diya book balloon apple mango guava "
+            "orange tomato lemon banana carrot bat kite charpai bush rock flower_pot bicycle".split())
 SHAPES = {"none", "circle", "square", "rectangle", "triangle", "star", "heart", "diamond"}
 PARTS = ["body", "head", "eyes_open", "eyes_closed", "mouth_closed", "mouth_open"]
 
@@ -77,6 +80,12 @@ def validate(story: dict) -> list[str]:
                 errs.append(f"{tag}: unknown character '{pl.get('id')}'")
             if pl.get("action", "idle") not in ACTIONS:
                 errs.append(f"{tag}: action '{pl.get('action')}' must be one of {sorted(ACTIONS)}")
+            for a in pl.get("acts") or []:
+                if a.get("do") not in ACTIONS:
+                    errs.append(f"{tag}: acts 'do' '{a.get('do')}' must be one of {sorted(ACTIONS)}")
+        for p in sc.get("props") or []:
+            if p.get("id") not in PROPS or not isinstance(p.get("x"), (int, float)):
+                errs.append(f"{tag}: each prop needs an x and an id from {sorted(PROPS)}")
         for pp in sc.get("popups", []):
             if not (pp.get("text") or pp.get("count") or pp.get("shape", "none") != "none"):
                 errs.append(f"{tag}: popup needs text, count or shape")
@@ -110,7 +119,8 @@ def validate(story: dict) -> list[str]:
                 if not sc.get("background"):
                     errs.append(f"scene {i + 1}: add a \"background\" description (AI-painted background)")
                 for pl in sc.get("characters", []):
-                    xs = [pl.get("x", 960)] + ([pl["to_x"]] if "to_x" in pl else [])
+                    xs = [pl["to_x"] if "to_x" in pl else pl.get("x", 960)]  # may walk or run in from outside
+                    xs += [a["to_x"] for a in pl.get("acts") or [] if "to_x" in a and a.get("do") not in ("run", "walk")]
                     if any(not 690 <= x <= 1230 for x in xs):
                         errs.append(f"scene {i + 1}: {pl.get('id')} at x={xs} is outside the Short's picture "
                                     "(keep x between 690 and 1230)")

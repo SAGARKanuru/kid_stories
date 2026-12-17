@@ -37,6 +37,23 @@ jobs:
           python-version: "3.12"
           cache: pip
 
+      - name: Python for Blender (3D characters)
+        id: py3d
+        continue-on-error: true
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          update-environment: false
+
+      - name: Install Blender
+        continue-on-error: true   # without it the videos are made with the 2D characters
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 libice6
+          "${{ steps.py3d.outputs.python-path }}" -m venv "$HOME/blender"
+          "$HOME/blender/bin/pip" install -q bpy==5.3.1
+          "$HOME/blender/bin/python" -c "import bpy; print('Blender', bpy.app.version_string)"
+          echo "BLENDER_PYTHON=$HOME/blender/bin/python" >> "$GITHUB_ENV"
+
       - name: Install ffmpeg, Cairo and espeak-ng
         run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg libcairo2 espeak-ng libraqm0 libfribidi0 libharfbuzz0b
 
