@@ -6,7 +6,6 @@ without it (or if anything fails) render.py falls back to the 2D characters.
 import json
 import math
 import os
-import random
 import shutil
 import subprocess
 import sys
@@ -19,6 +18,7 @@ from PIL import Image, ImageEnhance
 
 from . import emotions, sound
 
+STARTED = time.time()  # GitHub stops a run after 300 minutes: see minutes_left rules in render_scene
 STUDIO = Path(__file__).with_name("studio3d.py")
 MOVING = {"walk": 0.80, "run": 2.1}  # body heights per second
 
@@ -139,6 +139,11 @@ def mouth_curves(lines, dur, fps):
 def render_scene(seg, characters, cfg3, vertical, dur, work: Path, name: str, camera, seed, frames=None):
     q = cfg3["shorts" if vertical else "long"]
     w, h, fps = q["width"], q["height"], q["fps"]
+    gone = (time.time() - STARTED) / 60
+    if gone > 225:
+        raise RuntimeError("no time left for 3D in this run")
+    if gone > 130:  # running late: half the pictures per second, twice as fast
+        fps = min(fps, 12)
     sc, lines = seg["scene"], seg["lines"] if seg["kind"] == "scene" else []
     chars = []
     for pl in sc.get("characters", []):
