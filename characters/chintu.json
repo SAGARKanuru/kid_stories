@@ -6,9 +6,9 @@
   "look": "thin boy, warm brown skin, spiky black hair, big round black glasses, large ears, green-and-white striped T-shirt, brown shorts, red sneakers",
   "voice": {
     "name": "hi-IN-MadhurNeural",
-    "rate": "+8%",
+    "rate": "+0%",
     "pitch": "+0Hz",
-    "shift": 4.0,
+    "shift": 2.5,
     "backup": {
       "voice": "am_echo",
       "speed": 1.05,

@@ -13,7 +13,7 @@ import numpy as np
 import yaml
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
-from . import ROOT, rig, sound, svgtools
+from . import ROOT, emotions, layout, rig, sound, svgtools
 
 FONT = str(ROOT / "assets" / "fonts" / "Baloo2.ttf")  # rounded, Latin + Devanagari (Hindi)
 OVERSCAN = {"sky": 1.05, "mid": 1.12, "fore": 1.22}
@@ -348,13 +348,16 @@ def _painted_sky(path, lw, lh, vertical, W):
 class SceneRenderer:
     def __init__(self, scene: dict, characters: dict, W: int, H: int, fps: int, dur: float,
                  mouths: dict, talk: dict, seed: int, overlay: Image.Image | None = None, overlay_pop=False,
-                 camera_override: str | None = None, captions=None, popups=None, shakes=None):
+                 camera_override: str | None = None, captions=None, popups=None, shakes=None,
+                 faces: dict | None = None):
         self.W, self.H, self.fps, self.dur = W, H, fps, dur
         self.captions = captions or []
         self.shakes = shakes or []
         self.popups = [(p["_t0"], p["_t1"], learn_card(p, W * (0.62 if scene.get("_vertical") else 1)),
                         "top" if scene.get("_vertical") else p.get("position", "top")) for p in (popups or [])]
         self._cap_cache = {}
+        self.faces = faces or {}
+        scene, self.group = layout.fit(scene, characters)  # everyone fully in view, above the captions
         self.scene = scene
         self.tod = scene.get("time_of_day", "day")
         sx, sy = W / 1920, H / 1080
@@ -400,6 +403,12 @@ class SceneRenderer:
         self.sprites.sort(key=lambda s: s[0].get("y", 900))
         self.mouths, self.talk = mouths, talk
         self._conversation_camera()
+        if scene.get("_vertical") and self.group:  # learning cards stay above the heads
+            room = (self.group[1] - 22) * H / 1080 - H * 0.17
+            for k, (a, b, card, pos) in enumerate(self.popups):
+                q = min(1.0, max(0.55, room / card.height))
+                if q < 1:
+                    self.popups[k] = (a, b, card.resize((int(card.width * q), int(card.height * q)), Image.LANCZOS), pos)
         self.particles = Particles(scene.get("particles", "none"), W, H, seed)
         self.grade = grade_overlay(W, H, self.tod)
         self.overlay, self.overlay_pop = overlay, overlay_pop
@@ -411,11 +420,16 @@ class SceneRenderer:
         self.cz = np.ones(n, np.float32)
         self.cx = np.full(n, self.W / 2, np.float32)
         self.cy = np.full(n, self.H / 2, np.float32)
+        self.zmax = 1.1
         placed = {pl["id"]: pl for pl, _ in self.sprites}
         if not placed or self.scene.get("closeups") is False:
             return
         vertical = bool(self.scene.get("_vertical"))
-        close = (1.18 if len(placed) == 1 else 1.10) if vertical else (1.22 if len(placed) == 1 else 1.38)
+        # ease in only as far as the whole group still fits (nobody is cut off)
+        gx0, gy0, gx1, gy1 = self.group
+        room = (562 if vertical else 1800) / max(1.0, gx1 - gx0)
+        self.zmax = max(1.0, min(1.08 if vertical else 1.22, room, 0.94 * gy1 / max(1.0, gy1 - gy0)))
+        close = min(self.zmax, 1.06 if vertical else 1.18)
         heads = {}
         for cid, pl in placed.items():
             x = pl.get("to_x", pl["x"]) if pl.get("action") == "walk" else pl["x"]
@@ -436,8 +450,6 @@ class SceneRenderer:
                 best = last
             tz = close if best else 1.0
             tx, ty = heads[best] if best else (self.W / 2, self.H / 2)
-            if vertical and best and len(heads) > 1:  # Shorts: keep everyone in the narrow 9:16 picture
-                tx = sum(hx for hx, _ in heads.values()) / len(heads)
             z += (tz - z) * 0.06
             cx += (tx - cx) * 0.07
             cy += (ty - cy) * 0.07
@@ -474,11 +486,13 @@ class SceneRenderer:
                 u += 0.16 * dec * math.sin(2 * math.pi * 17 * (t - st))
                 v += 0.22 * dec * math.cos(2 * math.pi * 13 * (t - st))
 
+        # side-to-side camera moves must not push anyone out of the picture: the background moves, the cast barely
+        uc = u * (0.12 if self.scene.get("_vertical") else 0.6)
         ox, oy = self._offset("sky", u, v)
         fr = self.layers["sky"].crop((ox, oy, ox + self.W, oy + self.H))
         mo = (0, 0)
         if "mid" in self.layers:
-            mo = self._offset("mid", u, v)
+            mo = self._offset("mid", uc, v)
             fr.alpha_composite(self.layers["mid"], (0, 0), (mo[0], mo[1], mo[0] + self.W, mo[1] + self.H))
         else:
             mid = Image.new("RGBA", (1, 1))
@@ -502,20 +516,30 @@ class SceneRenderer:
                 appear = (t - float(pl.get("start", 0.4))) / 0.45
                 if appear <= 0:
                     continue
+            face, since = emotions.at(self.faces.get(cid, []), t)
             spr.draw(fr, t, x * self.sx, y * self.sy, action, talking, mouth, offset=(-mo[0], -mo[1]),
-                     appear=min(1.0, appear))
+                     appear=min(1.0, appear), face=face, since=since)
         if "fore" in self.layers:
             fo = self._offset("fore", u * 1.6, v)
             fo = (max(0, min(fo[0], self.layers["fore"].width - self.W)), max(0, min(fo[1], self.layers["fore"].height - self.H)))
             fr.alpha_composite(self.layers["fore"], (0, 0), (fo[0], fo[1], fo[0] + self.W, fo[1] + self.H))
         self.particles.draw(fr, t)
         k = min(i, len(self.cz) - 1)
-        zt = zoom * float(self.cz[k])
+        zt = min(self.zmax, zoom * float(self.cz[k]))
         if zt > 1.001:
             cw, chh = self.W / zt, self.H / zt
             ccx, ccy = float(self.cx[k]), float(self.cy[k])
-            x0 = min(max(0.0, ccx - cw / 2), self.W - cw)
-            y0 = min(max(0.0, ccy - chh * 0.42), self.H - chh)
+            x0, y0 = ccx - cw / 2, ccy - chh * 0.42
+            if self.group:  # feet stay on their line above the captions; nobody leaves the sides
+                gx0, _, gx1, gy1 = (g * self.W / 1920 for g in self.group)
+                y0 = gy1 * (1 - 1 / zt)
+                if self.scene.get("_vertical"):
+                    x0 = (gx0 + gx1) / 2 * (1 - 1 / zt)
+                else:
+                    m = 0.02 * cw
+                    x0 = min(max(x0, gx1 + m - cw), gx0 - m) if gx1 - gx0 + 2 * m < cw else (gx0 + gx1) / 2 - cw / 2
+            x0 = min(max(0.0, x0), self.W - cw)
+            y0 = min(max(0.0, y0), self.H - chh)
             fr = fr.transform((self.W, self.H), Image.EXTENT, (x0, y0, x0 + cw, y0 + chh), Image.BICUBIC)
         fr.alpha_composite(self.grade)
         if self.overlay is not None:
@@ -670,7 +694,7 @@ class IntroRenderer:
 
 def _render_segment(job):
     """Worker: render one segment to an mp4 (video only)."""
-    (scene, characters, W, H, fps, dur, mouths, talk, seed, out, overlay_spec, cam, caps, pops, shakes) = job
+    (scene, characters, W, H, fps, dur, mouths, talk, seed, out, overlay_spec, cam, caps, pops, shakes, faces) = job
     overlay, pop = None, False
     if overlay_spec and overlay_spec.get("intro"):
         r = IntroRenderer(overlay_spec, characters, W, H, fps, dur)
@@ -678,7 +702,7 @@ def _render_segment(job):
         if overlay_spec:
             overlay, pop = _build_overlay(overlay_spec, W, H), overlay_spec.get("pop", False)
         r = None
-    r = r or SceneRenderer(scene, characters, W, H, fps, dur, mouths, talk, seed, overlay, pop, cam, caps, pops, shakes)
+    r = r or SceneRenderer(scene, characters, W, H, fps, dur, mouths, talk, seed, overlay, pop, cam, caps, pops, shakes, faces)
     n = int(round(dur * fps))
     proc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
                              "-s", f"{W}x{H}", "-r", str(fps), "-i", "-", "-c:v", "libx264", "-preset", "veryfast",
@@ -760,14 +784,14 @@ def build_timeline(story, cfg, characters, cache):
         for ln in seg["lines"]:
             v = voice_for(ln.get("speaker"))
             try:
-                a = sound.speak(ln["text"], v, cache, vcfg.get("engine", "auto"), ln.get("emotion", ""))
+                a = sound.speak(ln["text"], v, cache, vcfg.get("engine", "auto"), emotions.for_voice(ln))
             except sound.EngineFailed:
                 raise
             except Exception as e:  # unavailable character voice -> narrator voice
                 if v is narrator:
                     raise
                 print(f"warning: {e}; using narrator voice for this line")
-                a = sound.speak(ln["text"], narrator, cache, vcfg.get("engine", "auto"), ln.get("emotion", ""))
+                a = sound.speak(ln["text"], narrator, cache, vcfg.get("engine", "auto"), emotions.for_voice(ln))
             if prev != "__start__":
                 cur += 0.55 if ln.get("speaker") != prev else 0.3
             ln["_start"], ln["_audio"] = cur, a
@@ -794,6 +818,9 @@ def build_timeline(story, cfg, characters, cache):
         seg["start"] = t
         t += seg["dur"]
     total = t
+    if mini:  # the "subscribe" line at the end takes the place of the learning card
+        for p in segs[-1]["popups"]:
+            p["_t1"] = min(p["_t1"], max(p["_t0"] + 0.8, segs[-1]["dur"] - 2.3))
     # per-frame mouth/talk arrays per character for each segment
     for seg in segs:
         n = int(round(seg["dur"] * fps)) + 2
@@ -817,6 +844,8 @@ def build_timeline(story, cfg, characters, cache):
             talk[sp] = np.convolve(k, ker, mode="same")
         seg["mouths"] = {k: v.tolist() for k, v in mouths.items()}
         seg["talk"] = {k: v.tolist() for k, v in talk.items()}
+        seg["faces"] = emotions.timeline(seg["scene"], seg["lines"], seg["dur"]) if seg["kind"] == "scene" else {
+            c["id"]: [(0.0, "happy")] for c in seg["scene"].get("characters", [])}
     return segs, total
 
 
@@ -861,10 +890,14 @@ def mix_audio(segs, total, cfg, seed, mood):
     fps = 50
     env = sound.envelope(voice, fps)
     env = np.convolve(np.clip(env, 0, 1), np.ones(25) / 25, mode="same")
-    duck = 1 - 0.55 * np.clip(env * 1.5, 0, 1)
+    speech = np.clip(env * 1.5, 0, 1)
+    duck = 1 - 0.7 * speech
     duck = np.interp(np.arange(n) / sound.SR, np.arange(len(duck)) / fps, duck).astype(np.float32)
-    L = voice + amb * vc["ambience_volume"] + fx * vc["sfx_volume"] + mus[:, 0] * vc["music_volume"] * duck
-    R = voice + amb * vc["ambience_volume"] + fx * vc["sfx_volume"] + mus[:, 1] * vc["music_volume"] * duck
+    # sound effects and background noise step back while somebody speaks, so every word is heard
+    under = np.interp(np.arange(n) / sound.SR, np.arange(len(speech)) / fps, 1 - 0.6 * speech).astype(np.float32)
+    bed = (amb * vc["ambience_volume"] + fx * vc["sfx_volume"]) * under
+    L = voice + bed + mus[:, 0] * vc["music_volume"] * duck
+    R = voice + bed + mus[:, 1] * vc["music_volume"] * duck
     st = np.stack([L, R], axis=1)
     st /= max(1.0, np.max(np.abs(st)) / 0.95)
     return st
@@ -1153,7 +1186,7 @@ def render_episode(ep_dir: Path, workers: int | None = None, preview_only=False)
         caps = segment_captions(seg) if vc.get("captions", True) and not vertical else []
         jobs.append((seg["scene"], characters, W, H, fps, dur, seg["mouths"], seg["talk"], seed + k,
                      work / f"seg_{k:02d}.mp4", ov, cam, caps, seg.get("popups", []),
-                     [resolve_at(seg, e.get("at", 0)) + 0.1 for e in seg.get("sfx", []) if e.get("name") in SHAKE_SFX]))
+                     [resolve_at(seg, e.get("at", 0)) + 0.1 for e in seg.get("sfx", []) if e.get("name") in SHAKE_SFX], seg["faces"]))
     workers = workers or max(1, min(len(jobs), os.cpu_count() or 2))
     with ProcessPoolExecutor(max_workers=workers) as ex:
         outs = list(ex.map(_render_segment, jobs))

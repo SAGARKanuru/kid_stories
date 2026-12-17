@@ -6,9 +6,9 @@
   "look": "small bright green parrot with a big round head, a little feather crest, a curved red beak, a pink-and-black ring around the neck, blue-tipped wings and a long blue-green tail, orange feet",
   "voice": {
     "name": "hi-IN-SwaraNeural",
-    "rate": "+8%",
+    "rate": "+0%",
     "pitch": "+0Hz",
-    "shift": 5.0,
+    "shift": 3.0,
     "backup": {
       "voice": "af_nicole",
       "speed": 1.08,

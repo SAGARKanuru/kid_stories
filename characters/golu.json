@@ -6,9 +6,9 @@
   "look": "small white goat with brown patches, tiny curved horns, little beard, big floppy ears, blue collar with a golden bell",
   "voice": {
     "name": "hi-IN-SwaraNeural",
-    "rate": "+5%",
+    "rate": "+0%",
     "pitch": "+0Hz",
-    "shift": 4.0,
+    "shift": 3.0,
     "backup": {
       "voice": "af_sky",
       "speed": 1.05,

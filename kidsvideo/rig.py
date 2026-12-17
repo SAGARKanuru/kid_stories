@@ -5,7 +5,7 @@ import random
 
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageOps
 
-from . import ROOT, svgtools
+from . import ROOT, emotions, svgtools
 
 TINTS = {
     "day": (1.0, 1.0, 1.0),
@@ -112,6 +112,14 @@ def _happy_eyes(closed: Image.Image) -> Image.Image:
     return out
 
 
+def svgtools_part(svg, W, H, vb_w, vb_h, tint):
+    im = svgtools.render(svg, W, H, vb_w, vb_h)
+    a = im.getchannel("A")
+    im = ImageEnhance.Color(im.convert("RGB")).enhance(1.15).convert("RGBA")
+    im.putalpha(a)
+    return _tint(im, tint)
+
+
 class Sprite:
     """One character placed in one scene at a fixed size."""
 
@@ -126,48 +134,48 @@ class Sprite:
         tint = TINTS.get(time_of_day, TINTS["day"])
         ol = max(2, round(H / 120))
 
-        def r(name):
-            im = svgtools.render(parts[name], W, H, vb_w, vb_h)
-            a = im.getchannel("A")
-            im = ImageEnhance.Color(im.convert("RGB")).enhance(1.15).convert("RGBA")
-            im.putalpha(a)
-            return _tint(im, tint)
+        def r(name):  # a part's name, or SVG shapes
+            return svgtools_part(parts.get(name, name), W, H, vb_w, vb_h, tint)
 
         ol = max(1, round(H / 200))  # thin, soft outline: reads as 3D rather than flat ink
         body = _outline(shade3d(r("body")), ol)
         head = _outline(shade3d(r("head")), ol)
-        eyes = {"open": r("eyes_open"), "closed": r("eyes_closed")}
-        eyes["happy"] = _happy_eyes(eyes["closed"])
-        mouths = {False: r("mouth_closed"), True: r("mouth_open")}
-        heads = {}
-        for ek, ev in eyes.items():
-            for mk, mv in mouths.items():
-                im = head.copy()
-                im.alpha_composite(ev)
-                im.alpha_composite(mv)
-                heads[(ek, mk)] = im
-        bbox = None
-        for im in heads.values():
-            b = im.getbbox()
-            if b:
-                bbox = b if bbox is None else (min(bbox[0], b[0]), min(bbox[1], b[1]),
-                                               max(bbox[2], b[2]), max(bbox[3], b[3]))
-        bbox = bbox or (0, 0, W, H)
+        self._r, self._ol = r, ol
+        self._plain = head                                   # head without eyes and mouth
+        self._browless = head
+        if char.get("brows"):                                # drawn eyebrows make room for acted ones
+            parts = dict(parts, _browless=parts["head"].replace(char["brows"], ""))
+            self._browless = _outline(shade3d(svgtools_part(parts["_browless"], W, H, vb_w, vb_h, tint)), ol)
+        self._parts = parts
+        shape = emotions.eye_shape(parts["eyes_open"])
+        self.shape, self.rest = shape if shape else (None, "")
+        self.glasses = 'fill="none" stroke' in self.rest and "circle" in self.rest
+        mb = svgtools.render(parts["mouth_closed"], vb_w, vb_h, vb_w, vb_h).getchannel("A").getbbox()
+        self.own_mouth = char.get("species", "").find("parrot") >= 0 or not mb or mb[2] - mb[0] < 12
+        self.mouth_at = ((mb[0] + mb[2]) / 2, (mb[1] + mb[3]) / 2, max(12.0, (mb[2] - mb[0]) / 2)) if mb else (0, 0, 1)
+        self.brow = "#F4F4F4" if "grandpa" in char.get("species", "") else "#1A1412"
+        self.skin = "#C98B5A"
+        if self.shape:
+            cx, cy, rx, ry = self.shape[0]
+            q = head.getpixel((min(W - 1, int(cx * self.s)), min(H - 1, int((cy + ry * 1.3) * self.s))))
+            self.skin = "#%02X%02X%02X" % tuple(int(v * 0.93) for v in q[:3])
+        self._cache = {}
+        self.facing = facing
+        bbox = head.getbbox() or (0, 0, W, H)
         m = int(0.08 * max(bbox[2] - bbox[0], bbox[3] - bbox[1]))
         bbox = (max(0, bbox[0] - m), max(0, bbox[1] - m), min(W, bbox[2] + m), min(H, bbox[3] + m))
+        self.head_box, self.headtop = bbox, m
+        self.pivot_vb = char.get("neck", [vb_w / 2, 0])[0]
         nx, ny = char.get("neck", [vb_w / 2, vb_h * 0.5])
         pivot = (nx * self.s - bbox[0], ny * self.s - bbox[1])
-        heads = {k: v.crop(bbox) for k, v in heads.items()}
         self.head_origin = (bbox[0], bbox[1])
-
         if facing == "left":
             body = ImageOps.mirror(body)
-            heads = {k: ImageOps.mirror(v) for k, v in heads.items()}
             self.head_origin = (W - bbox[2], bbox[1])
             pivot = ((bbox[2] - bbox[0]) - pivot[0], pivot[1])
-        self.body, self.heads, self.pivot = body, heads, pivot
+        self.body, self.pivot = body, pivot
         self.mirror = facing == "left"
-        self.margin = int(0.25 * max(W, H))
+        self.margin = int(0.28 * max(W, H))
 
         sw, sh = int(W * 0.66), max(6, int(H * 0.07))
         pad = int(W * 0.5)
@@ -187,6 +195,32 @@ class Sprite:
             self.blinks.append(t)
             t += rnd.uniform(2.2, 5.0)
 
+    def head(self, face: str, eye: str, mouth_open: bool) -> Image.Image:
+        """The head with one expression (drawn once, then reused). eye: open | closed | happy."""
+        key = (face, eye, mouth_open)
+        if key in self._cache:
+            return self._cache[key]
+        acted = face != "neutral" and self.shape
+        im = (self._browless if acted else self._plain).copy()
+        r, p = self._r, self._parts
+        if acted:
+            im.alpha_composite(r(emotions.eyes_svg(face, self.shape, self.rest, self.skin, self.brow, self.glasses,
+                                                   {"open": "", "closed": "blink", "happy": "joy"}[eye])))
+        else:
+            e = r("eyes_open" if eye == "open" else "eyes_closed")
+            im.alpha_composite(_happy_eyes(e) if eye == "happy" else e)
+        mouth = None if self.own_mouth or not acted else emotions.mouth_svg(face, *self.mouth_at, mouth_open)
+        mouth = mouth or p["mouth_open" if mouth_open else "mouth_closed"]
+        if acted and not self.own_mouth and face in ("happy", "laugh", "love"):  # a bigger smile
+            mx, my, _ = self.mouth_at
+            mouth = f'<g transform="translate({mx} {my}) scale(1.22) translate({-mx} {-my})">{mouth}</g>'
+        im.alpha_composite(r(mouth))
+        im = im.crop(self.head_box)
+        if self.mirror:
+            im = ImageOps.mirror(im)
+        self._cache[key] = im
+        return im
+
     def is_blinking(self, t: float) -> bool:
         for b in self.blinks:
             if b > t:
@@ -196,7 +230,8 @@ class Sprite:
         return False
 
     def draw(self, layer: Image.Image, t: float, x: float, y: float, action: str = "idle",
-             talking: float = 0.0, mouth_open: bool = False, offset=(0, 0), appear: float = 1.0):
+             talking: float = 0.0, mouth_open: bool = False, offset=(0, 0), appear: float = 1.0,
+             face: str = "neutral", since: float = 9.0):
         """Composite the character onto `layer` with feet at (x, y) in layer pixels.
         appear: 0..1 pop-in progress (1 = fully visible)."""
         H = self.H
@@ -249,6 +284,28 @@ class Sprite:
         elif action == "sleep":
             head_angle = 6 + 1.5 * math.sin(2 * math.pi * t / 4.0)
             breathe *= 2.2
+        # the body acts the feeling too
+        if face in ("sad", "sorry", "sleepy", "worried", "scared") and action != "sleep":
+            calm = 0.25 if face != "scared" else 0.5  # no happy jumping with a sad face
+            dy, sx, sy, happy = dy * calm, 1 + (sx - 1) * calm, 1 + (sy - 1) * calm, False
+            head_angle *= 0.5
+        droop = 0.0
+        if face in ("sad", "sorry"):
+            droop, head_angle = 0.022 * H, head_angle + 5
+        elif face == "sleepy":
+            droop, head_angle = 0.015 * H * (1 + math.sin(t * 1.6)), head_angle + 5 * math.sin(t * 1.6)
+        elif face == "curious":
+            head_angle += 7
+        elif face == "proud":
+            droop, head_angle = -0.008 * H, head_angle - 5
+        elif face == "scared":
+            x += 0.006 * H * math.sin(2 * math.pi * 11 * t)
+        elif face == "shock" and since < 0.35:  # a little jump of surprise
+            dy -= 0.05 * H * math.sin(math.pi * since / 0.35)
+        elif face == "laugh":
+            droop = 0.008 * H * math.sin(2 * math.pi * 3.2 * t)
+        elif face == "angry":
+            x += 0.004 * H * math.sin(2 * math.pi * 7 * t)
         if talking > 0:
             head_angle += talking * (3.5 * math.sin(2 * math.pi * t * 1.4) + 2.0 * math.sin(2 * math.pi * t * 3.1))
         if self.mirror:
@@ -274,11 +331,25 @@ class Sprite:
             body = body.rotate(tilt, resample=Image.BICUBIC, center=(self.W / 2, H))
         cv.alpha_composite(body, (m, m))
         blink = self.is_blinking(t) or action == "sleep"
-        eye = "closed" if blink else ("happy" if happy and not talking else "open")
-        head = self.heads[(eye, bool(mouth_open and action != "sleep"))]
+        blink = blink or (since < 0.09 and face != "shock")  # faces change behind a quick blink
+        joy = (face == "laugh" or (face == "neutral" and happy and not talking)
+               or (face in ("happy", "love") and not talking and (t + self.phase) % 3.4 < 1.7))
+        head = self.head(face, "closed" if blink else "happy" if joy else "open", bool(mouth_open and action != "sleep"))
         if abs(head_angle) > 0.2:
             head = head.rotate(head_angle, resample=Image.BICUBIC, center=self.pivot)
-        cv.alpha_composite(head, (m + self.head_origin[0], m + self.head_origin[1] - int(breathe * 0.5)))
+        hx, hy = m + self.head_origin[0], m + self.head_origin[1] - int(breathe * 0.5) + int(droop)
+        cv.alpha_composite(head, (hx, hy))
+        if face not in ("neutral", "happy", "cheeky") and self.shape and appear >= 1:
+            flip = (lambda v: self.W - v) if self.mirror else (lambda v: v)
+            a, (px, py) = -math.radians(head_angle), (hx + self.pivot[0], hy + self.pivot[1])
+
+            def turned(vx, vy):  # a point of the face after the head has tilted
+                dx_, dy_ = m + flip(vx * self.s) - px, m + vy * self.s + (hy - m - self.head_origin[1]) - py
+                return px + dx_ * math.cos(a) - dy_ * math.sin(a), py + dx_ * math.sin(a) + dy_ * math.cos(a)
+            eyes = sorted((*turned(c[0], c[1]), c[2] * self.s) for c in self.shape)
+            b = self.head_box
+            top = turned(self.pivot_vb, (b[1] + self.headtop) / self.s)
+            emotions.signs(cv, face, t, since, H, eyes, top, hx + (b[2] - b[0]) - self.headtop)
         feet_x, feet_y = m + self.W / 2, m + H
         if abs(sx - 1) > 0.004 or abs(sy - 1) > 0.004:
             nw, nh = max(1, int(cv.width * sx)), max(1, int(cv.height * sy))

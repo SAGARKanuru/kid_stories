@@ -61,7 +61,7 @@ voice:
   narrator: "hi-IN-SwaraNeural"   # Indian-English storyteller, shifted to sound like a cheerful kid
   rate: "-6%"        # a little slower so 3-5 year olds can follow
   pitch: "+0Hz"
-  shift: 0.5         # Microsoft voice only: semitones of pitch shift (keep 0-1.5; more sounds like a chipmunk)
+  shift: 0           # Microsoft voice only: semitones of pitch shift (keep 0-1.5; more sounds like a chipmunk)
   engine: "auto"     # auto = Gemini voices if GEMINI_API_KEY is set, else Microsoft, else the free Kokoro voices
   gemini:            # expressive Google Gemini voice for the narrator (characters: see characters/*.json)
     voice: "Leda"

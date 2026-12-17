@@ -10,6 +10,8 @@ from pathlib import Path
 
 import numpy as np
 
+from . import emotions
+
 SR = 48000
 
 
@@ -52,6 +54,23 @@ def _fft_filter(x: np.ndarray, lo: float = 0, hi: float = SR / 2, slope: float =
 def _norm(x, peak=1.0):
     m = np.max(np.abs(x)) + 1e-9
     return (x / m * peak).astype(np.float32)
+
+
+def _double_rate(a: np.ndarray) -> np.ndarray:
+    """24 kHz -> 48 kHz without the dull, gritty sound of straight-line interpolation."""
+    a = np.asarray(a, np.float32)
+    if len(a) < 2:
+        return np.repeat(a, 2)
+    X = np.fft.rfft(a)
+    Y = np.zeros(len(a) + 1, complex)
+    Y[:len(X)] = X
+    return (np.fft.irfft(Y, n=2 * len(a)) * 2).astype(np.float32)
+
+
+def _slower(rate: str, f: float) -> str:
+    """Speaking rate that, once the pitch is raised by factor f (which also speeds it up), gives `rate`."""
+    r = 1 + float(str(rate).replace("%", "") or 0) / 100
+    return f"{round((r / f - 1) * 100):+d}%"
 
 
 def _smooth_noise(n, rate_hz, rng):
@@ -126,7 +145,7 @@ def _kokoro(text: str, voice: str, speed: float) -> np.ndarray:
         raise RuntimeError("kokoro produced no audio")
     a = np.concatenate(chunks)
     # 24 kHz -> 48 kHz
-    a = np.interp(np.arange(len(a) * 2) / 2.0, np.arange(len(a)), a).astype(np.float32)
+    a = _double_rate(a)
     idx = np.where(np.abs(a) > 0.01)[0]
     if len(idx):
         a = a[max(0, idx[0] - 1200): idx[-1] + 2400]
@@ -171,11 +190,14 @@ def _gemini(text: str, g: dict, emotion: str = "") -> np.ndarray:
     client = _STATE["gclient"]
     direction = g.get("style", "a friendly storyteller")
     if emotion:
-        direction += f", feeling {emotion}"
+        direction += (f". The feeling is: {emotion}. Act this feeling strongly and clearly with the tone, speed and "
+                      "melody of the voice, like a cartoon voice actor, so that a listener with closed eyes can tell it")
     lang = ("Speak it in natural, everyday Hindi with an Indian accent, the way Indian kids' cartoons sound. "
             if is_hindi(text) else "")
     prompt = (f"Read the line below aloud, acting it naturally as {direction}. {lang}"
-              f"Speak clearly for young children.\n\n{text}")
+              "Pronounce every word fully and crisply at an easy, unhurried pace so a 3-year-old understands it on a "
+              "phone speaker. No mumbling; even a whisper or a shout keeps a full, clear voice.\n\n"
+              f"{text}")
     last = None
     for model in [g.get("model")] * bool(g.get("model")) + GEMINI_TTS_MODELS:
         for attempt in range(6):
@@ -188,7 +210,7 @@ def _gemini(text: str, g: dict, emotion: str = "") -> np.ndarray:
                             prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name=g.get("voice", "Leda"))))))
                 pcm = resp.candidates[0].content.parts[0].inline_data.data
                 a = np.frombuffer(pcm, dtype="<i2").astype(np.float32) / 32768.0
-                a = np.interp(np.arange(len(a) * 2) / 2.0, np.arange(len(a)), a).astype(np.float32)  # 24k -> 48k
+                a = _double_rate(a)  # 24k -> 48k
                 idx = np.where(np.abs(a) > 0.01)[0]
                 if len(idx):
                     a = a[max(0, idx[0] - 1200): idx[-1] + 2400]
@@ -214,12 +236,23 @@ def _gemini(text: str, g: dict, emotion: str = "") -> np.ndarray:
     raise EngineFailed(f"Gemini voice failed: {str(last)[:200]}")
 
 
+def _edge_voice(text: str, v: dict, cache: Path, emotion: str = "") -> np.ndarray:
+    """Microsoft voice. A raised (child) pitch also speeds speech up, so the voice is asked to speak slower first:
+    the pitch change then needs no time-stretching, which is what made words sound blurred."""
+    shift = float(v.get("shift", 0))
+    speed, pitch = emotions.voice_shift(emotion)  # this voice cannot act, so the feeling comes from speed and pitch
+    base = float(str(v.get("rate", "0")).replace("%", "") or 0) + speed
+    hz = int(str(v.get("pitch", "0")).replace("Hz", "") or 0) + pitch
+    rate = _slower(f"{base}%", 2 ** (shift / 12))
+    return voice_fx(tts(text, v["name"], rate, f"{hz:+d}Hz", cache), shift, stretch=False)
+
+
 def speak(text: str, v: dict, cache: Path, mode: str = "auto", emotion: str = "") -> np.ndarray:
     """Speak `text` with voice spec v = {name, rate, pitch, shift, gemini:{voice, style, shift}, backup:{voice, speed, shift}}.
     mode: auto (Gemini if a key is set, else Microsoft, else Kokoro) | gemini | edge | kokoro."""
     backup = v.get("backup") or {"voice": "af_heart", "speed": 0.95, "shift": 0}
     if os.environ.get("TTS_OFFLINE") == "1":
-        return voice_fx(tts(text, v["name"], v.get("rate", "+0%"), v.get("pitch", "+0Hz"), cache), float(v.get("shift", 0)))
+        return _edge_voice(text, v, cache, emotion)
     forced = _STATE.get("force")
     if forced:
         mode = forced
@@ -237,13 +270,14 @@ def speak(text: str, v: dict, cache: Path, mode: str = "auto", emotion: str = ""
     use_edge = mode == "edge" or (mode == "auto" and edge_available())
     if use_edge:
         try:
-            return voice_fx(tts(text, v["name"], v.get("rate", "+0%"), v.get("pitch", "+0Hz"), cache),
-                            float(v.get("shift", 0)))
+            return _edge_voice(text, v, cache, emotion)
         except Exception as e:
             if mode == "edge":
                 raise
             print(f"  warning: edge-tts failed mid-episode ({str(e)[:120]}); using Kokoro for this line")
-    key = hashlib.sha1(f"kokoro|{backup}|{text}".encode()).hexdigest()[:16]
+    shift = float(backup.get("shift", 0))
+    f = 2 ** (shift / 12)
+    key = hashlib.sha1(f"kokoro2|{backup}|{emotions.voice_shift(emotion)}|{text}".encode()).hexdigest()[:16]
     wav = Path(cache) / f"kok_{key}.wav"
     if wav.exists() and wav.stat().st_size > 1000:
         a = decode(wav)
@@ -252,9 +286,9 @@ def speak(text: str, v: dict, cache: Path, mode: str = "auto", emotion: str = ""
         kv = backup.get("voice", "af_heart")
         if is_hindi(text) and not kv.startswith("h"):
             kv = backup.get("hindi") or ("hf_alpha" if kv[1:2] == "f" else "hm_omega")
-        a = _kokoro(text, kv, backup.get("speed", 0.95))
+        a = _kokoro(text, kv, float(backup.get("speed", 0.95)) * (1 + emotions.voice_shift(emotion)[0] / 100) / f)
         write_wav(wav, a)
-    return voice_fx(a, float(backup.get("shift", 0)))
+    return voice_fx(a, shift, stretch=False)
 
 
 def _espeak(text, pitch, wav):
@@ -268,23 +302,46 @@ def _espeak(text, pitch, wav):
     return decode(wav) * 0.9
 
 
-def voice_fx(a: np.ndarray, shift: float = 0.0, bright: bool = True) -> np.ndarray:
-    """Make a voice sound more like a cartoon child.
+def voice_fx(a: np.ndarray, shift: float = 0.0, bright: bool = True, stretch: bool = True) -> np.ndarray:
+    """Pitch, clean up and level one spoken line.
     shift: semitones; raising pitch AND formants makes a voice sound smaller/younger (+), lowering makes it
-    chubbier/goofier (-). bright: gentle presence lift + warmth so speech is clear on phone/TV speakers."""
+    chubbier/goofier (-). stretch: put the original speed back after the pitch change (not needed when the voice
+    already spoke slower). bright: less mud, more consonants, softer "s", even loudness: clear on phone speakers."""
     if len(a) == 0 or (not shift and not bright):
         return a
     chain = []
     if shift:
         f = 2 ** (float(shift) / 12)
-        chain += [f"asetrate={int(SR * f)}", f"aresample={SR}", f"atempo={1 / f:.5f}"]
+        chain += [f"asetrate={int(SR * f)}", f"aresample={SR}"] + ([f"atempo={1 / f:.5f}"] if stretch else [])
     if bright:
-        chain += ["highpass=f=90", "equalizer=f=250:t=q:w=1:g=-2", "equalizer=f=3200:t=q:w=1.2:g=3",
-                  "equalizer=f=9000:t=h:w=1:g=1.5", "acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120"]
+        chain += ["highpass=f=100", "equalizer=f=300:t=q:w=1:g=-3", "equalizer=f=3000:t=q:w=1:g=4",
+                  "equalizer=f=5500:t=q:w=1.2:g=2", "deesser=i=0.3",
+                  "acompressor=threshold=-24dB:ratio=3:attack=6:release=140"]
     out = subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-",
                           "-af", ",".join(chain), "-f", "f32le", "-ar", str(SR), "-ac", "1", "-"],
                          input=np.asarray(a, np.float32).tobytes(), capture_output=True, check=True).stdout
-    return np.frombuffer(out, dtype=np.float32).copy()
+    out = np.frombuffer(out, dtype=np.float32).copy()
+    return level(out) if bright else out
+
+
+VOICE_LEVEL = -17.0  # dB: every line of every character is brought to this speech loudness
+
+
+def level(a: np.ndarray) -> np.ndarray:
+    """Same loudness for every line (quiet whispers and loud shouts included), pauses ignored, peaks softly held."""
+    hop = SR // 20
+    n = len(a) // hop
+    if n < 1:
+        return a
+    p = (a[:n * hop].reshape(n, hop) ** 2).mean(axis=1)
+    speech = p[p > p.max() * 10 ** -2.5]
+    if not len(speech) or p.max() < 1e-8:
+        return a
+    g = 10 ** ((VOICE_LEVEL - 10 * np.log10(speech.mean())) / 20)
+    a = a * min(g, 10.0)
+    over = np.abs(a) > 0.7  # soft knee up to 0.95 instead of clipping
+    a[over] = np.sign(a[over]) * (0.7 + 0.25 * np.tanh((np.abs(a[over]) - 0.7) / 0.25))
+    return a.astype(np.float32)
 
 
 def envelope(a: np.ndarray, fps: int) -> np.ndarray:

@@ -6,9 +6,9 @@
   "look": "girl with warm brown skin, two bouncy black pigtails with red ribbons, pink frock with white polka dots, yellow leggings, white sneakers, star-shaped hair clip",
   "voice": {
     "name": "hi-IN-SwaraNeural",
-    "rate": "+4%",
+    "rate": "-2%",
     "pitch": "+0Hz",
-    "shift": 2.0,
+    "shift": 1.0,
     "backup": {
       "voice": "af_bella",
       "speed": 1.0,
