@@ -1,0 +1,216 @@
+{
+ "date": "2026-12-18-3",
+ "format": "short",
+ "short_type": "moral",
+ "title": "Patang Ya Dadaji? 🪁❤️ Laddu Ka Faisla | Moral Story #shorts",
+ "thumbnail_text": "पतंग या दादाजी?",
+ "description": "Aaj patang mela hai... par Dadaji ko bukhaar hai. Laddu ne kya chuna? Aur phir dosto ne kya kiya?",
+ "moral": "जो अपनों का ख्याल रखे, खुशियाँ उसके पास खुद आती हैं।",
+ "tags": [
+  "moral story",
+  "hindi kahani",
+  "family story",
+  "kindness story for kids",
+  "emotional story for kids",
+  "bacchon ki kahani",
+  "kite festival"
+ ],
+ "hashtags": [
+  "#MoralStory",
+  "#HindiKahani"
+ ],
+ "music": "gentle",
+ "cta": "रोज़ नई कहानी! सब्सक्राइब करो!",
+ "narrator_gemini": {
+  "voice": "Leda",
+  "style": "a warm, cheerful Indian storyteller didi talking to small children"
+ },
+ "trend": "emotional family-care story Short (someone at home is sick, what do we do?)",
+ "scenes": [
+  {
+   "time_of_day": "indoor",
+   "camera": "push_in",
+   "ambience": "indoor",
+   "particles": "dust",
+   "transition": "fade",
+   "background": "a cosy Indian village bedroom with a wooden window, a charpai cot with a warm quilt, a clay water pot and soft afternoon light",
+   "characters": [
+    {
+     "id": "dadaji",
+     "x": 1100,
+     "y": 955,
+     "height": 460,
+     "facing": "left",
+     "action": "sit"
+    },
+    {
+     "id": "laddu",
+     "x": 450,
+     "to_x": 820,
+     "y": 955,
+     "height": 420,
+     "facing": "right",
+     "action": "run",
+     "then": "idle"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:1",
+     "name": "hiccup"
+    }
+   ],
+   "narration": [
+    {
+     "emotion": "soft, a little sad",
+     "text": "आज पतंग मेला... पर दादाजी को बुखार!"
+    },
+    {
+     "speaker": "dadaji",
+     "emotion": "sleepy, weak, then smiling",
+     "text": "आक्छू! जाओ लड्डू... मज़े करो।"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "worried, then determined",
+     "text": "आपको अकेला छोड़ूँ? नहीं!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "indoor",
+   "camera": "drift",
+   "ambience": "indoor",
+   "particles": "none",
+   "transition": "dissolve",
+   "background": "a cosy Indian village bedroom with a wooden window, a charpai cot with a warm quilt, a clay water pot and soft afternoon light",
+   "props": [
+    {
+     "id": "book",
+     "x": 960,
+     "size": 90
+    }
+   ],
+   "characters": [
+    {
+     "id": "laddu",
+     "x": 820,
+     "y": 955,
+     "height": 420,
+     "facing": "right",
+     "action": "give"
+    },
+    {
+     "id": "dadaji",
+     "x": 1100,
+     "y": 955,
+     "height": 460,
+     "facing": "left",
+     "action": "sit"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:2",
+     "name": "twinkle"
+    }
+   ],
+   "narration": [
+    {
+     "emotion": "warm, gentle",
+     "text": "लड्डू ने पानी दिया, कंबल ओढ़ाया, कहानी सुनाई।"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "loving, cheerful",
+     "text": "एक था शेर... जिसे भी छींक आती थी!"
+    },
+    {
+     "speaker": "dadaji",
+     "emotion": "laughing weakly, loving",
+     "text": "हो हो... तू तो मेरा डॉक्टर है!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "day",
+   "camera": "pull_out",
+   "ambience": "wind",
+   "particles": "confetti",
+   "transition": "circleopen",
+   "background": "a bright Indian village courtyard under a clear blue sky with colourful paper kites flying high, a mango tree and rangoli on the ground",
+   "props": [
+    {
+     "id": "kite",
+     "x": 1180,
+     "size": 170
+    }
+   ],
+   "characters": [
+    {
+     "id": "laddu",
+     "x": 820,
+     "y": 955,
+     "height": 420,
+     "facing": "right",
+     "action": "idle",
+     "acts": [
+      {
+       "at": "line:1",
+       "do": "cheer"
+      }
+     ]
+    },
+    {
+     "id": "pinky",
+     "x": 1450,
+     "to_x": 1080,
+     "y": 955,
+     "height": 420,
+     "facing": "left",
+     "action": "run",
+     "then": "wave"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "whistle"
+    },
+    {
+     "at": "line:1",
+     "name": "tada"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "pinky",
+     "emotion": "cheering, excited",
+     "text": "लड्डू! हम मेला यहीं ले आए!"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "shocked, then overjoyed",
+     "text": "आँगन में पतंगें! दादाजी, देखो!"
+    },
+    {
+     "emotion": "warm, heartfelt",
+     "text": "जो अपनों का ख्याल रखे... खुशियाँ उसके पास खुद आती हैं।"
+    }
+   ]
+  }
+ ],
+ "thumbnail": {
+  "lines": [
+   "पतंग या",
+   "दादाजी?"
+  ],
+  "hero": "laddu",
+  "expr": "sad",
+  "prop3d": "kite",
+  "colors": [
+   "#FFD6E8",
+   "#D9327A"
+  ]
+ }
+}

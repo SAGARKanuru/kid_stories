@@ -1,0 +1,239 @@
+{
+ "date": "2026-12-18-1",
+ "format": "short",
+ "short_type": "tastes",
+ "title": "Khatta Ya Meetha? 🍋🥭 Chintu Ka Swaad Game | Tastes Seekho #shorts",
+ "thumbnail_text": "खट्टा या मीठा?",
+ "description": "Chintu ne chakha ek peela nimbu... aur phir ek peela aam! Bachcho, batao: khatta ya meetha? Aur Mirchi tota kya khata hai?",
+ "moral": "",
+ "tags": [
+  "tastes for kids",
+  "khatta meetha",
+  "swaad seekho",
+  "hindi kids learning",
+  "toddler learning",
+  "fruits for kids",
+  "kids cartoon"
+ ],
+ "hashtags": [
+  "#SwaadSeekho",
+  "#HindiKidsLearning"
+ ],
+ "music": "playful",
+ "cta": "कल नया खेल! सब्सक्राइब करो!",
+ "narrator_gemini": {
+  "voice": "Leda",
+  "style": "a warm, cheerful Indian storyteller didi talking to small children"
+ },
+ "trend": "tastes song for toddlers (sweet, sour, spicy) with a guess-and-reveal question",
+ "scenes": [
+  {
+   "time_of_day": "day",
+   "camera": "push_in",
+   "ambience": "birds",
+   "particles": "none",
+   "transition": "fade",
+   "background": "a bright sunny Indian village orchard with mango and lemon trees, a low wooden fence, marigold flowers and a blue sky",
+   "characters": [
+    {
+     "id": "chintu",
+     "x": 450,
+     "to_x": 860,
+     "y": 955,
+     "height": 430,
+     "facing": "right",
+     "action": "run",
+     "then": "point"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "whoosh"
+    },
+    {
+     "at": "line:2",
+     "name": "boing"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "chintu",
+     "emotion": "excited, curious",
+     "text": "अरे! पीला नींबू! चखूँ?"
+    },
+    {
+     "emotion": "playful question",
+     "text": "बच्चों, नींबू का स्वाद कैसा? बोलो!",
+     "pause": 2.0
+    },
+    {
+     "speaker": "chintu",
+     "emotion": "shocked, then giggling",
+     "text": "उफ़्फ़! खट्टा-खट्टा!"
+    }
+   ],
+   "popups": [
+    {
+     "at": "line:2",
+     "text": "खट्टा",
+     "sub": "Sour • नींबू",
+     "shape": "circle",
+     "color": "#F2D21B",
+     "sound": "ding"
+    }
+   ],
+   "layers": {
+    "mid": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><g transform=\"translate(1110 870) scale(0.6) translate(-1110 -860)\"><ellipse cx=\"1110\" cy=\"860\" rx=\"105\" ry=\"72\" fill=\"#FFE11A\" stroke=\"#7A5C00\" stroke-width=\"9\"/><path d=\"M1008 870 Q990 860 1008 848\" fill=\"#FFE11A\" stroke=\"#7A5C00\" stroke-width=\"8\" stroke-linejoin=\"round\"/><path d=\"M1212 848 Q1232 860 1212 872\" fill=\"#FFE11A\" stroke=\"#7A5C00\" stroke-width=\"8\" stroke-linejoin=\"round\"/><ellipse cx=\"1072\" cy=\"830\" rx=\"36\" ry=\"16\" fill=\"#FFF8B0\" opacity=\".85\"/><path d=\"M1110 790 C1125 760 1160 750 1185 758 C1168 785 1140 795 1110 790Z\" fill=\"#3FB23C\" stroke=\"#1B5E18\" stroke-width=\"7\"/></g></svg>"
+   }
+  },
+  {
+   "time_of_day": "day",
+   "camera": "drift",
+   "ambience": "birds",
+   "particles": "none",
+   "transition": "smoothleft",
+   "background": "a bright sunny Indian village orchard with mango and lemon trees, a low wooden fence, marigold flowers and a blue sky",
+   "props": [
+    {
+     "id": "mango",
+     "x": 1100,
+     "size": 130
+    }
+   ],
+   "characters": [
+    {
+     "id": "chintu",
+     "x": 850,
+     "y": 955,
+     "height": 430,
+     "facing": "right",
+     "action": "idle",
+     "acts": [
+      {
+       "at": "line:2",
+       "do": "eat"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:2",
+     "name": "ding"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "chintu",
+     "emotion": "curious, a bit worried",
+     "text": "अब ये पीला आम... ये भी खट्टा?"
+    },
+    {
+     "emotion": "playful question",
+     "text": "आम का स्वाद कैसा? सोचो!",
+     "pause": 2.0
+    },
+    {
+     "speaker": "chintu",
+     "emotion": "loving, happy",
+     "text": "म्म्म! मीठा-मीठा!"
+    }
+   ],
+   "popups": [
+    {
+     "at": "line:2",
+     "text": "मीठा",
+     "sub": "Sweet • आम",
+     "shape": "heart",
+     "color": "#FF9A1F"
+    }
+   ]
+  },
+  {
+   "time_of_day": "day",
+   "camera": "pull_out",
+   "ambience": "birds",
+   "particles": "confetti",
+   "transition": "circleopen",
+   "background": "a bright sunny Indian village orchard with mango and lemon trees, a low wooden fence, marigold flowers and a blue sky",
+   "layers": {
+    "mid": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><path d=\"M1000 760 C1030 700 1080 690 1110 720 C1080 730 1050 760 1030 820 C1020 850 1000 860 990 840 C985 815 990 785 1000 760Z\" fill=\"#2FA83A\" stroke=\"#14501A\" stroke-width=\"7\"/><path d=\"M1105 718 C1115 700 1125 690 1140 688\" stroke=\"#5B3A1A\" stroke-width=\"10\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M1020 755 C1035 735 1055 725 1075 722\" stroke=\"#9BE58F\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\" opacity=\".8\"/></svg>"
+   },
+   "characters": [
+    {
+     "id": "chintu",
+     "x": 820,
+     "y": 955,
+     "height": 430,
+     "facing": "right",
+     "action": "shake"
+    },
+    {
+     "id": "mirchi",
+     "x": 1450,
+     "to_x": 1120,
+     "y": 955,
+     "height": 330,
+     "facing": "left",
+     "action": "run",
+     "then": "hop"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "pop"
+    },
+    {
+     "at": "line:2",
+     "name": "giggle"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "mirchi",
+     "emotion": "cheeky, squawky",
+     "text": "और ये हरी मिर्च?"
+    },
+    {
+     "speaker": "chintu",
+     "emotion": "scared, shaking head",
+     "text": "ना ना! ये तो तीखी है!"
+    },
+    {
+     "speaker": "mirchi",
+     "emotion": "proud, laughing",
+     "text": "मुझे तीखी पसंद! चटपट!"
+    },
+    {
+     "emotion": "warm, giggling",
+     "text": "तोते को मिर्ची अच्छी लगती है! खट्टा, मीठा, तीखा!"
+    }
+   ],
+   "popups": [
+    {
+     "at": "line:1",
+     "text": "तीखा",
+     "sub": "Spicy • मिर्च",
+     "shape": "diamond",
+     "color": "#E8333E"
+    }
+   ]
+  }
+ ],
+ "thumbnail": {
+  "lines": [
+   "खट्टा या",
+   "मीठा?"
+  ],
+  "hero": "chintu",
+  "expr": "shock",
+  "colors": [
+   "#FFF27A",
+   "#22A84A"
+  ],
+  "badge": "?",
+  "prop": "<g><ellipse cx=\"1110\" cy=\"860\" rx=\"105\" ry=\"72\" fill=\"#FFE11A\" stroke=\"#7A5C00\" stroke-width=\"9\"/><path d=\"M1008 870 Q990 860 1008 848\" fill=\"#FFE11A\" stroke=\"#7A5C00\" stroke-width=\"8\" stroke-linejoin=\"round\"/><path d=\"M1212 848 Q1232 860 1212 872\" fill=\"#FFE11A\" stroke=\"#7A5C00\" stroke-width=\"8\" stroke-linejoin=\"round\"/><ellipse cx=\"1072\" cy=\"830\" rx=\"36\" ry=\"16\" fill=\"#FFF8B0\" opacity=\".85\"/><path d=\"M1110 790 C1125 760 1160 750 1185 758 C1168 785 1140 795 1110 790Z\" fill=\"#3FB23C\" stroke=\"#1B5E18\" stroke-width=\"7\"/><circle cx=\"1060\" cy=\"935\" r=\"52\" fill=\"#FFE11A\" stroke=\"#7A5C00\" stroke-width=\"8\"/><circle cx=\"1060\" cy=\"935\" r=\"38\" fill=\"#FFF7A8\"/><path d=\"M1060 897 V973 M1022 935 H1098 M1033 908 L1087 962 M1087 908 L1033 962\" stroke=\"#FFE11A\" stroke-width=\"6\"/></g>"
+ }
+}

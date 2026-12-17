@@ -1,0 +1,293 @@
+{
+ "date": "2026-12-18-2",
+ "format": "short",
+ "short_type": "funny",
+ "title": "Laddu Ka Dhaba! 🍽️😂 Order Kahan Gaya? | Funny Hindi Cartoon #shorts",
+ "thumbnail_text": "जलेबी कहाँ गई?!",
+ "description": "Laddu ne khola apna dhaba! Pinky ne jalebi mangayi, phir samosa... par plate har baar khaali kyun aati hai?",
+ "moral": "",
+ "tags": [
+  "funny cartoon",
+  "hindi comedy",
+  "pretend play",
+  "restaurant game",
+  "kids cartoon",
+  "hindi cartoon for kids",
+  "laddu"
+ ],
+ "hashtags": [
+  "#FunnyCartoon",
+  "#HindiCartoon"
+ ],
+ "music": "playful",
+ "cta": "और हँसी कल! सब्सक्राइब करो!",
+ "narrator_gemini": {
+  "voice": "Leda",
+  "style": "a warm, cheerful Indian storyteller didi talking to small children"
+ },
+ "trend": "pretend-play restaurant at home, one-joke comedy Short",
+ "scenes": [
+  {
+   "time_of_day": "day",
+   "camera": "push_in",
+   "ambience": "birds",
+   "particles": "none",
+   "transition": "fade",
+   "background": "a cheerful Indian village courtyard with a small painted food stall under a striped orange awning, a mango tree and flower pots",
+   "characters": [
+    {
+     "id": "pinky",
+     "x": 820,
+     "y": 955,
+     "height": 420,
+     "facing": "right",
+     "action": "idle"
+    },
+    {
+     "id": "laddu",
+     "x": 1100,
+     "y": 955,
+     "height": 430,
+     "facing": "left",
+     "action": "wave",
+     "acts": [
+      {
+       "at": "line:2",
+       "do": "run",
+       "to_x": 1450
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "ding"
+    },
+    {
+     "at": "line:2",
+     "name": "whoosh"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "laddu",
+     "emotion": "proud, waiter voice",
+     "text": "लड्डू ढाबा खुला! क्या लाऊँ?"
+    },
+    {
+     "speaker": "pinky",
+     "emotion": "happy, polite",
+     "text": "एक गरम जलेबी, प्लीज़!"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "excited",
+     "text": "अभी लाया!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "day",
+   "camera": "drift",
+   "ambience": "birds",
+   "particles": "none",
+   "transition": "smoothleft",
+   "background": "a cheerful Indian village courtyard with a small painted food stall under a striped orange awning, a mango tree and flower pots",
+   "characters": [
+    {
+     "id": "pinky",
+     "x": 820,
+     "y": 955,
+     "height": 420,
+     "facing": "right",
+     "action": "idle"
+    },
+    {
+     "id": "laddu",
+     "x": 1450,
+     "to_x": 1100,
+     "y": 955,
+     "height": 430,
+     "facing": "left",
+     "action": "run",
+     "then": "idle",
+     "acts": [
+      {
+       "at": "line:3",
+       "do": "run",
+       "to_x": 1450
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "steps"
+    },
+    {
+     "at": "line:1",
+     "name": "giggle"
+    },
+    {
+     "at": "line:3",
+     "name": "whoosh"
+    }
+   ],
+   "narration": [
+    {
+     "emotion": "giggling",
+     "text": "लड्डू लौटा... खाली प्लेट!"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "sheepish, then giggling",
+     "text": "जलेबी रास्ते में... खो गई! ही ही!"
+    },
+    {
+     "speaker": "pinky",
+     "emotion": "suspicious, hands on hips",
+     "text": "मुँह पर चाशनी क्यों है? अच्छा... समोसा लाओ!"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "excited",
+     "text": "अभी लाया!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "day",
+   "camera": "still",
+   "ambience": "birds",
+   "particles": "none",
+   "transition": "smoothright",
+   "background": "a cheerful Indian village courtyard with a small painted food stall under a striped orange awning, a mango tree and flower pots",
+   "characters": [
+    {
+     "id": "pinky",
+     "x": 820,
+     "y": 955,
+     "height": 420,
+     "facing": "right",
+     "action": "idle"
+    },
+    {
+     "id": "laddu",
+     "x": 1450,
+     "to_x": 1100,
+     "y": 955,
+     "height": 430,
+     "facing": "left",
+     "action": "run",
+     "then": "wobble",
+     "acts": [
+      {
+       "at": "line:2",
+       "do": "run",
+       "to_x": 1450
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "hiccup"
+    },
+    {
+     "at": "line:1",
+     "name": "idea"
+    },
+    {
+     "at": "line:2",
+     "name": "whoosh"
+    }
+   ],
+   "narration": [
+    {
+     "emotion": "laughing",
+     "text": "फिर खाली प्लेट! और... डकार!"
+    },
+    {
+     "speaker": "pinky",
+     "emotion": "cheeky, then smirking",
+     "text": "ठीक है... एक करेला लाओ!"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "confused",
+     "text": "करेला? अभी लाया..."
+    }
+   ]
+  },
+  {
+   "time_of_day": "day",
+   "camera": "pull_out",
+   "ambience": "birds",
+   "particles": "confetti",
+   "transition": "circleopen",
+   "background": "a cheerful Indian village courtyard with a small painted food stall under a striped orange awning, a mango tree and flower pots",
+   "layers": {
+    "mid": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><ellipse cx=\"965\" cy=\"770\" rx=\"95\" ry=\"22\" fill=\"#F4F4F4\" stroke=\"#7A7A7A\" stroke-width=\"6\"/><path d=\"M890 752 C900 715 960 700 1030 712 C1050 718 1052 740 1035 750 C980 770 920 772 890 752Z\" fill=\"#3E9E2E\" stroke=\"#1B4F14\" stroke-width=\"7\"/><circle cx=\"930\" cy=\"738\" r=\"8\" fill=\"#6CCB4E\"/><circle cx=\"965\" cy=\"728\" r=\"8\" fill=\"#6CCB4E\"/><circle cx=\"1000\" cy=\"732\" r=\"8\" fill=\"#6CCB4E\"/><circle cx=\"950\" cy=\"752\" r=\"7\" fill=\"#6CCB4E\"/><circle cx=\"990\" cy=\"750\" r=\"7\" fill=\"#6CCB4E\"/><path d=\"M1035 728 L1060 715\" stroke=\"#5B3A1A\" stroke-width=\"8\" stroke-linecap=\"round\"/></svg>"
+   },
+   "characters": [
+    {
+     "id": "pinky",
+     "x": 800,
+     "y": 955,
+     "height": 420,
+     "facing": "right",
+     "action": "laugh"
+    },
+    {
+     "id": "laddu",
+     "x": 1450,
+     "to_x": 1120,
+     "y": 955,
+     "height": 430,
+     "facing": "left",
+     "action": "walk",
+     "then": "give"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "slide_down"
+    },
+    {
+     "at": "line:1",
+     "name": "giggle"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "laddu",
+     "emotion": "disgusted, yuck face",
+     "text": "ये लो... पूरा करेला! छी!"
+    },
+    {
+     "speaker": "pinky",
+     "emotion": "belly laughing",
+     "text": "हा हा! करेला कभी नहीं खोता!"
+    }
+   ]
+  }
+ ],
+ "thumbnail": {
+  "lines": [
+   "जलेबी",
+   "कहाँ गई?!"
+  ],
+  "hero": "laddu",
+  "expr": "happy",
+  "prop3d": "jalebi",
+  "colors": [
+   "#FFE9A8",
+   "#E8592B"
+  ],
+  "badge": "?"
+ }
+}
