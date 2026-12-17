@@ -34,7 +34,7 @@ WORDS = {
     "proud": "proud|brave|confident|triumphant|heroic|determined|show-off|showing off|flexing|grand|bold|sure",
     "curious": "curious|question|puzzl|confus|think|thoughtful|wonder|searching|asking|sneaky, curious|clue|riddle|quiz",
     "cheeky": "cheeky|sheepish|sneaky|naughty|teas|mischie|playful|pretend|tiptoe",
-    "happy": "happy|excit|cheer|joy|delight|thrilled|smil|beaming|jolly|bright|hopeful|relieved|sing|hungry|dreamy|"
+    "happy": "happy|overjoy|excit|cheer|joy|delight|thrilled|smil|beaming|jolly|bright|hopeful|relieved|sing|hungry|dreamy|"
              "bounc|squawky|twinkl|silly|funny|booming",
 }
 _RX = {k: re.compile(r"(?<![a-z])(?:" + v + ")") for k, v in WORDS.items()}

@@ -83,10 +83,11 @@ video:
   sfx_volume: 0.45
 
 # 3D characters and sets, made with Blender (free) on the GitHub machine. enabled: false = the old 2D look.
-# More samples / bigger pictures look finer but take longer (a Short takes roughly 20-40 minutes).
+# More samples / bigger pictures look finer but take longer (a Short takes roughly 30-40 minutes);
+# 24 pictures a second while somebody moves, 12 while they stand and talk (like classic animation).
 video3d:
   enabled: true
-  shorts: {width: 576, height: 1024, fps: 24, samples: 4}
+  shorts: {width: 648, height: 1152, fps: 24, samples: 4}
   long: {width: 960, height: 540, fps: 12, samples: 4}
 
 youtube:

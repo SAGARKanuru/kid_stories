@@ -3,6 +3,7 @@
 Blender's "bpy" package needs its own Python version, so it runs as a separate program. BLENDER_PYTHON points to it;
 without it (or if anything fails) render.py falls back to the 2D characters.
 """
+import bisect
 import json
 import math
 import os
@@ -14,13 +15,13 @@ from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageEnhance
+from PIL import Image, ImageChops, ImageEnhance, ImageFilter
 
 from . import emotions, sound
 
 STARTED = time.time()  # GitHub stops a run after 300 minutes: see minutes_left rules in render_scene
 STUDIO = Path(__file__).with_name("studio3d.py")
-MOVING = {"walk": 0.80, "run": 2.1}  # body heights per second
+MOVING = {"walk": 0.80, "run": 1.6}  # body heights per second
 
 
 @lru_cache(maxsize=1)
@@ -188,7 +189,9 @@ class Finisher:
         self.places, self.anchor = meta["places"], meta["anchor"]
         self.plate = Image.open(folder / "plate.png").convert("RGB")
         self.names = sorted(self.places)
+        self.times = [int(n) / src_fps for n in self.names]
         self.camera, self.dur = camera, dur
+        self.night = seg["scene"].get("time_of_day") in ("night", "indoor", "sunset")
         self.captions, self.overlay = captions, overlay
         self.cards = []
         for p in seg.get("popups", []):
@@ -216,7 +219,11 @@ class Finisher:
             if at[1] > 0: m[:e] *= ramp[:, None]
             if at[1] + part.height < im.height: m[-e:] *= ramp[::-1, None]
             im.paste(part, at, Image.fromarray((m * 255).astype(np.uint8), "L"))
-        return ImageEnhance.Brightness(ImageEnhance.Color(im).enhance(1.22)).enhance(1.08)  # cheerful colours on small screens
+        im = ImageEnhance.Brightness(ImageEnhance.Color(im).enhance(1.22)).enhance(1.08)  # cheerful colours on small screens
+        # film glow: bright lamps, sky and shiny spots bleed a little light
+        small = im.resize((im.width // 6, im.height // 6), Image.BILINEAR).point(lambda v: max(0, v - 150) * 255 // 105)
+        glow = small.filter(ImageFilter.GaussianBlur(im.width / 130)).resize(im.size, Image.BICUBIC)
+        return ImageChops.screen(im, ImageEnhance.Brightness(glow).enhance(.30 if self.night else .13))
 
     def _camera(self, im, t):
         """Slow zooms and slides; the feet line stays where it is, above the captions."""
@@ -231,7 +238,7 @@ class Finisher:
         return im.resize((self.W, self.H), Image.BICUBIC, box=(x0, y0, x0 + w, y0 + h)).convert("RGBA")
 
     def frame(self, t):
-        k = min(int(t * self.src_fps + 1e-6), len(self.names) - 1)
+        k = max(0, bisect.bisect_right(self.times, t + 1e-4) - 1)
         if self._last[0] != k:
             self._last = (k, self._picture(self.names[k]))
         fr = self._camera(self._last[1], t)
@@ -276,3 +283,63 @@ def segment(seg, characters, cfg, vertical, dur, work, k, camera, captions, over
         raise RuntimeError("ffmpeg failed")
     shutil.rmtree(folder, ignore_errors=True)
     return str(out)
+
+
+# ---------------------------------------------------------------- 3D cut-outs (thumbnails, intro)
+CUTS = STUDIO.parent.parent / "assets" / "cast3d"
+
+
+def cutout(cid: str, face: str, info: dict | None = None) -> Image.Image | None:
+    """Ready-made 3D picture of a character with one expression; drawn now if it is missing and Blender is here."""
+    f = CUTS / f"{cid}_{face}.webp"
+    if not f.exists() and python():
+        make_cutouts(cid, [face], info)
+    return Image.open(f).convert("RGBA") if f.exists() else None
+
+
+def make_cutouts(cid, faces, info=None):
+    import tempfile
+    do = {"happy": "wave" if cid in ("laddu", "pinky") else "idle", "intro": "cheer"}
+    with tempfile.TemporaryDirectory() as d:
+        shots = [dict(face="happy" if x == "intro" else x, do=do.get(x, "idle"), talk=1.0 if x in ("shock", "happy", "intro") else .35 if x == "curious" else 0,
+                      look=.12 if x != "intro" else 0, yaw=.22 if x != "intro" else 0, out=f"{d}/{x}.png") for x in faces]
+        job = Path(d) / "job.json"
+        job.write_text(json.dumps(dict(id=cid, info={k: v for k, v in (info or {}).items() if k in ("species", "base", "wear")}, shots=shots)))
+        r = subprocess.run([python(), str(STUDIO), str(job)], capture_output=True, text=True)
+        CUTS.mkdir(parents=True, exist_ok=True)
+        for x in faces:
+            p = Path(d) / f"{x}.png"
+            if not p.exists():
+                print(f"  3D cut-out {cid} {x} failed: {r.stderr[-300:]}")
+                continue
+            im = Image.open(p).convert("RGBA")
+            a = im.getchannel("A")
+            im = ImageEnhance.Contrast(ImageEnhance.Color(im.convert("RGB")).enhance(1.55)).enhance(1.14).convert("RGBA")
+            im.putalpha(a)
+            im = im.crop(im.getchannel("A").point(lambda v: 255 if v > 20 else 0).getbbox())
+            im.save(CUTS / f"{cid}_{x}.webp", quality=90)
+
+
+def make_props(ids):
+    import tempfile
+    folder = CUTS.parent / "props3d"
+    folder.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory() as d:
+        job = Path(d) / "job.json"
+        job.write_text(json.dumps(dict(props={p: f"{d}/{p}.png" for p in ids})))
+        subprocess.run([python(), str(STUDIO), str(job)], capture_output=True, text=True)
+        for p in ids:
+            if (Path(d) / f"{p}.png").exists():
+                im = Image.open(Path(d) / f"{p}.png").convert("RGBA")
+                a = im.getchannel("A")
+                im = ImageEnhance.Contrast(ImageEnhance.Color(im.convert("RGB")).enhance(1.45)).enhance(1.12).convert("RGBA")
+                im.putalpha(a)
+                im.crop(a.getbbox()).save(folder / f"{p}.webp", quality=90)
+
+
+if __name__ == "__main__":  # python -m kidsvideo.render3d : draw all cast pictures again
+    for c in ("laddu", "chintu", "pinky", "dadaji", "golu", "mirchi"):
+        make_cutouts(c, ["shock", "happy", "sad", "curious", "intro"])
+        print(c, "done", flush=True)
+    from .check import PROPS
+    make_props(sorted(PROPS))

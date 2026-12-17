@@ -53,6 +53,10 @@ def mat(color, kind="plain", color2=None, scale=1.0):
     if kind in ("cloth", "stripes", "dots"):
         S("Sheen Weight", .35)
         S("Sheen Roughness", .4)
+    if kind == "cloud":
+        S("Emission Color", c)
+        S("Emission Strength", .28)
+        S("Roughness", 1)
     if kind == "metal":
         S("Metallic", 1.0)
     if kind == "eye":
@@ -291,7 +295,7 @@ class Face:
     """Eyes with moving lids, eyebrows and a mouth that follows the head's surface."""
 
     def __init__(self, head, surf, skin, eye_x, eye_z, eye_r, mouth_z, mouth_w, brow="#1A1210", brow_w=.030, iris="#3B2012",
-                 mouth=True, brow_dz=1.55, lid_mat=None, out=.45):
+                 mouth=True, brow_dz=1.55, lid_mat=None, out=.45, glint="#9A5A2C", lashes=False):
         self.head, self.surf, self.mouth_z, self.mouth_w = head, surf, mouth_z, mouth_w
         self.eyes = []
         self.eye_x, self.eye_z, self.er, self.brow_dz = eye_x, eye_z, eye_r, brow_dz
@@ -303,6 +307,8 @@ class Face:
             ball(eye_r, mat("#FBFBF8", "eye"), e)
             g = empty(e)
             cap(eye_r * 1.006, .62, mat(iris, "eye"), g)
+            lt = cap(eye_r * 1.009, .30, mat(glint, "eye"), g, n=6, seg=24)  # warm light in the lower iris
+            lt.rotation_euler, lt.scale = (.36, 0, 0), (1.35, 1, .62)
             pu = cap(eye_r * 1.012, .40, mat("#050303", "eye"), g)
             ir = cap(eye_r * 1.003, .68, mat("#1A0D07", "eye"), g)
             sh = cap(eye_r * 1.022, .14, mat("#FFFFFF", "glow", scale=.35), e)
@@ -318,6 +324,11 @@ class Face:
                 mesh(v, grid_faces(36, 12), lid_mat, h)
                 if up == 1:  # lash line
                     torus(R, eye_r * .055, mat("#120A08", "gloss"), h)
+                    if lashes:
+                        for a in (-.95, -.62, -.30) if s < 0 else (.30, .62, .95):
+                            c_, d_ = math.sin(a), -math.cos(a)
+                            tube([(R * c_, R * d_, 0), (R * 1.16 * c_, R * 1.14 * d_, .035), (R * 1.30 * c_, R * 1.22 * d_, .10)], [eye_r * .055, eye_r * .045, .002],
+                                 mat("#120A08", "gloss"), h, seg=6, n=6)
                 lids.append(h)
             self.eyes.append((s, e, g, pu, ir, sh, sh2, lids))
         self.brows = []
@@ -604,7 +615,7 @@ class Person:
         ez = {"dadaji": .05}.get(who, .07)
         self.face = Face(h, surf, S["skin"], {"laddu": .215, "dadaji": .18}.get(who, .20), ez, er, -rz * (.43 if who != "dadaji" else .50),
                          {"laddu": .17, "dadaji": .12}.get(who, .145), "#F2F2F2" if who == "dadaji" else "#15100E",
-                         .036 if who == "dadaji" else .024)
+                         .036 if who == "dadaji" else .024, lashes=who == "pinky")
         self._hair(h, rx, ry, rz, surf, er, ez)
         self.top = self.HIP + 1.06 + rz * 1.9 + {"laddu": .18, "chintu": .22, "dadaji": .18}.get(who, .04)
         if who == "dadaji":
@@ -674,7 +685,6 @@ class Person:
         y = surf(x, z) - .105
         for s in (-1, 1):
             torus(r, .018, m, h, (s * x, y, z), rot=(PI / 2, 0, s * .10))
-            o = ball((r, .006, r), mat("#E8F4FF", "glass"), h, (s * x, y, z), 32, 12)
             tube([(s * (x + r), y + .01, z + .02), (s * rx * 1.02, -.12, z + .03), (s * rx * 1.04, .05, z)], .013, m, h, seg=8, n=10)
         tube([(-(x - r), y, z + .02), (0, y - .012, z + .04), (x - r, y, z + .02)], .014, m, h, seg=8, n=8)
 
@@ -948,8 +958,8 @@ class Animal:
         if kind == "goat":
             ball((.17, .10, .12), spot, h, (0, surf0(0, .26) + .06, .27))
             tube([(0, surf(0, -.30) + .06, -.29), (0, -.50, -.44), (0, -.47, -.58)], [.06, .045, .006], fur, h)
-            torus(.215, .035, mat("#1E6BD0", "cloth"), self.neck, (0, -.02, .10), rot=(.25, 0, 0))
-            lathe([(.085, -.10), (.075, -.07), (.06, .0), (.02, .04), (0, .045)], mat("#F2B92C", "metal"), self.neck, (0, -.26, .02), n=18, seg=24)
+            torus(.262, .040, mat("#1E6BD0", "cloth"), self.neck, (0, -.03, .06), rot=(.30, 0, 0))
+            lathe([(.085, -.10), (.075, -.07), (.06, .0), (.02, .04), (0, .045)], mat("#F2B92C", "metal"), self.neck, (0, -.335, -.05), n=18, seg=24)
         if kind == "cat":
             for s in (-1, 1):
                 for q in (-1, 0, 1):
@@ -1188,7 +1198,7 @@ def prop(kind, parent, color=None, text=None):
         box((.95, .75, .70), c, P, (0, 0, .35), .03)
         box((.12, .77, .71), mat("#E6C98A", "cloth"), P, (0, 0, .355), .01)
         for s in (-1, 1):
-            box((.46, .74, .025), c, P, (s * .66, 0, .74), .01, rot=(0, s * .55, 0))
+            box((.46, .74, .025), c, P, (s * .67, 0, .585), .01, rot=(0, s * .55, 0))
     elif kind == "gift":
         box((.75, .75, .65), mat(col("#E0304A"), "gloss"), P, (0, 0, .325), .03)
         g = mat("#FFD23A", "gloss")
@@ -1206,10 +1216,10 @@ def prop(kind, parent, color=None, text=None):
     elif kind in ("lantern", "diya", "lamp"):
         if kind == "diya":
             lathe([(0, 0), (.2, .02), (.30, .14), (.26, .15), (0, .06)], mat("#B5552C", "wall"), P, n=20)
-            lathe([(0, .14), (.06, .20), (.04, .30), (0, .42)], mat("#FFB53A", "glow", scale=3), P, n=20, seg=16)
+            lathe([(0, .14), (.06, .20), (.04, .30), (0, .42)], mat("#FF9A1E", "glow", scale=.45), P, n=20, seg=16)
         else:
             lathe([(.22, 0), (.24, .05), (.16, .10)], mat("#C9962E", "metal"), P, n=10, close=True)
-            lathe([(.16, .10), (.21, .30), (.15, .50)], mat("#FFD98A", "glow", scale=1.2), P, n=16)
+            lathe([(.16, .10), (.21, .30), (.15, .50)], mat("#FFC45A", "glow", scale=.5), P, n=16)
             lathe([(.20, .50), (.14, .60), (.04, .66), (0, .66)], mat("#C9962E", "metal"), P, n=12)
             torus(.15, .015, mat("#C9962E", "metal"), P, (0, 0, .78), rot=(PI / 2, 0, 0))
     elif kind in ("book", "books"):
@@ -1518,7 +1528,8 @@ def build_set(desc, tod, seed):
         for i in range(7):
             c = empty(None, (rnd.uniform(-17, 17), 42, rnd.uniform(10, 21)))
             for j in range(5):
-                blob(rnd.uniform(1.0, 1.9), mat("#FFFFFF", "cloth"), c, (j * 1.4 - 2.8, 0, rnd.uniform(-.3, .6)), .12, j, 3)
+                R_ = rnd.uniform(1.0, 1.8) * (1.15 - .22 * abs(j - 2))
+                blob((R_ * 1.25, R_, R_ * .8), mat("#FFFFFF", "cloud"), c, (j * 1.25 - 2.5, 0, R_ * .45), .07, j, 4)
     else:
         ball(2.0, mat("#FFF4CC", "glow", scale=.45), None, (7, 44, 19))
         for i in range(90):
@@ -1590,6 +1601,24 @@ def build_set(desc, tod, seed):
         light("AREA", 60, "#9DB6FF", (1.0, 0, -.8), (-3.6, -2.6, 3.2), 3)
     else:
         light("AREA", 95, "#FFF0DC", (1.15, 0, -.55), (-2.6, -4.2, 2.4), 3)
+    light("AREA", 70 if not night else 40, "#FFF4E6", (1.36, 0, 0), (.2, -6.4, 2.6), 3.2)  # soft light on the faces
+    # flowers close to the camera, out of focus: depth, like a film picture
+    for x, y in ((-.60, -2.3), (.62, -2.4), (-1.75, -1.6), (1.8, -1.7)):
+        g = empty(None, (x, y, -.02))
+        for i in range(9):
+            a, q, hh = rnd.uniform(0, 2 * PI), rnd.uniform(.02, .26), rnd.uniform(.16, .36)
+            X, Y = q * math.cos(a), q * math.sin(a)
+            tube([(X * .5, Y * .5, 0), (X, Y, hh)], .008, mat("#3F8A34", "leaf"), g, seg=6, n=5)
+            blob(.052, mat(rnd.choice(["#FFC61E", "#FF7A2A", "#F0559A", "#FFFFFF"]), "cloth", scale=.3), g, (X, Y, hh), .35, i, 2)
+            tube([(X * .4, Y * .4, 0), (X * .9 + .05, Y * .9, hh * .5), (X * 1.3 + .10, Y * 1.3, hh * .55)], [.010, .030, .003], mat("#4FA03A", "leaf"), g, flat=.25, seg=8, n=8)
+    if sandy:  # pebbles and fallen petals
+        for i in range(70):
+            x, y = rnd.uniform(-3.5, 3.5), rnd.uniform(-3, 2.6)
+            if rnd.random() < .55:
+                ball((rnd.uniform(.015, .04),) * 2 + (.015,), mat(rnd.choice(["#A98A6A", "#8C7A66", "#C9B394"]), "plain"), None, (x, y, .006), 10, 7)
+            else:
+                o = ball((.035, .020, .004), mat(rnd.choice(["#FF9A2A", "#F0559A", "#FFD24A"]), "cloth"), None, (x, y, .010), 10, 6)
+                o.rotation_euler = (0, 0, rnd.uniform(0, 3))
     light("AREA", 110, "#FFE2B8" if not night else "#A8C0FF", (-1.15, 0, .5), (1.6, 3.0, 3.4), 2)  # rim light from behind
 
 
@@ -1885,6 +1914,10 @@ def main(job):
             a.m.face.pose(f, talk_s[a.id], blink, t, name)
         if job.get("frames") and i not in frames:
             continue
+        busy = any(v[1] in ("walk", "run", "spin", "jump", "hop", "dance", "cheer", "wave", "clap", "wobble") and (v[1] not in ("walk", "run") or v[3]) for v in pos.values())
+        busy = busy or any(a.pl.get("enter") == "pop" and 0 <= t - float(a.pl.get("start", .4)) < .5 for a in actors)
+        if fps >= 20 and i % 2 and not busy and not job.get("frames"):
+            continue
         pts = []
         for a in actors:
             x = pos[a.id][0]
@@ -1915,5 +1948,87 @@ def main(job):
         print(f"3D: {done} frames, {(time.time() - t1) / (done - 1):.2f}s each", flush=True)
 
 
+def prop_pictures(sc, job):
+    r = sc.render
+    r.engine, r.resolution_x, r.resolution_y, r.film_transparent = "CYCLES", 700, 700, True
+    r.image_settings.file_format, r.image_settings.color_mode = "PNG", "RGBA"
+    cy = sc.cycles
+    cy.samples, cy.use_denoising, cy.use_light_tree = 32, True, False
+    sc.view_settings.view_transform, sc.view_settings.look, sc.view_settings.exposure = "AgX", "AgX - Punchy", .75
+    cam = bpy.data.cameras.new("c")
+    cam.type = "ORTHO"
+    co = link(bpy.data.objects.new("c", cam))
+    sc.camera = co
+    for pid, out in job["props"].items():
+        old = set(sc.objects)
+        g = empty(None)
+        g.rotation_euler = (0, 0, .35 if pid not in ("kite", "bat", "bicycle") else 0)
+        if prop(pid, g):
+            bpy.context.view_layer.update()
+            pts = [o.matrix_world @ Vector(c) for o in sc.objects if o not in old and o.type == "MESH" for c in o.bound_box]
+            lo, hi = [min(p[i] for p in pts) for i in range(3)], [max(p[i] for p in pts) for i in range(3)]
+            c = Vector([(a + b) / 2 for a, b in zip(lo, hi)])
+            cam.ortho_scale = max(hi[0] - lo[0], hi[2] - lo[2] + .3) * 1.12
+            co.location = c + Vector((0, -8, 2.2))
+            co.rotation_euler = (c - co.location).to_track_quat("-Z", "Y").to_euler()
+            r.filepath = out
+            bpy.ops.render.render(write_still=True)
+        for o in [o for o in sc.objects if o not in old]:
+            bpy.data.objects.remove(o)
+
+
+def portraits(job):
+    """Cut-out pictures of one character (transparent background): job["shots"] = [{face, do, talk, yaw, out}]."""
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    sc = bpy.context.scene
+    sky("#BFE0FF", "#FFF3E0", 1.0)
+    light("SUN", 2.6, "#FFF3DC", (.75, .1, .5), size=.25)
+    light("AREA", 170, "#FFF6EA", (1.25, 0, -.45), (-2.2, -4.5, 3.0), 2.5)
+    light("AREA", 210, "#FFD9A0", (-1.15, 0, .6), (1.8, 2.6, 3.2), 1.6)
+    light("AREA", 150, "#A8D0FF", (-1.15, 0, -.6), (-1.8, 2.6, 2.6), 1.6)
+    if job.get("props"):  # objects for the thumbnails
+        return prop_pictures(sc, job)
+    info = job.get("info", {})
+    m = build_cast(job["id"], info)
+    top = getattr(m, "top", 3.0)
+    W, H = 900, int(900 * 1.5)
+    r = sc.render
+    r.engine, r.resolution_x, r.resolution_y, r.film_transparent = "CYCLES", W, H, True
+    r.image_settings.file_format, r.image_settings.color_mode = "PNG", "RGBA"
+    cy = sc.cycles
+    cy.samples, cy.use_denoising, cy.denoiser, cy.use_light_tree = 48, True, "OPENIMAGEDENOISE", False
+    cy.max_bounces = 4
+    sc.view_settings.view_transform, sc.view_settings.look, sc.view_settings.exposure = "AgX", "AgX - Punchy", .75
+    cam = bpy.data.cameras.new("c")
+    cam.sensor_fit, cam.angle = "VERTICAL", 22 * D
+    co = link(bpy.data.objects.new("c", cam))
+    sc.camera = co
+    span = top * 1.36
+    co.location = (0, -span / 2 / math.tan(11 * D), top * .56)
+    co.rotation_euler = (PI / 2, 0, 0)
+    for sh in job["shots"]:
+        f, yaw, t = dict(FACE[sh["face"]]), sh.get("yaw", .25), 1.0
+        if isinstance(m, Person):
+            P = acting(sh.get("do", "idle"), sh["face"], t, 0, 1, who=m.who)
+            m.pose(dict(P, yaw=yaw, head=[P["head"][0], P["head"][1], P["head"][2] - yaw * .5]))
+            if hasattr(m, "stick"):
+                bpy.context.view_layer.update()
+                w = m.arms[0][3].matrix_world @ Vector((0, -.04, -.06))
+                m.stick.location, m.stick.scale = w, (1, 1, max(.05, w.z) / .98)
+        else:
+            m.root.rotation_euler = (0, 0, yaw * (2.2 if isinstance(m, Animal) else 1))
+            m.animate("idle", sh["face"], t, sh.get("talk", 0), 1, 0, 1, 9)
+            if isinstance(m, Animal):
+                hr = m.headc.rotation_euler
+                m.headc.rotation_euler = (hr[0], hr[1], hr[2] - yaw * 1.7)
+        f["gaze"] = (sh.get("look", 0), f["gaze"][1])
+        if sh["face"] == "laugh" or sh["face"] == "happy":
+            f["lid"] = min(f["lid"], .05)
+        m.face.pose(f, sh.get("talk", 0), 0, .55, sh["face"])
+        r.filepath = sh["out"]
+        bpy.ops.render.render(write_still=True)
+
+
 if __name__ == "__main__":
-    main(json.load(open(sys.argv[-1])))
+    _job = json.load(open(sys.argv[-1]))
+    (portraits if "shots" in _job or "props" in _job else main)(_job)

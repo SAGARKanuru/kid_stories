@@ -27,6 +27,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter
 from . import ROOT, rig, svgtools
 
 NS = 'xmlns="http://www.w3.org/2000/svg"'
+CAST3D_FROM = "2026-12-18"  # from this day the thumbnails show the 3D characters, like the videos
 STYLE_FROM = "2026-12-17"  # older videos keep their thumbnail unless they have a "thumbnail" block
 VERSION = 1  # raise to redraw and re-send every designed thumbnail
 YELLOW, WHITE, INK = (255, 222, 38), (255, 255, 255), (38, 12, 66)
@@ -71,7 +72,9 @@ def problems(story) -> list[str]:
     if cols and (len(cols) != 2 or any(not re.fullmatch(r"#[0-9A-Fa-f]{6}", c) for c in cols)):
         errs.append("thumbnail: colors must be two hex colours, like [\"#FFE25A\", \"#F0552B\"]")
     try:
-        if not _prop(t.get("prop"), 400, 400):
+        if t.get("prop3d") and not (ROOT / "assets" / "props3d" / f"{t['prop3d']}.webp").exists():
+            errs.append(f"thumbnail: unknown prop3d '{t['prop3d']}'")
+        if not t.get("prop3d") and not _prop(t.get("prop"), 400, 400):
             errs.append("thumbnail: prop must be one bright object drawn in SVG shapes (not a whole scene)")
     except Exception as e:
         errs.append(f"thumbnail: prop does not render: {e}")
@@ -163,6 +166,33 @@ def _face(cid, expr, height, facing, extra=None):
     return im.transpose(Image.FLIP_LEFT_RIGHT) if facing == "left" else im
 
 
+def _face3d(cid, expr, height, facing, extra=None):
+    """The 3D character, zoomed in on the face: same size and place as the drawn one. None if there is no picture."""
+    from . import render3d
+    base = next((c for c in ("laddu", "chintu", "pinky", "dadaji") if cid.startswith(c)), cid)
+    info = (extra or {}).get(cid)
+    try:
+        im = render3d.cutout(cid if info else base, expr, info) or (render3d.cutout(base, expr) if info else None)
+    except Exception as e:
+        print(f"  3D thumbnail face: {str(e)[:120]}")
+        im = None
+    if im is None:
+        return None
+    k = height * (1.34 if base in ("laddu", "chintu", "pinky", "dadaji") else 1.18) / im.height
+    im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
+    im = im.crop((0, 0, im.width, min(im.height, height)))
+    return im.transpose(Image.FLIP_LEFT_RIGHT) if facing == "left" else im
+
+
+def _prop3d(pid, box_w, box_h):
+    f = ROOT / "assets" / "props3d" / f"{pid}.webp"
+    if not f.exists():
+        return None
+    im = Image.open(f).convert("RGBA")
+    k = min(box_w / im.width, box_h / im.height)
+    return im.resize((int(im.width * k), int(im.height * k)), Image.LANCZOS)
+
+
 def _prop(svg, box_w, box_h):
     """Draw the object big: render, trim, scale to fit."""
     if not svg:
@@ -243,14 +273,16 @@ def make(story, out, vertical=None):
         text_box, text_at = (640, 330), (352, 190)
         prop_box, prop_at = (390, 330), (250, 530)
         fx, fh, fb, px, badge_at = 0.455, 300, 712, 8, (1190, 120)
+    new3d = story.get("date", "") >= CAST3D_FROM
+    draw = lambda *a: (_face3d(*a) if new3d else None) or _face(*a)
     img = _background(W, H, colors, (W * hx, H * (0.58 if vertical else 0.5)))
     if spec.get("friend"):
         fh = spec.get("friend_height", fh)
-        fr = _sticker(_face(spec["friend"], spec.get("friend_expr", "happy"), fh, "left" if vertical else "right", extra), px)
+        fr = _sticker(draw(spec["friend"], spec.get("friend_expr", "happy"), fh, "left" if vertical else "right", extra), px)
         _place(img, fr, W * spec.get("friend_x", fx), spec.get("friend_bottom", fb) - fh / 2)
-    face = _sticker(_face(hero, spec.get("expr", "shock"), hh, "right" if vertical else "left", extra), px)
+    face = _sticker(draw(hero, spec.get("expr", "shock"), hh, "right" if vertical else "left", extra), px)
     _place(img, face, W * hx, hb - hh / 2)
-    pr = _prop(prop_svg, *prop_box)
+    pr = (_prop3d(spec["prop3d"], *prop_box) if spec.get("prop3d") else None) or _prop(prop_svg, *prop_box)
     if pr:
         _place(img, _sticker(pr, px), *prop_at)
     if spec.get("badge"):

@@ -658,6 +658,15 @@ class IntroRenderer:
         self.cast = []
         for i, (cid, xx) in enumerate(zip(cast, xs)):
             h = int(400 * H / 1080 * float(characters[cid].get("size", 1.0)))
+            pic = None
+            if spec.get("cast3d"):
+                from . import render3d
+                base = next((c for c in ("laddu", "chintu", "pinky", "dadaji") if cid.startswith(c)), cid)
+                pic = render3d.cutout(base, "intro", characters[cid])
+            if pic:
+                h = int(h * (1.42 if h > 300 * H / 1080 else 1.5))
+                self.cast.append((pic.resize((int(pic.width * h / pic.height), h), Image.LANCZOS), xx * W / 1920, 2.0 + i * 0.22))
+                continue
             spr = rig.Sprite(characters[cid], h, "right" if xx < 960 else "left", "day", seed=i * 7)
             self.cast.append((spr, xx * W / 1920, 2.0 + i * 0.22))
         self.confetti = Particles("confetti", W, H, 5)
@@ -671,7 +680,15 @@ class IntroRenderer:
         fr = rot.crop((int(cx - W / 2), int(cy - H / 2), int(cx - W / 2) + W, int(cy - H / 2) + H))
         fr.alpha_composite(self.hill)
         for spr, x, t0 in self.cast:
-            if t >= t0:
+            if t >= t0 and isinstance(spr, Image.Image):  # 3D picture: pops in, then bounces happily
+                q = min(1.0, (t - t0) / 0.45)
+                k = max(.02, 1 + 2.7 * (q - 1) ** 3 + 1.7 * (q - 1) ** 2)
+                b = abs(math.sin(math.pi * 1.1 * (t - t0)))
+                sy = k * (1 + .035 * (b - .5) * (q >= 1))
+                im = spr.resize((max(1, int(spr.width * k * (2 - sy / k))), max(1, int(spr.height * sy))), Image.BILINEAR)
+                im = im.rotate(3 * math.sin(2.2 * (t - t0) + x), resample=Image.BICUBIC, center=(im.width / 2, im.height))
+                rig._paste(fr, im, int(x - im.width / 2), int(H * .965 - im.height - b * H * .03 * (q >= 1)))
+            elif t >= t0:
                 spr.draw(fr, t, x, H * 0.955, "bounce", 0, False, appear=min(1.0, (t - t0) / 0.45))
         base_y = H * 0.07
         for img, x, k in self.letters:
@@ -766,7 +783,7 @@ def build_timeline(story, cfg, characters, cache):
         segs.append({"kind": "scene", "scene": sc, "lines": sc["narration"], "lead": 0.5 if mini else 0.8,
                      "tail": 0.7 if mini else 1.1, "min": 3.0 if mini else 4.0,
                      "sfx": sc.get("sfx", [])})
-    outro_text = story.get("outro") or (f"The End! Remember, friends: {story['moral']} "
+    outro_text = story.get("outro") or (f"The End! Remember, friends: {story.get('moral', '')} "
                                          "Did you like this story? See you tomorrow for a brand-new one. Bye-bye!")
     end_sc = dict(story["scenes"][story.get("outro_scene", -1)])
     end_sc["particles"] = "confetti"
@@ -1181,10 +1198,10 @@ def render_episode(ep_dir: Path, workers: int | None = None, preview_only=False,
                 for pl in sc.get("characters", []):
                     if pl["id"] not in cast:
                         cast.append(pl["id"])
-            ov = {"intro": True, "channel": cfg["channel_name"], "title": story["title"], "cast": cast}
+            ov = {"intro": True, "channel": cfg["channel_name"], "title": _plain(story["title"].split("|")[0]), "cast": cast, "cast3d": use3d}
             cam = "push_in"
         elif seg["kind"] == "outro":
-            ov = {"title": "The End", "sub": story["moral"]}
+            ov = {"title": "The End", "sub": story.get("moral", "")}
             cam = "pull_out"
         elif "camera" not in seg["scene"]:
             cam = cams[k % len(cams)]
