@@ -1,0 +1,811 @@
+{
+ "date": "2026-12-18",
+ "format": "which-one",
+ "trend": "tiny science questions for kids (is snow clean?, tastes) turned into a 'which one?' sink-or-float experiment",
+ "title": "Doobega Ya Tairega? 🛶 Sink or Float Song | Hindi Rhymes for Kids",
+ "theme": "helping a rival",
+ "learning": "sink or float (डूबना और तैरना)",
+ "moral": "मदद करो, तो सब जीतते हैं।",
+ "cold_open": true,
+ "intro": "नमस्ते दोस्तों! लिटिल लैंटर्न स्टोरीज़ में स्वागत है! आज का गाना... डूबेगा या तैरेगा!",
+ "outro": "द एंड! याद रखना: मदद करो, तो सब जीतते हैं। फिर मिलेंगे... बाय-बाय!",
+ "description": "डूबेगा या तैरेगा? नाव मेले का गाना | बच्चों की हिंदी कविताएँ\nLaddu ki laddoo-naav gud-gud-gud doob gayi! Chaar baje Masti Nagar ka Naav Mela hai, aur Chintu ki patthar wali naav bhi... Kya Golu ka ek patta sab badal dega? Laddu, Chintu, Pinky, Dadaji aur Golu ke saath seekho kya doobta hai aur kya tairta hai (sink or float), ek mazedaar chant ke saath.",
+ "tags": [
+  "sink or float",
+  "doobna tairna",
+  "science for kids",
+  "hindi rhymes",
+  "kids songs",
+  "hindi kids story",
+  "toddler learning",
+  "paper boat",
+  "Laddu and Chintu",
+  "Golu",
+  "Masti Nagar",
+  "hindi cartoon",
+  "which one game"
+ ],
+ "music": "playful",
+ "narrator_gemini": {
+  "voice": "Leda",
+  "style": "a warm, cheerful Indian storyteller didi telling a story to small children in simple Hindi, lively, expressive, smiling"
+ },
+ "title_scene": 1,
+ "thumbnail_scene": 0,
+ "thumbnail_text": "डूबेगा या तैरेगा?",
+ "short_scene": 4,
+ "scenes": [
+  {
+   "time_of_day": "morning",
+   "camera": "push_in",
+   "ambience": "birds",
+   "particles": "sparkles",
+   "transition": "fade",
+   "background": "a sunny Indian village pond with stone ghat steps, pink lotus flowers, green lily pads and a big banyan tree on the bank",
+   "props": [
+    {
+     "id": "laddoo",
+     "x": 960,
+     "size": 110
+    }
+   ],
+   "characters": [
+    {
+     "id": "golu",
+     "x": 420,
+     "y": 955,
+     "height": 250,
+     "facing": "right",
+     "action": "hop"
+    },
+    {
+     "id": "laddu",
+     "x": 700,
+     "y": 955,
+     "height": 410,
+     "facing": "right",
+     "action": "point",
+     "acts": [
+      {
+       "at": "line:2",
+       "do": "shake"
+      }
+     ]
+    },
+    {
+     "id": "chintu",
+     "x": 1350,
+     "y": 955,
+     "height": 430,
+     "facing": "left",
+     "action": "idle",
+     "acts": [
+      {
+       "at": "line:3",
+       "do": "laugh"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:1",
+     "name": "splash"
+    },
+    {
+     "at": "line:2",
+     "name": "slide_down"
+    },
+    {
+     "at": "line:4",
+     "name": "bleat"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "laddu",
+     "emotion": "proud, showing off",
+     "text": "देखो! मेरी लड्डू-नाव! सबसे मीठी नाव!"
+    },
+    {
+     "emotion": "suspenseful, then giggling",
+     "text": "लड्डू ने नाव पानी में रखी... और... गुड़-गुड़-गुड़!"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "shocked, then dramatic despair",
+     "text": "मेरा लड्डू डूब गया! नहींईईई!"
+    },
+    {
+     "speaker": "chintu",
+     "emotion": "laughing, cheeky",
+     "text": "लड्डू भाई, लड्डू से नाव नहीं बनती!"
+    },
+    {
+     "speaker": "golu",
+     "emotion": "cheeky goat bleat",
+     "text": "में-में!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "morning",
+   "camera": "pan_right",
+   "ambience": "city",
+   "particles": "dust",
+   "transition": "circleopen",
+   "background": "a colourful Indian village square with a banyan tree, paper bunting flags, a chai stall and a small wooden notice board",
+   "characters": [
+    {
+     "id": "laddu",
+     "x": 480,
+     "y": 955,
+     "height": 410,
+     "facing": "right",
+     "action": "bounce"
+    },
+    {
+     "id": "chintu",
+     "x": 800,
+     "y": 955,
+     "height": 430,
+     "facing": "right",
+     "action": "idle"
+    },
+    {
+     "id": "dadaji",
+     "x": 1350,
+     "y": 955,
+     "height": 480,
+     "facing": "left",
+     "action": "wave",
+     "acts": [
+      {
+       "at": "line:3",
+       "do": "sleep"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "drumroll"
+    },
+    {
+     "at": "line:3",
+     "name": "snore"
+    },
+    {
+     "at": "line:4",
+     "name": "boing"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "dadaji",
+     "emotion": "booming, cheerful",
+     "text": "हो हो हो! चार बजे... नाव मेला!"
+    },
+    {
+     "speaker": "dadaji",
+     "emotion": "twinkling, explaining",
+     "text": "जिसकी नाव एक लड्डू को तालाब के पार ले जाए, वो जीतेगा!"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "excited, hungry",
+     "text": "और इनाम? जलेबी?"
+    },
+    {
+     "speaker": "dadaji",
+     "emotion": "sleepy, yawning",
+     "text": "हाँ... जलेबी... ख़र्र..."
+    },
+    {
+     "speaker": "dadaji",
+     "emotion": "startled, then wise",
+     "text": "मैं जाग रहा हूँ! और याद रखो, पानी में अंदर नहीं, किनारे से खेलना!"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "rhythmic sing-song chant, like a nursery rhyme",
+     "text": "छपाक-छपाक, पानी में!"
+    },
+    {
+     "speaker": "chintu",
+     "emotion": "rhythmic sing-song chant, like a nursery rhyme",
+     "text": "पत्थर डूबा, गुड़-गुड़-गुड़!"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "rhythmic sing-song chant, like a nursery rhyme",
+     "text": "पत्ता तैरा, हिल-मिल, हिल-मिल!"
+    },
+    {
+     "speaker": "chintu",
+     "emotion": "rhythmic sing-song chant, like a nursery rhyme",
+     "text": "डूबे या तैरे? बोलो जी!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "day",
+   "camera": "drift",
+   "ambience": "indoor",
+   "particles": "dust",
+   "transition": "smoothleft",
+   "background": "a cheerful village inventor's shed with a wooden workbench, colourful gears, tools on a yellow wall and a big open window",
+   "props": [
+    {
+     "id": "rock",
+     "x": 960,
+     "size": 150
+    }
+   ],
+   "characters": [
+    {
+     "id": "laddu",
+     "x": 560,
+     "y": 955,
+     "height": 410,
+     "facing": "right",
+     "action": "clap"
+    },
+    {
+     "id": "chintu",
+     "x": 1360,
+     "y": 955,
+     "height": 430,
+     "facing": "left",
+     "action": "jump",
+     "acts": [
+      {
+       "at": "line:2",
+       "do": "point"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "idea"
+    },
+    {
+     "at": "line:1",
+     "name": "bonk"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "chintu",
+     "emotion": "proud inventor, fast",
+     "text": "आइडिया! पत्थर की नाव! सबसे मज़बूत!"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "impressed, then worried",
+     "text": "वाह! पर... ये इतनी भारी क्यों है? उफ़!"
+    },
+    {
+     "speaker": "chintu",
+     "emotion": "curious, asking the viewer",
+     "text": "बच्चों, बताओ... पत्थर पानी में डूबेगा या तैरेगा?",
+     "pause": 2.5
+    }
+   ]
+  },
+  {
+   "time_of_day": "day",
+   "camera": "pan_left",
+   "ambience": "birds",
+   "particles": "none",
+   "transition": "wipeleft",
+   "background": "a sunny Indian village pond with stone ghat steps, pink lotus flowers, green lily pads and a big banyan tree on the bank",
+   "characters": [
+    {
+     "id": "chintu",
+     "x": 520,
+     "y": 955,
+     "height": 430,
+     "facing": "right",
+     "action": "give",
+     "acts": [
+      {
+       "at": "line:2",
+       "do": "wobble"
+      }
+     ]
+    },
+    {
+     "id": "laddu",
+     "x": 860,
+     "y": 955,
+     "height": 410,
+     "facing": "right",
+     "action": "idle"
+    },
+    {
+     "id": "pinky",
+     "x": 1750,
+     "to_x": 1380,
+     "y": 955,
+     "height": 420,
+     "facing": "left",
+     "action": "run",
+     "start": 4.0,
+     "then": "cheer"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:1",
+     "name": "splash"
+    },
+    {
+     "at": "line:2",
+     "name": "slide_down"
+    },
+    {
+     "at": "line:3",
+     "name": "whistle"
+    },
+    {
+     "at": "line:5",
+     "name": "tummy"
+    }
+   ],
+   "popups": [
+    {
+     "at": "line:1",
+     "text": "डूबा",
+     "sub": "Sink • पत्थर",
+     "shape": "circle",
+     "color": "#5A6B7A",
+     "sound": "ding"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "chintu",
+     "emotion": "excited, counting",
+     "text": "एक, दो, तीन... छोड़ो!"
+    },
+    {
+     "emotion": "giggling",
+     "text": "छपाक! गुड़-गुड़-गुड़... पत्थर डूब गया!"
+    },
+    {
+     "speaker": "chintu",
+     "emotion": "sheepish, glasses slipping",
+     "text": "डूबेगा! उफ़... मेरा प्लान थोड़ा डगमग था!"
+    },
+    {
+     "speaker": "pinky",
+     "emotion": "proud, teasing",
+     "text": "हा! मेरी लकड़ी की नाव तैरती है! पिंकी पे छोड़ दो!"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "panicking",
+     "text": "एक घंटा बचा... और हमारे पास नाव ही नहीं!"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "sad, then embarrassed",
+     "text": "और मेरा पेट भी... गुड़-गुड़-गुड़!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "day",
+   "camera": "push_in",
+   "ambience": "birds",
+   "particles": "leaves",
+   "transition": "fade",
+   "background": "a shady spot under a huge banyan tree in an Indian village with banana plants, a clay water bucket and soft dappled light",
+   "layers": {
+    "mid": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><path d=\"M1060 960 L1040 850 H1220 L1200 960Z\" fill=\"#C8693A\" stroke=\"#6B3A1E\" stroke-width=\"8\"/><ellipse cx=\"1130\" cy=\"850\" rx=\"90\" ry=\"18\" fill=\"#4FB3F0\" stroke=\"#6B3A1E\" stroke-width=\"8\"/><path d=\"M1090 846 Q1130 830 1170 846 Q1130 856 1090 846Z\" fill=\"#3FB23C\" stroke=\"#1B5E18\" stroke-width=\"5\"/></svg>"
+   },
+   "characters": [
+    {
+     "id": "laddu",
+     "x": 480,
+     "y": 955,
+     "height": 410,
+     "facing": "right",
+     "action": "sit"
+    },
+    {
+     "id": "chintu",
+     "x": 800,
+     "y": 955,
+     "height": 430,
+     "facing": "right",
+     "action": "idle",
+     "acts": [
+      {
+       "at": "line:4",
+       "do": "jump"
+      }
+     ]
+    },
+    {
+     "id": "golu",
+     "x": 1350,
+     "y": 955,
+     "height": 255,
+     "facing": "left",
+     "action": "eat"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:1",
+     "name": "bleat"
+    },
+    {
+     "at": "line:2",
+     "name": "splash"
+    },
+    {
+     "at": "line:4",
+     "name": "ding"
+    },
+    {
+     "at": "line:5",
+     "name": "idea"
+    }
+   ],
+   "popups": [
+    {
+     "at": "line:4",
+     "text": "तैरा",
+     "sub": "Float • पत्ता",
+     "shape": "heart",
+     "color": "#2FA83A",
+     "sound": "ding"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "laddu",
+     "emotion": "sad, sighing",
+     "text": "लड्डू डूबा, पत्थर डूबा... हम हार गए।"
+    },
+    {
+     "speaker": "golu",
+     "emotion": "munching, happy",
+     "text": "में... चप-चप-चप!"
+    },
+    {
+     "emotion": "curious, whispering",
+     "text": "अरे! गोलू के मुँह से केले का पत्ता गिरा... सीधा बाल्टी में!"
+    },
+    {
+     "speaker": "chintu",
+     "emotion": "curious, asking the viewer",
+     "text": "बच्चों, पत्ता डूबेगा या तैरेगा?",
+     "pause": 2.5
+    },
+    {
+     "speaker": "chintu",
+     "emotion": "shocked, then overjoyed",
+     "text": "तैरेगा! देखो, पत्ता तैर रहा है!"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "cheering",
+     "text": "पत्ता-नाव! गोलू, तू जीनियस है!"
+    },
+    {
+     "speaker": "golu",
+     "emotion": "proud goat bleat",
+     "text": "मेंऽऽ!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "day",
+   "camera": "pan_right",
+   "ambience": "waves",
+   "particles": "sparkles",
+   "transition": "smoothright",
+   "background": "a sunny Indian village pond with stone ghat steps, pink lotus flowers, green lily pads and a big banyan tree on the bank",
+   "layers": {
+    "mid": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><ellipse cx=\"960\" cy=\"905\" rx=\"150\" ry=\"20\" fill=\"#2F8FD8\" opacity=\".55\"/><path d=\"M830 880 Q960 940 1090 880 Q1060 900 960 905 Q860 900 830 880Z\" fill=\"#3FB23C\" stroke=\"#1B5E18\" stroke-width=\"7\"/><path d=\"M960 890 V770\" stroke=\"#7A4A28\" stroke-width=\"8\"/><path d=\"M962 775 L1030 840 L962 845Z\" fill=\"#FF8FC2\" stroke=\"#9E2F62\" stroke-width=\"6\"/><circle cx=\"930\" cy=\"880\" r=\"22\" fill=\"#F2A33A\" stroke=\"#8A5230\" stroke-width=\"5\"/></svg>"
+   },
+   "characters": [
+    {
+     "id": "laddu",
+     "x": 480,
+     "y": 955,
+     "height": 410,
+     "facing": "right",
+     "action": "cheer",
+     "acts": [
+      {
+       "at": "line:2",
+       "do": "give"
+      }
+     ]
+    },
+    {
+     "id": "chintu",
+     "x": 760,
+     "y": 955,
+     "height": 430,
+     "facing": "right",
+     "action": "clap"
+    },
+    {
+     "id": "pinky",
+     "x": 1400,
+     "y": 955,
+     "height": 420,
+     "facing": "left",
+     "action": "shake",
+     "acts": [
+      {
+       "at": "line:4",
+       "do": "dance"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "whistle"
+    },
+    {
+     "at": "line:1",
+     "name": "slide_down"
+    },
+    {
+     "at": "line:3",
+     "name": "zip"
+    },
+    {
+     "at": "line:6",
+     "name": "tada"
+    }
+   ],
+   "narration": [
+    {
+     "emotion": "excited, fast",
+     "text": "चार बजे! पत्ता-नाव और लकड़ी की नाव... रेस शुरू!"
+    },
+    {
+     "speaker": "pinky",
+     "emotion": "panicking",
+     "text": "अरे! मेरी नाव टेढ़ी! मेरा लड्डू गिरने वाला है!"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "kind, quick",
+     "text": "रुको पिंकी! ये लो, एक पत्ता तुम्हारे लिए!"
+    },
+    {
+     "emotion": "warm",
+     "text": "लड्डू ने पत्ता दिया... और दोनों ने नावें बाँध दीं!"
+    },
+    {
+     "speaker": "pinky",
+     "emotion": "surprised, grateful",
+     "text": "थैंक यू, लड्डू! पर अब तुम अकेले नहीं जीतोगे..."
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "happy, proud",
+     "text": "कोई बात नहीं! साथ में पार करेंगे!"
+    },
+    {
+     "speaker": "chintu",
+     "emotion": "cheering, jumping",
+     "text": "पार! दोनों लड्डू पार!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "sunset",
+   "camera": "still",
+   "ambience": "birds",
+   "particles": "none",
+   "transition": "dissolve",
+   "background": "an Indian village pond at sunset with stone ghat steps, pink lotus flowers, glowing lanterns and an orange-pink sky",
+   "props": [
+    {
+     "id": "apple",
+     "x": 960,
+     "size": 110
+    }
+   ],
+   "characters": [
+    {
+     "id": "laddu",
+     "x": 560,
+     "y": 955,
+     "height": 410,
+     "facing": "right",
+     "action": "idle"
+    },
+    {
+     "id": "dadaji",
+     "x": 1360,
+     "y": 955,
+     "height": 480,
+     "facing": "left",
+     "action": "point"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "chime"
+    }
+   ],
+   "popups": [
+    {
+     "at": "line:2",
+     "text": "तैरा",
+     "sub": "Float • सेब",
+     "shape": "circle",
+     "color": "#E8333E",
+     "sound": "ding"
+    },
+    {
+     "at": "line:4",
+     "text": "डूबा",
+     "sub": "Sink • सिक्का",
+     "shape": "circle",
+     "color": "#E0B32A",
+     "sound": "tada"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "dadaji",
+     "emotion": "playful quiz, twinkling",
+     "text": "चलो, याद करें! बच्चों, सेब डूबेगा या तैरेगा?",
+     "pause": 2.5
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "thinking hard",
+     "text": "हम्म..."
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "cheering",
+     "text": "तैरेगा! सेब तैरता है!"
+    },
+    {
+     "speaker": "dadaji",
+     "emotion": "curious",
+     "text": "और एक छोटा सिक्का?",
+     "pause": 2.5
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "laughing",
+     "text": "डूबेगा! गुड़-गुड़-गुड़!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "sunset",
+   "camera": "pull_out",
+   "ambience": "city",
+   "particles": "confetti",
+   "transition": "circleopen",
+   "background": "a colourful Indian village fair at dusk with lanterns, paper flags, a jalebi stall and a small giant wheel",
+   "props": [
+    {
+     "id": "jalebi",
+     "x": 960,
+     "size": 90
+    }
+   ],
+   "characters": [
+    {
+     "id": "dadaji",
+     "x": 560,
+     "y": 955,
+     "height": 480,
+     "facing": "right",
+     "action": "dance"
+    },
+    {
+     "id": "laddu",
+     "x": 1250,
+     "y": 955,
+     "height": 410,
+     "facing": "left",
+     "action": "dance",
+     "acts": [
+      {
+       "at": "line:6",
+       "do": "eat"
+      }
+     ]
+    },
+    {
+     "id": "golu",
+     "x": 1520,
+     "y": 955,
+     "height": 250,
+     "facing": "left",
+     "action": "eat"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "tada"
+    },
+    {
+     "at": "line:5",
+     "name": "bleat"
+    },
+    {
+     "at": "line:6",
+     "name": "giggle"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "dadaji",
+     "emotion": "booming, proud",
+     "text": "हो हो हो! दोनों टीमें जीतीं! सबको जलेबी!"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "rhythmic sing-song chant, like a nursery rhyme",
+     "text": "छपाक-छपाक, पानी में!"
+    },
+    {
+     "speaker": "dadaji",
+     "emotion": "rhythmic sing-song chant, like a nursery rhyme",
+     "text": "पत्थर डूबा, गुड़-गुड़-गुड़!"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "rhythmic sing-song chant, like a nursery rhyme",
+     "text": "पत्ता तैरा, हिल-मिल, हिल-मिल!"
+    },
+    {
+     "speaker": "dadaji",
+     "emotion": "rhythmic sing-song chant, like a nursery rhyme",
+     "text": "डूबे या तैरे? बोलो जी!"
+    },
+    {
+     "speaker": "golu",
+     "emotion": "cheeky, munching",
+     "text": "में! चप-चप!"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "shocked, then belly laughing",
+     "text": "अरे! गोलू ने पत्ता-नाव खा ली! और मैंने... इनाम वाला लड्डू! ही ही!"
+    }
+   ]
+  }
+ ],
+ "thumbnail": {
+  "lines": [
+   "डूबेगा या",
+   "तैरेगा?"
+  ],
+  "hero": "laddu",
+  "expr": "shock",
+  "friend": "golu",
+  "friend_expr": "curious",
+  "prop": "<g><ellipse cx=\"1100\" cy=\"900\" rx=\"190\" ry=\"40\" fill=\"#3FA9F5\" stroke=\"#0B4F8A\" stroke-width=\"9\"/><ellipse cx=\"1100\" cy=\"892\" rx=\"120\" ry=\"18\" fill=\"#9BDCFF\"/><path d=\"M1010 890 A90 90 0 0 1 1190 890Z\" fill=\"#F2A33A\" stroke=\"#7A3E12\" stroke-width=\"9\"/><circle cx=\"1060\" cy=\"850\" r=\"10\" fill=\"#FFE29A\"/><circle cx=\"1110\" cy=\"830\" r=\"9\" fill=\"#FFE29A\"/><circle cx=\"1140\" cy=\"860\" r=\"8\" fill=\"#FFE29A\"/><circle cx=\"1215\" cy=\"830\" r=\"16\" fill=\"#DDF4FF\" stroke=\"#0B4F8A\" stroke-width=\"5\"/><circle cx=\"1240\" cy=\"780\" r=\"11\" fill=\"#DDF4FF\" stroke=\"#0B4F8A\" stroke-width=\"5\"/><circle cx=\"1225\" cy=\"740\" r=\"7\" fill=\"#DDF4FF\" stroke=\"#0B4F8A\" stroke-width=\"4\"/></g>",
+  "colors": [
+   "#BDF0FF",
+   "#0E6FD8"
+  ]
+ }
+}
