@@ -1,6 +1,6 @@
 """Write today's 3 Hindi Shorts with the Claude API (needs the ANTHROPIC_API_KEY secret).
 
-Creates minis/<date>-1 (toddler learning), -2 (funny gag), -3 (moral mini story), each a story.json that
+Creates minis/<date>-1 (twist adventure), -2 (funny twist gag), -3 (heart twist), each a story.json that
 kidsvideo.run renders and uploads. Skips any that already exist.
 
     python tools/write_shorts.py            # today (India date)
@@ -21,10 +21,14 @@ import yaml  # noqa: E402
 from kidsvideo import ROOT  # noqa: E402
 from kidsvideo.check import validate  # noqa: E402
 
-KINDS = {1: "toddler learning (ages 2-5): guess who / animal sounds, colours, shapes, counting, big-small, "
-            "healthy vs junk food or a good habit - ask the viewer a question, pause, then reveal the answer with a popup",
-         2: "funny gag (ages 5-10): one clear joke - setup, surprise, big laugh - usually Golu the goat or Laddu",
-         3: "moral mini story (ages 5-10): small courage, sharing, honesty or kindness, ending with a warm heart line"}
+KINDS = {1: "twist adventure (all ages, short_type 'twist'): a mission, mystery object, treasure or plan, then a surprise "
+            "twist ending that flips everything (e.g. the treasure box holds Dadaji's old 2/100 maths report card) - "
+            "follow 'Twist Shorts' in the rules",
+         2: "funny twist gag (all ages, short_type 'twist'): one funny situation whose last line turns it upside down "
+            "(role reversal, irony, a plan that worked too well) - follow 'Twist Shorts' in the rules",
+         3: "heart twist (all ages, short_type 'twist'): it looks like one thing, the ending reveals a sweet or kind "
+            "truth, finishing on a warm line - follow 'Twist Shorts' in the rules"}
+EXAMPLE_FILE = "minis/2026-12-19-1/story.json"  # the model twist Short (falls back to EXAMPLE below)
 
 EXAMPLE = {
     "date": "2026-12-14-1", "format": "short", "short_type": "guess-who",
@@ -124,13 +128,18 @@ def main():
                     "eyes in the dark, a strange sound at night), a little suspense, then a silly or sweet reveal "
                     "(Golu under a bedsheet, Mirchi copying a sound, a lost kitten) - suspense, never horror; follow "
                     "'Spooky-funny' in the rules")
-    system = ("You write original, kind, very funny Hindi YouTube Shorts for small children for the channel "
+    try:
+        example = json.loads((ROOT / EXAMPLE_FILE).read_text())
+    except Exception:
+        example = EXAMPLE
+    system = ("You write original, kind, very funny Hindi YouTube Shorts with surprise twist endings for the whole "
+              "family (kids, parents and grandparents) for the channel "
               f"{cfg_all['channel_name']}, starring our own cast in the village Masti Nagar. You follow the rules "
               "exactly and answer with JSON only.\n\n" + _context(date))
     ask = (f"Write {len(todo)} Shorts for {date}: "
            + "; ".join(f"minis/{date}-{k} = {kinds[k]}" for k in todo)
            + ". Each one is a complete story.json like this example (same keys; set date to "
-           f"'{date}-N'):\n```json\n{json.dumps(EXAMPLE, ensure_ascii=False)}\n```\n"
+           f"'{date}-N'):\n```json\n{json.dumps(example, ensure_ascii=False)}\n```\n"
            "Rules: Hindi Devanagari in every narration text, cta and thumbnail_text; Roman-Hindi title with 1-2 emoji "
            "ending in #shorts; 2-4 scenes; 25-80 words in total; characters end between x 690 and 1230 (they may walk or run in from outside); every scene "
            "has an English 'background' (place only, no people or animals); only cast ids that exist; actions from: "
