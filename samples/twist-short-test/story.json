@@ -1,0 +1,278 @@
+{
+ "date": "2026-12-18-twist",
+ "format": "short",
+ "short_type": "twist",
+ "title": "Dadaji Ka Khazana! 🗺️😂 Andar Kya Nikla? | Funny Hindi Cartoon #shorts",
+ "thumbnail_text": "खज़ाने में क्या निकला?",
+ "description": "Laddu aur Chintu ko mila Dadaji ka purana khazane ka naksha! Aadhi raat, bargad ka ped, ek band dibba... par andar jo nikla, usne sabko hila diya!",
+ "moral": "",
+ "tags": [
+  "funny cartoon",
+  "twist ending",
+  "treasure hunt",
+  "hindi comedy",
+  "family comedy",
+  "hindi cartoon",
+  "dadaji"
+ ],
+ "hashtags": [
+  "#FunnyCartoon",
+  "#TwistEnding"
+ ],
+ "music": "adventurous",
+ "cta": "अगला ट्विस्ट कल! सब्सक्राइब करो!",
+ "narrator_gemini": {
+  "voice": "Leda",
+  "style": "a warm, playful Indian storyteller with perfect comic timing, telling a funny story to the whole family"
+ },
+ "trend": "funny adventure Short with a surprise twist ending for the whole family",
+ "scenes": [
+  {
+   "time_of_day": "day",
+   "camera": "push_in",
+   "ambience": "birds",
+   "particles": "dust",
+   "transition": "fade",
+   "background": "a sunny Indian village courtyard with a mango tree, a blue painted house, an old wooden trunk and flower pots",
+   "characters": [
+    {
+     "id": "laddu",
+     "x": 450,
+     "to_x": 820,
+     "y": 955,
+     "height": 430,
+     "facing": "right",
+     "action": "run",
+     "then": "point"
+    },
+    {
+     "id": "chintu",
+     "x": 1100,
+     "y": 955,
+     "height": 440,
+     "facing": "left",
+     "action": "idle",
+     "acts": [
+      {
+       "at": "line:1",
+       "do": "jump"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "whoosh"
+    },
+    {
+     "at": "line:1",
+     "name": "idea"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "laddu",
+     "emotion": "shocked, whispering loudly",
+     "text": "चिंटू! दादाजी के संदूक में... खज़ाने का नक्शा!"
+    },
+    {
+     "speaker": "chintu",
+     "emotion": "excited, sneaky",
+     "text": "आइडिया! आज रात... खुदाई!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "night",
+   "camera": "drift",
+   "ambience": "night",
+   "particles": "fireflies",
+   "transition": "fadeblack",
+   "background": "an Indian village field at night under a huge banyan tree with a big moon, stars, a deep blue and purple sky and glowing fireflies",
+   "props": [
+    {
+     "id": "box",
+     "x": 960,
+     "size": 150
+    }
+   ],
+   "characters": [
+    {
+     "id": "chintu",
+     "x": 800,
+     "y": 955,
+     "height": 440,
+     "facing": "right",
+     "action": "point"
+    },
+    {
+     "id": "laddu",
+     "x": 1120,
+     "y": 955,
+     "height": 430,
+     "facing": "left",
+     "action": "shake"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "knock"
+    },
+    {
+     "at": "line:1",
+     "name": "drumroll"
+    }
+   ],
+   "narration": [
+    {
+     "emotion": "suspenseful whisper",
+     "text": "आधी रात... बरगद के नीचे... ठक! एक बंद डिब्बा!"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "nervous, then dreamy",
+     "text": "सोना होगा... या जलेबी!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "night",
+   "camera": "push_in",
+   "ambience": "night",
+   "particles": "sparkles",
+   "transition": "circleopen",
+   "background": "an Indian village field at night under a huge banyan tree with a big moon, stars, a deep blue and purple sky and glowing fireflies",
+   "props": [
+    {
+     "id": "book",
+     "x": 960,
+     "size": 110
+    }
+   ],
+   "characters": [
+    {
+     "id": "laddu",
+     "x": 800,
+     "y": 955,
+     "height": 430,
+     "facing": "right",
+     "action": "idle",
+     "acts": [
+      {
+       "at": "line:1",
+       "do": "laugh"
+      }
+     ]
+    },
+    {
+     "id": "chintu",
+     "x": 1120,
+     "y": 955,
+     "height": 440,
+     "facing": "left",
+     "action": "shake"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "tada"
+    },
+    {
+     "at": "line:1",
+     "name": "giggle"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "laddu",
+     "emotion": "shocked",
+     "text": "ये तो... दादाजी की पुरानी मार्कशीट!"
+    },
+    {
+     "speaker": "chintu",
+     "emotion": "shocked, then giggling",
+     "text": "गणित में... सौ में से दो?!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "night",
+   "camera": "pull_out",
+   "ambience": "night",
+   "particles": "fireflies",
+   "transition": "smoothleft",
+   "background": "an Indian village field at night under a huge banyan tree with a big moon, stars, a deep blue and purple sky and glowing fireflies",
+   "props": [
+    {
+     "id": "lantern",
+     "x": 1220,
+     "size": 120
+    }
+   ],
+   "characters": [
+    {
+     "id": "laddu",
+     "x": 800,
+     "y": 955,
+     "height": 430,
+     "facing": "right",
+     "action": "shake"
+    },
+    {
+     "id": "dadaji",
+     "x": 1450,
+     "to_x": 1100,
+     "y": 955,
+     "height": 470,
+     "facing": "left",
+     "action": "walk",
+     "then": "laugh"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "steps"
+    },
+    {
+     "at": "line:2",
+     "name": "boing"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "dadaji",
+     "emotion": "cheeky, embarrassed laugh",
+     "text": "हो हो हो... इसीलिए तो गाड़ा था!"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "amazed, teasing",
+     "text": "दादाजी, आप भी?!"
+    },
+    {
+     "speaker": "dadaji",
+     "emotion": "sly, then booming",
+     "text": "हाँ! और कल तुम्हारा गणित का टेस्ट है... जाओ, पढ़ो!"
+    }
+   ]
+  }
+ ],
+ "thumbnail": {
+  "lines": [
+   "खज़ाने में",
+   "क्या निकला?!"
+  ],
+  "hero": "laddu",
+  "expr": "shock",
+  "prop3d": "box",
+  "colors": [
+   "#FFE680",
+   "#7A2FD0"
+  ],
+  "badge": "?"
+ }
+}
