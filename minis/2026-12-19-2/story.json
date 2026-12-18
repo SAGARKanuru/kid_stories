@@ -1,0 +1,266 @@
+{
+ "date": "2026-12-19-2",
+ "format": "short",
+ "short_type": "spooky-funny",
+ "title": "Jhaadi Mein Bhoot?! 👻😂 Kisne Kisko Daraya? | Funny Hindi Cartoon #shorts",
+ "thumbnail_text": "झाड़ी में कौन है?",
+ "description": "Chintu aur Laddu ne plan banaya: raat ko jhaadi ke peeche chhupkar Pinky ko daraayenge! Par jhaadi se aayi ek aur awaaz... ऊऊऊ! Aakhir kisne kisko daraya?",
+ "moral": "",
+ "tags": [
+  "funny cartoon",
+  "twist ending",
+  "spooky funny",
+  "hindi comedy",
+  "bhoot cartoon",
+  "hindi cartoon",
+  "family comedy"
+ ],
+ "hashtags": [
+  "#FunnyCartoon",
+  "#TwistEnding"
+ ],
+ "music": "playful",
+ "cta": "अगला ट्विस्ट कल! सब्सक्राइब करो!",
+ "narrator_gemini": {
+  "voice": "Leda",
+  "style": "a warm, playful Indian storyteller with perfect comic timing, telling a funny story to the whole family"
+ },
+ "trend": "spooky-then-funny 'what happened?!' Short with a role-reversal twist ending for the whole family",
+ "scenes": [
+  {
+   "time_of_day": "sunset",
+   "camera": "push_in",
+   "ambience": "birds",
+   "particles": "dust",
+   "transition": "fade",
+   "background": "an Indian village courtyard at dusk with a mango tree, a blue painted house, glowing lanterns and an orange and pink sky",
+   "characters": [
+    {
+     "id": "chintu",
+     "x": 450,
+     "y": 955,
+     "height": 440,
+     "facing": "right",
+     "action": "run",
+     "to_x": 820,
+     "then": "jump"
+    },
+    {
+     "id": "laddu",
+     "x": 1100,
+     "y": 955,
+     "height": 430,
+     "facing": "left",
+     "action": "idle"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "idea"
+    },
+    {
+     "at": "line:1",
+     "name": "whoosh"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "chintu",
+     "emotion": "cheeky, sneaky whisper",
+     "text": "आइडिया! आज रात झाड़ी के पीछे छुपकर पिंकी को डराएँगे!"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "curious, then worried",
+     "text": "पर पिंकी भी बोली थी... आज रात मज़ा आएगा!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "night",
+   "camera": "drift",
+   "ambience": "night",
+   "particles": "fireflies",
+   "transition": "fadeblack",
+   "background": "an Indian village garden at night with a big round bush, a banyan tree, a big moon, stars, a deep blue and purple sky and warm lanterns far away",
+   "props": [
+    {
+     "id": "bush",
+     "x": 1180,
+     "size": 230
+    }
+   ],
+   "characters": [
+    {
+     "id": "chintu",
+     "x": 450,
+     "y": 955,
+     "height": 440,
+     "facing": "right",
+     "action": "walk",
+     "to_x": 780
+    },
+    {
+     "id": "laddu",
+     "x": 450,
+     "y": 955,
+     "height": 430,
+     "facing": "right",
+     "action": "walk",
+     "to_x": 960,
+     "start": 0.3
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "steps"
+    },
+    {
+     "at": "line:1",
+     "name": "knock"
+    }
+   ],
+   "narration": [
+    {
+     "emotion": "suspenseful whisper",
+     "text": "आधी रात... दबे पाँव... दोनों तैयार!"
+    },
+    {
+     "speaker": "chintu",
+     "emotion": "cheeky, spooky voice",
+     "text": "ऊऊऊ... मैं भूत हूँ!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "night",
+   "camera": "push_in",
+   "ambience": "night",
+   "particles": "fireflies",
+   "transition": "fade",
+   "background": "an Indian village garden at night with a big round bush, a banyan tree, a big moon, stars, a deep blue and purple sky and warm lanterns far away",
+   "props": [
+    {
+     "id": "bush",
+     "x": 1180,
+     "size": 230
+    }
+   ],
+   "characters": [
+    {
+     "id": "chintu",
+     "x": 780,
+     "y": 955,
+     "height": 440,
+     "facing": "right",
+     "action": "shake"
+    },
+    {
+     "id": "laddu",
+     "x": 960,
+     "y": 955,
+     "height": 430,
+     "facing": "right",
+     "action": "shake"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "drumroll"
+    },
+    {
+     "at": "line:1",
+     "name": "boing"
+    }
+   ],
+   "narration": [
+    {
+     "emotion": "spooky, then surprised",
+     "text": "तभी झाड़ी से... ऊऊऊऊऊ!"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "scared, tiny voice",
+     "text": "च-चिंटू... झाड़ी में असली भूत!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "night",
+   "camera": "pull_out",
+   "ambience": "night",
+   "particles": "sparkles",
+   "transition": "circleopen",
+   "background": "an Indian village garden at night with a big round bush, a banyan tree, a big moon, stars, a deep blue and purple sky and warm lanterns far away",
+   "characters": [
+    {
+     "id": "chintu",
+     "x": 820,
+     "y": 955,
+     "height": 440,
+     "facing": "right",
+     "action": "idle",
+     "acts": [
+      {
+       "at": "line:1",
+       "do": "laugh"
+      }
+     ]
+    },
+    {
+     "id": "pinky",
+     "x": 1100,
+     "y": 955,
+     "height": 410,
+     "facing": "left",
+     "action": "laugh",
+     "enter": "pop",
+     "start": 0.1
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "tada"
+    },
+    {
+     "at": "line:2",
+     "name": "giggle"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "pinky",
+     "emotion": "laughing, cheeky",
+     "text": "हा हा! मैं तो तुम्हें डराने आई थी!"
+    },
+    {
+     "speaker": "chintu",
+     "emotion": "shocked, then giggling",
+     "text": "और हम तुम्हें!"
+    },
+    {
+     "emotion": "playful, booming",
+     "text": "डराने वाले... खुद डर गए!"
+    }
+   ]
+  }
+ ],
+ "thumbnail": {
+  "lines": [
+   "झाड़ी में",
+   "कौन है?!"
+  ],
+  "hero": "chintu",
+  "expr": "shock",
+  "prop3d": "bush",
+  "colors": [
+   "#CFC2FF",
+   "#2A1A7A"
+  ],
+  "badge": "?"
+ }
+}

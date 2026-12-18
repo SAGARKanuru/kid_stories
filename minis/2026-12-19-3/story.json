@@ -1,0 +1,274 @@
+{
+ "date": "2026-12-19-3",
+ "format": "short",
+ "short_type": "twist",
+ "title": "Pinky Ka Raaz! 🤫❤️ Bhoose Ke Peeche Kya? | Funny Hindi Cartoon #shorts",
+ "thumbnail_text": "पिंकी क्या छुपा रही है?",
+ "description": "Laddu ki cycle toot gayi... aur usi din se Pinky roz shaam gayab! Bhoose ke dher ke peeche wo kya chhupa rahi hai? Akhir mein jo nikla, dil khush ho jayega!",
+ "moral": "",
+ "tags": [
+  "funny cartoon",
+  "twist ending",
+  "friendship story",
+  "hindi cartoon",
+  "family comedy",
+  "heart touching",
+  "pinky"
+ ],
+ "hashtags": [
+  "#FunnyCartoon",
+  "#TwistEnding"
+ ],
+ "music": "adventurous",
+ "cta": "अगला ट्विस्ट कल! सब्सक्राइब करो!",
+ "narrator_gemini": {
+  "voice": "Leda",
+  "style": "a warm, playful Indian storyteller with perfect comic timing, telling a funny story to the whole family"
+ },
+ "trend": "village-life secret-mission Short with a sweet surprise twist for the whole family",
+ "scenes": [
+  {
+   "time_of_day": "day",
+   "camera": "push_in",
+   "ambience": "birds",
+   "particles": "dust",
+   "transition": "fade",
+   "background": "a sunny Indian village courtyard with a neem tree, a yellow painted house and flower pots",
+   "characters": [
+    {
+     "id": "laddu",
+     "x": 820,
+     "y": 955,
+     "height": 430,
+     "facing": "right",
+     "action": "idle",
+     "mood": "sad"
+    },
+    {
+     "id": "pinky",
+     "x": 1100,
+     "y": 955,
+     "height": 410,
+     "facing": "left",
+     "action": "idle",
+     "acts": [
+      {
+       "at": "line:1",
+       "do": "point"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "boing"
+    },
+    {
+     "at": "line:1",
+     "name": "idea"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "laddu",
+     "emotion": "sad, tiny voice",
+     "text": "मेरी साइकिल टूट गई... अब रेस कैसे जीतूँगा?"
+    },
+    {
+     "speaker": "pinky",
+     "emotion": "thoughtful, then proud",
+     "text": "हम्म... पिंकी पर छोड़ दो!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "sunset",
+   "camera": "drift",
+   "ambience": "birds",
+   "particles": "dust",
+   "transition": "fadeblack",
+   "background": "an Indian village farm at golden sunset with a big haystack, a wooden fence, a guava tree and an orange sky",
+   "characters": [
+    {
+     "id": "chintu",
+     "x": 450,
+     "y": 955,
+     "height": 440,
+     "facing": "right",
+     "action": "walk",
+     "to_x": 820,
+     "then": "point"
+    },
+    {
+     "id": "laddu",
+     "x": 450,
+     "y": 955,
+     "height": 430,
+     "facing": "right",
+     "action": "walk",
+     "to_x": 1080,
+     "start": 0.3
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "steps"
+    },
+    {
+     "at": "line:1",
+     "name": "knock"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "chintu",
+     "emotion": "curious, suspicious whisper",
+     "text": "पिंकी रोज़ भूसे के पीछे गायब! क्या छुपा रही है?"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "worried, then dreamy",
+     "text": "ज़रूर अकेले-अकेले जलेबी खा रही है!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "sunset",
+   "camera": "push_in",
+   "ambience": "birds",
+   "particles": "sparkles",
+   "transition": "circleopen",
+   "background": "an Indian village farm at golden sunset with a big haystack, a wooden fence, a guava tree and an orange sky",
+   "props": [
+    {
+     "id": "bicycle",
+     "x": 960,
+     "size": 200
+    }
+   ],
+   "characters": [
+    {
+     "id": "pinky",
+     "x": 780,
+     "y": 955,
+     "height": 410,
+     "facing": "right",
+     "action": "cheer",
+     "enter": "pop",
+     "start": 0.1
+    },
+    {
+     "id": "laddu",
+     "x": 1140,
+     "y": 955,
+     "height": 430,
+     "facing": "left",
+     "action": "idle",
+     "acts": [
+      {
+       "at": "line:1",
+       "do": "jump"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "tada"
+    },
+    {
+     "at": "line:1",
+     "name": "twinkle"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "pinky",
+     "emotion": "proud, cheering",
+     "text": "सरप्राइज़! तुम्हारी साइकिल... एकदम नई!"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "shocked, then loving",
+     "text": "पिंकी... तुम रोज़ इसे ठीक कर रही थीं?!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "sunset",
+   "camera": "pull_out",
+   "ambience": "birds",
+   "particles": "sparkles",
+   "transition": "smoothleft",
+   "background": "an Indian village farm at golden sunset with a big haystack, a wooden fence, a guava tree and an orange sky",
+   "props": [
+    {
+     "id": "bicycle",
+     "x": 960,
+     "size": 200
+    }
+   ],
+   "characters": [
+    {
+     "id": "pinky",
+     "x": 780,
+     "y": 955,
+     "height": 410,
+     "facing": "right",
+     "action": "laugh"
+    },
+    {
+     "id": "laddu",
+     "x": 1140,
+     "y": 955,
+     "height": 430,
+     "facing": "left",
+     "action": "hop"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "giggle"
+    },
+    {
+     "at": "line:2",
+     "name": "chime"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "pinky",
+     "emotion": "cheeky, laughing",
+     "text": "हाँ! पर रेस तो फिर भी मैं ही जीतूँगी!"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "happy, warm",
+     "text": "जीत तो मैं गया... ऐसी दोस्त पाकर!"
+    },
+    {
+     "emotion": "warm, gentle",
+     "text": "सच्चे दोस्त चुपचाप मुस्कान जोड़ देते हैं।"
+    }
+   ]
+  }
+ ],
+ "thumbnail": {
+  "lines": [
+   "पिंकी क्या",
+   "छुपा रही है?"
+  ],
+  "hero": "laddu",
+  "expr": "curious",
+  "prop": "<g><path d=\"M750 955 L752 955 L756 895 L756 875 L762 830 L767 816 L766 776 L772 766 L790 730 L792 723 L802 690 L822 686 L828 656 L846 655 L855 629 L871 631 L880 608 L902 614 L920 594 L932 604 L951 587 L967 600 L976 587 L1001 604 L1015 594 L1028 614 L1040 608 L1065 631 L1074 629 L1091 655 L1106 656 L1116 686 L1130 690 L1134 723 L1148 730 L1151 766 L1164 776 L1169 816 L1164 830 L1168 875 L1171 895 L1181 955 L1180 955 Z\" fill=\"#F4C64F\" stroke=\"#6E4210\" stroke-width=\"10\" stroke-linejoin=\"round\"/><path d=\"M905 640 Q1005 760 1155 945 L1180 955 L985 955 Q995 800 905 640Z\" fill=\"#D99A2B\" opacity=\".45\"/><path d=\"M943 832 l-10 -41\" stroke=\"#FFE08A\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M990 807 l-4 -36\" stroke=\"#FFE08A\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M1027 915 l23 -50\" stroke=\"#C98A22\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M1031 852 l-9 -43\" stroke=\"#C98A22\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M988 856 l-17 -48\" stroke=\"#C98A22\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M886 694 l-1 -46\" stroke=\"#FFE08A\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M825 880 l-4 -34\" stroke=\"#FFE08A\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M940 774 l-20 -40\" stroke=\"#B57B1C\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M923 821 l3 -53\" stroke=\"#FFE08A\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M967 935 l-7 -31\" stroke=\"#C98A22\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M977 921 l20 -31\" stroke=\"#FFE08A\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M1090 746 l27 -45\" stroke=\"#FFE08A\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M923 899 l-7 -51\" stroke=\"#C98A22\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M985 831 l22 -37\" stroke=\"#FFE08A\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M1011 857 l20 -35\" stroke=\"#FFE08A\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M972 811 l-22 -34\" stroke=\"#C98A22\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M902 764 l4 -33\" stroke=\"#C98A22\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M1008 788 l8 -38\" stroke=\"#C98A22\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M890 795 l6 -54\" stroke=\"#B57B1C\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M950 823 l-8 -38\" stroke=\"#FFE08A\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M1053 892 l-14 -48\" stroke=\"#B57B1C\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M989 862 l-8 -35\" stroke=\"#FFE08A\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M876 712 l-4 -47\" stroke=\"#B57B1C\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M999 921 l7 -35\" stroke=\"#B57B1C\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M822 864 l-15 -42\" stroke=\"#FFE08A\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M872 693 l1 -35\" stroke=\"#C98A22\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M857 737 l17 -43\" stroke=\"#C98A22\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M912 696 l-12 -48\" stroke=\"#FFE08A\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M953 834 l-11 -43\" stroke=\"#B57B1C\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M797 919 l24 -49\" stroke=\"#FFE08A\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M985 931 l8 -30\" stroke=\"#FFE08A\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M1079 842 l1 -37\" stroke=\"#FFE08A\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M1097 897 l23 -49\" stroke=\"#B57B1C\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M1102 851 l26 -46\" stroke=\"#FFE08A\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M991 664 l10 -33\" stroke=\"#FFE08A\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M978 675 l16 -29\" stroke=\"#B57B1C\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M881 897 l-1 -50\" stroke=\"#FFE08A\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M870 694 l15 -29\" stroke=\"#B57B1C\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M1064 913 l18 -47\" stroke=\"#B57B1C\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M961 817 l-6 -49\" stroke=\"#B57B1C\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M886 805 l-4 -42\" stroke=\"#B57B1C\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M1086 873 l-16 -27\" stroke=\"#FFE08A\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M1126 895 l-20 -37\" stroke=\"#FFE08A\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M926 767 l-9 -36\" stroke=\"#FFE08A\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M941 695 l-27 -40\" stroke=\"#B57B1C\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M988 672 l-2 -46\" stroke=\"#C98A22\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M924 880 l6 -40\" stroke=\"#FFE08A\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M1008 869 l-12 -52\" stroke=\"#FFE08A\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M952 727 l2 -47\" stroke=\"#B57B1C\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M1068 722 l-13 -28\" stroke=\"#FFE08A\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M922 907 l13 -34\" stroke=\"#FFE08A\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M1030 918 l14 -49\" stroke=\"#C98A22\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M1064 844 l12 -42\" stroke=\"#B57B1C\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M765 955 l12 -52\" stroke=\"#E5A833\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M815 955 l-25 -45\" stroke=\"#E5A833\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M865 955 l-16 -37\" stroke=\"#E5A833\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M915 955 l24 -42\" stroke=\"#E5A833\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M965 955 l-23 -46\" stroke=\"#E5A833\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M1015 955 l-20 -48\" stroke=\"#E5A833\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M1065 955 l-19 -51\" stroke=\"#E5A833\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M1115 955 l-1 -35\" stroke=\"#E5A833\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M1165 955 l-24 -40\" stroke=\"#E5A833\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M1085 695 q-45 -40 -55 5 q30 30 55 -5Z M1085 695 q45 -40 55 5 q-30 30 -55 -5Z\" fill=\"#E8253A\" stroke=\"#5A0F18\" stroke-width=\"6\"/><circle cx=\"1085\" cy=\"695\" r=\"12\" fill=\"#FF5468\" stroke=\"#5A0F18\" stroke-width=\"5\"/></g>",
+  "colors": [
+   "#FFF0A8",
+   "#E0457B"
+  ],
+  "badge": "?"
+ }
+}
