@@ -1,0 +1,224 @@
+{
+ "date": "2026-12-20-3",
+ "format": "short",
+ "short_type": "twist",
+ "title": "Dadaji Roz Kahan Jaate Hain? 🏮❤️ Laddu Ka Jasoosi Mission | Hindi Cartoon #shorts",
+ "thumbnail_text": "दादाजी कहाँ जाते हैं?",
+ "description": "Har shaam Dadaji lalten lekar chupke se gayab! Laddu aur Chintu ko laga ki woh halwai ki dukaan jaate hain... par sach jaankar aankhein bhar aayi!",
+ "moral": "",
+ "tags": [
+  "heart touching",
+  "twist ending",
+  "dadaji",
+  "hindi cartoon",
+  "family story",
+  "emotional story",
+  "laddu"
+ ],
+ "hashtags": [
+  "#HindiCartoon",
+  "#TwistEnding"
+ ],
+ "music": "playful",
+ "cta": "कल फिर मिलेंगे! सब्सक्राइब करो!",
+ "narrator_gemini": {
+  "voice": "Leda",
+  "style": "a warm, playful Indian storyteller with perfect comic timing, telling a funny story to the whole family"
+ },
+ "trend": "heart-touching faceless story Short (hook, mystery, sweet reveal) for the whole family",
+ "scenes": [
+  {
+   "time_of_day": "sunset",
+   "camera": "push_in",
+   "ambience": "birds",
+   "particles": "dust",
+   "transition": "fade",
+   "background": "an Indian village lane at sunset with mud houses, glowing lanterns and a pink orange sky",
+   "props": [
+    {
+     "id": "lantern",
+     "x": 960,
+     "size": 110
+    }
+   ],
+   "characters": [
+    {
+     "id": "laddu",
+     "x": 820,
+     "y": 955,
+     "height": 430,
+     "facing": "right",
+     "action": "point"
+    },
+    {
+     "id": "chintu",
+     "x": 1450,
+     "to_x": 1100,
+     "y": 955,
+     "height": 440,
+     "facing": "left",
+     "action": "run",
+     "then": "jump"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "whoosh"
+    },
+    {
+     "at": "line:1",
+     "name": "idea"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "laddu",
+     "emotion": "curious, whispering",
+     "text": "दादाजी रोज़ शाम... लालटेन लेकर कहाँ जाते हैं?"
+    },
+    {
+     "speaker": "chintu",
+     "emotion": "cheeky, excited",
+     "text": "ज़रूर हलवाई की दुकान! चलो, पीछा करें!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "indoor",
+   "camera": "drift",
+   "ambience": "indoor",
+   "particles": "dust",
+   "transition": "smoothleft",
+   "background": "an empty Indian village classroom in the evening with a blackboard, wooden benches and a warm lantern glow",
+   "props": [
+    {
+     "id": "book",
+     "x": 960,
+     "size": 100
+    }
+   ],
+   "characters": [
+    {
+     "id": "laddu",
+     "x": 450,
+     "to_x": 820,
+     "y": 955,
+     "height": 430,
+     "facing": "right",
+     "action": "walk",
+     "then": "point"
+    },
+    {
+     "id": "dadaji",
+     "x": 1110,
+     "y": 955,
+     "height": 470,
+     "facing": "left",
+     "action": "sit"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "steps"
+    },
+    {
+     "at": "line:1",
+     "name": "drumroll"
+    }
+   ],
+   "narration": [
+    {
+     "emotion": "suspenseful whisper",
+     "text": "स्कूल में... दादाजी, बच्चों वाली किताब के साथ!"
+    },
+    {
+     "speaker": "dadaji",
+     "emotion": "shy, slow",
+     "text": "अ... अनार। आ... आम।"
+    }
+   ]
+  },
+  {
+   "time_of_day": "indoor",
+   "camera": "push_in",
+   "ambience": "indoor",
+   "particles": "sparkles",
+   "transition": "circleopen",
+   "background": "an empty Indian village classroom in the evening with a blackboard, wooden benches and a warm lantern glow",
+   "props": [
+    {
+     "id": "book",
+     "x": 960,
+     "size": 100
+    }
+   ],
+   "characters": [
+    {
+     "id": "laddu",
+     "x": 820,
+     "y": 955,
+     "height": 430,
+     "facing": "right",
+     "action": "idle",
+     "acts": [
+      {
+       "at": "line:2",
+       "do": "cheer"
+      }
+     ]
+    },
+    {
+     "id": "dadaji",
+     "x": 1100,
+     "y": 955,
+     "height": 470,
+     "facing": "left",
+     "action": "idle"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:1",
+     "name": "twinkle"
+    },
+    {
+     "at": "line:2",
+     "name": "chime"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "laddu",
+     "emotion": "shocked, soft",
+     "text": "दादाजी... आप पढ़ना सीख रहे हैं?"
+    },
+    {
+     "speaker": "dadaji",
+     "emotion": "loving, warm",
+     "text": "हाँ बेटा। ताकि सोते समय तुम्हें किताब से कहानी सुना सकूँ।"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "loving, then happy",
+     "text": "तो आज की कहानी... हम साथ पढ़ेंगे!"
+    }
+   ]
+  }
+ ],
+ "thumbnail": {
+  "lines": [
+   "दादाजी रोज़",
+   "कहाँ जाते हैं?"
+  ],
+  "hero": "laddu",
+  "expr": "curious",
+  "prop3d": "lantern",
+  "colors": [
+   "#FFE0B8",
+   "#3A2A8C"
+  ],
+  "badge": "?"
+ }
+}

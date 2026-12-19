@@ -1,0 +1,279 @@
+{
+ "date": "2026-12-20-1",
+ "format": "short",
+ "short_type": "twist",
+ "title": "Amrood Chor Kaun? 🕵️😂 Detective Chintu | Funny Hindi Cartoon #shorts",
+ "thumbnail_text": "अमरूद चोर कौन?",
+ "description": "Raat bhar Dadaji ne amroodon ka pehra diya... phir bhi tokri aadhi khaali! Detective Chintu ne pakde suraag: Golu? Laddu? Par asli chor nikla... dekho aakhir tak!",
+ "moral": "",
+ "tags": [
+  "funny cartoon",
+  "twist ending",
+  "detective story",
+  "hindi comedy",
+  "family comedy",
+  "hindi cartoon",
+  "dadaji",
+  "golu"
+ ],
+ "hashtags": [
+  "#FunnyCartoon",
+  "#TwistEnding"
+ ],
+ "music": "adventurous",
+ "cta": "अगला ट्विस्ट कल! सब्सक्राइब करो!",
+ "narrator_gemini": {
+  "voice": "Leda",
+  "style": "a warm, playful Indian storyteller with perfect comic timing, telling a funny story to the whole family"
+ },
+ "trend": "detective 'check first, don't accuse' story Short with a surprise twist ending",
+ "scenes": [
+  {
+   "time_of_day": "day",
+   "camera": "push_in",
+   "ambience": "birds",
+   "particles": "leaves",
+   "transition": "fade",
+   "background": "a sunny Indian village orchard with guava trees, a wooden charpai and a low mud wall",
+   "props": [
+    {
+     "id": "basket",
+     "x": 960,
+     "size": 130
+    }
+   ],
+   "characters": [
+    {
+     "id": "chintu",
+     "x": 450,
+     "to_x": 800,
+     "y": 955,
+     "height": 440,
+     "facing": "right",
+     "action": "run",
+     "then": "point"
+    },
+    {
+     "id": "dadaji",
+     "x": 1120,
+     "y": 955,
+     "height": 470,
+     "facing": "left",
+     "action": "idle",
+     "acts": [
+      {
+       "at": "line:1",
+       "do": "laugh"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "whoosh"
+    },
+    {
+     "at": "line:1",
+     "name": "boing"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "chintu",
+     "emotion": "shocked, loud",
+     "text": "अमरूद चोरी! टोकरी आधी खाली!"
+    },
+    {
+     "speaker": "dadaji",
+     "emotion": "proud, booming",
+     "text": "हो हो हो! पर मैं तो सारी रात पहरा दे रहा था!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "day",
+   "camera": "drift",
+   "ambience": "birds",
+   "particles": "leaves",
+   "transition": "smoothleft",
+   "background": "a sunny Indian village orchard with guava trees, a wooden charpai and a low mud wall",
+   "characters": [
+    {
+     "id": "chintu",
+     "x": 820,
+     "y": 955,
+     "height": 440,
+     "facing": "right",
+     "action": "point"
+    },
+    {
+     "id": "golu",
+     "x": 1450,
+     "to_x": 1100,
+     "y": 955,
+     "height": 240,
+     "facing": "left",
+     "action": "run",
+     "then": "eat"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "drumroll"
+    },
+    {
+     "at": "line:1",
+     "name": "bleat"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "chintu",
+     "emotion": "curious, then suspicious",
+     "text": "सुराग! छिलके... गोलू की तरफ़!"
+    },
+    {
+     "speaker": "golu",
+     "emotion": "cheeky, innocent",
+     "text": "बा-आ-आ!"
+    },
+    {
+     "emotion": "playful",
+     "text": "पर गोलू के मुँह में... सिर्फ़ घास!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "day",
+   "camera": "push_in",
+   "ambience": "birds",
+   "particles": "dust",
+   "transition": "smoothright",
+   "background": "a sunny Indian village orchard with guava trees, a wooden charpai and a low mud wall",
+   "characters": [
+    {
+     "id": "chintu",
+     "x": 820,
+     "y": 955,
+     "height": 440,
+     "facing": "right",
+     "action": "point"
+    },
+    {
+     "id": "laddu",
+     "x": 1100,
+     "y": 955,
+     "height": 430,
+     "facing": "left",
+     "action": "shake"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:1",
+     "name": "tummy"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "chintu",
+     "emotion": "angry, detective voice",
+     "text": "लड्डू! सच बोलो!"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "worried, then dreamy",
+     "text": "मैं? मुझे तो सिर्फ़ जलेबी पसंद है!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "day",
+   "camera": "pull_out",
+   "ambience": "birds",
+   "particles": "sparkles",
+   "transition": "circleopen",
+   "background": "a shady corner of an Indian village orchard with a wooden charpai under a guava tree",
+   "props": [
+    {
+     "id": "basket",
+     "x": 960,
+     "size": 120
+    }
+   ],
+   "characters": [
+    {
+     "id": "chintu",
+     "x": 450,
+     "to_x": 800,
+     "y": 955,
+     "height": 440,
+     "facing": "right",
+     "action": "walk",
+     "then": "point"
+    },
+    {
+     "id": "dadaji",
+     "x": 1110,
+     "y": 955,
+     "height": 470,
+     "facing": "left",
+     "action": "sleep",
+     "acts": [
+      {
+       "at": "line:1",
+       "do": "laugh"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "snore"
+    },
+    {
+     "at": "line:1",
+     "name": "boing"
+    },
+    {
+     "at": "line:2",
+     "name": "giggle"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "chintu",
+     "emotion": "shocked",
+     "text": "छिलके... दादाजी की चारपाई तक!"
+    },
+    {
+     "speaker": "dadaji",
+     "emotion": "sleepy, then cheeky",
+     "text": "मैं जाग रहा हूँ! बस चख रहा था... मीठे हैं या नहीं!"
+    },
+    {
+     "speaker": "chintu",
+     "emotion": "laughing",
+     "text": "पहरेदार ही चोर निकला!"
+    }
+   ]
+  }
+ ],
+ "thumbnail": {
+  "lines": [
+   "अमरूद चोर",
+   "कौन है?!"
+  ],
+  "hero": "chintu",
+  "expr": "shock",
+  "colors": [
+   "#D8FFB0",
+   "#C2185B"
+  ],
+  "badge": "?",
+  "prop": "<g><path d=\"M880 640 C930 640 960 690 965 740 C975 820 950 920 860 935 C770 945 730 860 740 790 C748 730 790 700 820 670 C835 650 855 640 880 640Z\" fill=\"#9BD34A\" stroke=\"#2E5A10\" stroke-width=\"12\" stroke-linejoin=\"round\"/><path d=\"M790 760 C800 720 830 700 850 690\" stroke=\"#D9F79A\" stroke-width=\"16\" stroke-linecap=\"round\" fill=\"none\"/><circle cx=\"815\" cy=\"820\" r=\"6\" fill=\"#6FA52C\"/><circle cx=\"900\" cy=\"860\" r=\"6\" fill=\"#6FA52C\"/><circle cx=\"870\" cy=\"760\" r=\"5\" fill=\"#6FA52C\"/><path d=\"M880 640 C878 615 885 600 895 590\" stroke=\"#5A3A18\" stroke-width=\"12\" stroke-linecap=\"round\" fill=\"none\"/><path d=\"M895 600 C930 570 980 575 990 590 C960 615 925 620 895 600Z\" fill=\"#3FA535\" stroke=\"#1E5A14\" stroke-width=\"7\"/><ellipse cx=\"1110\" cy=\"820\" rx=\"95\" ry=\"110\" fill=\"#9BD34A\" stroke=\"#2E5A10\" stroke-width=\"12\"/><ellipse cx=\"1110\" cy=\"820\" rx=\"78\" ry=\"92\" fill=\"#FF8FA3\"/><ellipse cx=\"1110\" cy=\"822\" rx=\"50\" ry=\"62\" fill=\"#F25C7A\"/><ellipse cx=\"1080\" cy=\"800\" rx=\"7\" ry=\"10\" fill=\"#F6E3B0\" stroke=\"#7A3A20\" stroke-width=\"3\"/><ellipse cx=\"1110\" cy=\"780\" rx=\"7\" ry=\"10\" fill=\"#F6E3B0\" stroke=\"#7A3A20\" stroke-width=\"3\"/><ellipse cx=\"1140\" cy=\"800\" rx=\"7\" ry=\"10\" fill=\"#F6E3B0\" stroke=\"#7A3A20\" stroke-width=\"3\"/><ellipse cx=\"1095\" cy=\"835\" rx=\"7\" ry=\"10\" fill=\"#F6E3B0\" stroke=\"#7A3A20\" stroke-width=\"3\"/><ellipse cx=\"1125\" cy=\"835\" rx=\"7\" ry=\"10\" fill=\"#F6E3B0\" stroke=\"#7A3A20\" stroke-width=\"3\"/><ellipse cx=\"1110\" cy=\"860\" rx=\"7\" ry=\"10\" fill=\"#F6E3B0\" stroke=\"#7A3A20\" stroke-width=\"3\"/><ellipse cx=\"1065\" cy=\"830\" rx=\"7\" ry=\"10\" fill=\"#F6E3B0\" stroke=\"#7A3A20\" stroke-width=\"3\"/><ellipse cx=\"1155\" cy=\"830\" rx=\"7\" ry=\"10\" fill=\"#F6E3B0\" stroke=\"#7A3A20\" stroke-width=\"3\"/><path d=\"M1060 760 C1075 745 1090 740 1100 740\" stroke=\"#FFD0DA\" stroke-width=\"10\" stroke-linecap=\"round\" fill=\"none\"/></g>"
+ }
+}

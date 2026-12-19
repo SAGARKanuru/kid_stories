@@ -1,0 +1,252 @@
+{
+ "date": "2026-12-20-2",
+ "format": "short",
+ "short_type": "twist",
+ "title": "Mirchi Ne Kya Bola?! 🦜😂 Laddu Ki Chhupi Jalebi | Funny Hindi Cartoon #shorts",
+ "thumbnail_text": "मिर्ची ने क्या बोला?",
+ "description": "Laddu ne Mirchi tote ko sikhaya 'Namaste Pinky!' Par Mirchi chup... bilkul chup! Phir Pinky aayi aur Mirchi ne jo bola, Laddu ka muh khula reh gaya!",
+ "moral": "",
+ "tags": [
+  "funny cartoon",
+  "twist ending",
+  "talking parrot",
+  "hindi comedy",
+  "family comedy",
+  "hindi cartoon",
+  "mirchi",
+  "laddu"
+ ],
+ "hashtags": [
+  "#FunnyCartoon",
+  "#TwistEnding"
+ ],
+ "music": "playful",
+ "cta": "अगला ट्विस्ट कल! सब्सक्राइब करो!",
+ "narrator_gemini": {
+  "voice": "Leda",
+  "style": "a warm, playful Indian storyteller with perfect comic timing, telling a funny story to the whole family"
+ },
+ "trend": "funny talking-parrot comedy Short with a surprise twist ending",
+ "scenes": [
+  {
+   "time_of_day": "day",
+   "camera": "push_in",
+   "ambience": "birds",
+   "particles": "dust",
+   "transition": "fade",
+   "background": "a sunny Indian village courtyard with a guava tree, a wooden charpai, a blue painted house and flower pots",
+   "props": [
+    {
+     "id": "jalebi",
+     "x": 960,
+     "size": 80
+    }
+   ],
+   "characters": [
+    {
+     "id": "laddu",
+     "x": 450,
+     "to_x": 820,
+     "y": 955,
+     "height": 430,
+     "facing": "right",
+     "action": "run",
+     "then": "point"
+    },
+    {
+     "id": "mirchi",
+     "x": 1100,
+     "y": 955,
+     "height": 330,
+     "facing": "left",
+     "action": "idle"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "whoosh"
+    },
+    {
+     "at": "line:1",
+     "name": "zip"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "laddu",
+     "emotion": "cheeky, whispering",
+     "text": "श्श्श! मेरी जलेबी... चारपाई के नीचे छुपा दी!"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "happy, proud",
+     "text": "अब मिर्ची, बोलो... नमस्ते पिंकी!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "day",
+   "camera": "drift",
+   "ambience": "birds",
+   "particles": "leaves",
+   "transition": "smoothleft",
+   "background": "a sunny Indian village courtyard with a guava tree, a wooden charpai, a blue painted house and flower pots",
+   "characters": [
+    {
+     "id": "laddu",
+     "x": 820,
+     "y": 955,
+     "height": 430,
+     "facing": "right",
+     "action": "clap"
+    },
+    {
+     "id": "mirchi",
+     "x": 1100,
+     "y": 955,
+     "height": 330,
+     "facing": "left",
+     "action": "idle"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:1",
+     "name": "ding"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "laddu",
+     "emotion": "pleading, then worried",
+     "text": "नमस्ते! नमस्ते! अरे बोलो ना!"
+    },
+    {
+     "emotion": "playful",
+     "text": "पर मिर्ची... एकदम चुप!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "day",
+   "camera": "pull_out",
+   "ambience": "birds",
+   "particles": "confetti",
+   "transition": "circleopen",
+   "background": "a sunny Indian village courtyard with a guava tree, a wooden charpai, a blue painted house and flower pots",
+   "props": [
+    {
+     "id": "jalebi",
+     "x": 960,
+     "size": 80
+    }
+   ],
+   "characters": [
+    {
+     "id": "mirchi",
+     "x": 820,
+     "y": 955,
+     "height": 330,
+     "facing": "right",
+     "action": "hop"
+    },
+    {
+     "id": "pinky",
+     "x": 1450,
+     "to_x": 1100,
+     "y": 955,
+     "height": 410,
+     "facing": "left",
+     "action": "run",
+     "then": "eat"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "steps"
+    },
+    {
+     "at": "line:1",
+     "name": "tada"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "mirchi",
+     "emotion": "cheeky, squawky sing-song",
+     "text": "जलेबी चारपाई के नीचे! चारपाई के नीचे!"
+    },
+    {
+     "speaker": "pinky",
+     "emotion": "happy, laughing",
+     "text": "वाह! थैंक यू मिर्ची!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "day",
+   "camera": "push_in",
+   "ambience": "birds",
+   "particles": "confetti",
+   "transition": "smoothright",
+   "background": "a sunny Indian village courtyard with a guava tree, a wooden charpai, a blue painted house and flower pots",
+   "characters": [
+    {
+     "id": "laddu",
+     "x": 820,
+     "y": 955,
+     "height": 430,
+     "facing": "right",
+     "action": "shake"
+    },
+    {
+     "id": "mirchi",
+     "x": 1100,
+     "y": 955,
+     "height": 330,
+     "facing": "left",
+     "action": "dance"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "bonk"
+    },
+    {
+     "at": "line:1",
+     "name": "giggle"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "laddu",
+     "emotion": "shocked, wailing",
+     "text": "मिर्ची! नमस्ते कब सीखोगी?!"
+    },
+    {
+     "speaker": "mirchi",
+     "emotion": "cheeky, sing-song",
+     "text": "नमस्ते! नमस्ते!"
+    }
+   ]
+  }
+ ],
+ "thumbnail": {
+  "lines": [
+   "मिर्ची ने",
+   "क्या बोला?!"
+  ],
+  "hero": "laddu",
+  "expr": "shock",
+  "prop3d": "jalebi",
+  "colors": [
+   "#FFF3B0",
+   "#0E8A5F"
+  ],
+  "friend": "mirchi",
+  "friend_expr": "happy"
+ }
+}
