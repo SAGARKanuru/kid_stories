@@ -1,0 +1,243 @@
+{
+ "date": "2026-12-21-1",
+ "format": "short",
+ "short_type": "twist",
+ "title": "Golu Ko Nehlana Hai! 🛁😂 Mission Kaun Jeeta? | Funny Hindi Cartoon #shorts",
+ "thumbnail_text": "गोलू नहाएगा?",
+ "description": "Laddu aur Chintu ka bada mission: aaj Golu bakri ko nehlana hai! Par Golu bhaaga, kichad mein dhadaam... aakhir mission kisne jeeta? Twist dekho aakhir tak!",
+ "moral": "",
+ "tags": [
+  "funny cartoon",
+  "twist ending",
+  "goat",
+  "hindi comedy",
+  "family comedy",
+  "hindi cartoon",
+  "golu",
+  "laddu chintu"
+ ],
+ "hashtags": [
+  "#FunnyCartoon",
+  "#TwistEnding"
+ ],
+ "music": "playful",
+ "cta": "अगला ट्विस्ट कल! सब्सक्राइब करो!",
+ "narrator_gemini": {
+  "voice": "Leda",
+  "style": "a warm, playful Indian storyteller with perfect comic timing, telling a funny story to the whole family"
+ },
+ "trend": "funny animal Shorts (a goat with a plan) with a 'plan backfires' twist",
+ "scenes": [
+  {
+   "time_of_day": "day",
+   "camera": "push_in",
+   "ambience": "birds",
+   "particles": "dust",
+   "transition": "fade",
+   "background": "a sunny Indian village courtyard with a mango tree, a blue painted house, a clay water pot and flower pots",
+   "props": [
+    {
+     "id": "matka",
+     "x": 960,
+     "size": 150
+    }
+   ],
+   "characters": [
+    {
+     "id": "laddu",
+     "x": 820,
+     "y": 955,
+     "height": 430,
+     "facing": "right",
+     "action": "point"
+    },
+    {
+     "id": "golu",
+     "x": 1100,
+     "y": 955,
+     "height": 250,
+     "facing": "left",
+     "action": "idle",
+     "acts": [
+      {
+       "at": "line:2",
+       "do": "run",
+       "to_x": 1450
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "drumroll"
+    },
+    {
+     "at": "line:1",
+     "name": "bleat"
+    },
+    {
+     "at": "line:2",
+     "name": "zip"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "laddu",
+     "emotion": "proud, determined",
+     "text": "मिशन गोलू-स्नान! आज गोलू नहाएगा!"
+    },
+    {
+     "speaker": "golu",
+     "emotion": "shocked goat bleat",
+     "text": "बा-आ-आ?!"
+    },
+    {
+     "emotion": "giggling, fast",
+     "text": "और गोलू भागा... सीधा तालाब की तरफ़!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "day",
+   "camera": "pan_right",
+   "ambience": "birds",
+   "particles": "none",
+   "transition": "smoothleft",
+   "background": "a muddy Indian village lane after the rain with brown puddles, a mud wall, banana plants and a wooden fence",
+   "characters": [
+    {
+     "id": "chintu",
+     "x": 450,
+     "y": 955,
+     "height": 440,
+     "facing": "right",
+     "action": "run",
+     "to_x": 820,
+     "then": "wobble"
+    },
+    {
+     "id": "laddu",
+     "x": 1100,
+     "y": 955,
+     "height": 430,
+     "facing": "left",
+     "action": "idle",
+     "acts": [
+      {
+       "at": "line:2",
+       "do": "wobble"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "idea"
+    },
+    {
+     "at": "line:1",
+     "name": "splash"
+    },
+    {
+     "at": "line:2",
+     "name": "bonk"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "chintu",
+     "emotion": "excited, very fast",
+     "text": "आइडिया! पीछे से पकड़ो!"
+    },
+    {
+     "emotion": "laughing",
+     "text": "छपाक! कीचड़ में... धड़ाम!"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "shocked, then groaning",
+     "text": "मैं भी फिसला! उफ़्फ़!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "day",
+   "camera": "push_in",
+   "ambience": "stream",
+   "particles": "bubbles",
+   "transition": "circleopen",
+   "background": "a sunny Indian village pond with stone ghat steps, pink lotus flowers, green lily pads and a banyan tree on the bank",
+   "characters": [
+    {
+     "id": "laddu",
+     "x": 820,
+     "y": 955,
+     "height": 430,
+     "facing": "right",
+     "action": "shake"
+    },
+    {
+     "id": "golu",
+     "x": 1450,
+     "y": 955,
+     "height": 250,
+     "facing": "left",
+     "action": "walk",
+     "to_x": 1100,
+     "then": "dance"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "twinkle"
+    },
+    {
+     "at": "line:1",
+     "name": "bleat"
+    },
+    {
+     "at": "line:3",
+     "name": "giggle"
+    }
+   ],
+   "narration": [
+    {
+     "emotion": "amazed, then giggling",
+     "text": "तभी गोलू लौटा... तालाब में नहाकर, एकदम चमचम!"
+    },
+    {
+     "speaker": "golu",
+     "emotion": "proud, happy bleat",
+     "text": "बा-आ-आ!"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "shocked",
+     "text": "गोलू साफ़... और गंदे हम?!"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "sheepish, then laughing",
+     "text": "मिशन पूरा! अब नहाने की बारी... हमारी!"
+    }
+   ]
+  }
+ ],
+ "thumbnail": {
+  "lines": [
+   "गोलू",
+   "नहाएगा?!"
+  ],
+  "hero": "golu",
+  "expr": "shock",
+  "prop3d": "matka",
+  "colors": [
+   "#C8F5FF",
+   "#0A8F6A"
+  ],
+  "badge": "?"
+ }
+}

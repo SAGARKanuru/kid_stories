@@ -1,0 +1,268 @@
+{
+ "date": "2026-12-21-2",
+ "format": "short",
+ "short_type": "twist",
+ "title": "Golu-Proof Dibba! 📦😂 Chintu Ka Plan | Funny Hindi Cartoon #shorts",
+ "thumbnail_text": "गोलू खोल पाएगा?",
+ "description": "Golu sab kuch kha jaata hai, isliye Chintu ne banaya Golu-proof dibba! Andar homework, bahar das taale. Par school mein jo hua... dekho aakhir tak!",
+ "moral": "",
+ "tags": [
+  "funny cartoon",
+  "twist ending",
+  "chintu",
+  "golu",
+  "hindi comedy",
+  "school comedy",
+  "hindi cartoon"
+ ],
+ "hashtags": [
+  "#FunnyCartoon",
+  "#TwistEnding"
+ ],
+ "music": "playful",
+ "cta": "हँसी आई? सब्सक्राइब करो!",
+ "narrator_gemini": {
+  "voice": "Leda",
+  "style": "a warm, playful Indian storyteller with perfect comic timing, telling a funny story to the whole family"
+ },
+ "trend": "funny school-item comedy Shorts where the clever plan works too well",
+ "scenes": [
+  {
+   "time_of_day": "morning",
+   "camera": "push_in",
+   "ambience": "birds",
+   "particles": "dust",
+   "transition": "fade",
+   "background": "a sunny Indian village courtyard with a mango tree, a blue painted house, a clay water pot and flower pots",
+   "props": [
+    {
+     "id": "box",
+     "x": 960,
+     "size": 140
+    }
+   ],
+   "characters": [
+    {
+     "id": "chintu",
+     "x": 820,
+     "y": 955,
+     "height": 440,
+     "facing": "right",
+     "action": "jump",
+     "acts": [
+      {
+       "at": "line:1",
+       "do": "point"
+      }
+     ]
+    },
+    {
+     "id": "golu",
+     "x": 1100,
+     "y": 955,
+     "height": 250,
+     "facing": "left",
+     "action": "idle"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "idea"
+    },
+    {
+     "at": "line:2",
+     "name": "bleat"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "chintu",
+     "emotion": "proud inventor, fast",
+     "text": "आइडिया! गोलू-प्रूफ़ डिब्बा!"
+    },
+    {
+     "speaker": "chintu",
+     "emotion": "showing off",
+     "text": "अंदर मेरा होमवर्क... बाहर दस ताले!"
+    },
+    {
+     "speaker": "golu",
+     "emotion": "cheeky, sneaky bleat",
+     "text": "बा-आ-आ..."
+    }
+   ]
+  },
+  {
+   "time_of_day": "morning",
+   "camera": "drift",
+   "ambience": "birds",
+   "particles": "dust",
+   "transition": "smoothright",
+   "background": "a sunny Indian village courtyard with a mango tree, a blue painted house, a clay water pot and flower pots",
+   "props": [
+    {
+     "id": "box",
+     "x": 960,
+     "size": 140
+    }
+   ],
+   "characters": [
+    {
+     "id": "chintu",
+     "x": 820,
+     "y": 955,
+     "height": 440,
+     "facing": "right",
+     "action": "idle",
+     "acts": [
+      {
+       "at": "line:1",
+       "do": "laugh"
+      }
+     ]
+    },
+    {
+     "id": "golu",
+     "x": 1300,
+     "y": 955,
+     "height": 250,
+     "facing": "left",
+     "action": "run",
+     "to_x": 1100,
+     "then": "wobble"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "bonk"
+    },
+    {
+     "at": "line:0",
+     "name": "boing"
+    },
+    {
+     "at": "line:2",
+     "name": "bleat"
+    }
+   ],
+   "narration": [
+    {
+     "emotion": "suspenseful, then giggling",
+     "text": "गोलू ने सींग मारा... ठक! चबाया... कड़क! कुछ नहीं हुआ!"
+    },
+    {
+     "speaker": "chintu",
+     "emotion": "laughing, proud",
+     "text": "हा हा! कोई नहीं खोल सकता! कोई भी नहीं!"
+    },
+    {
+     "speaker": "golu",
+     "emotion": "dizzy, grumpy bleat",
+     "text": "बा-आ-आ!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "indoor",
+   "camera": "push_in",
+   "ambience": "indoor",
+   "particles": "none",
+   "transition": "circleopen",
+   "background": "a bright Indian village classroom with a green chalkboard, wooden desks and a big sunny window",
+   "props": [
+    {
+     "id": "box",
+     "x": 960,
+     "size": 130
+    }
+   ],
+   "characters": [
+    {
+     "id": "pinky",
+     "x": 450,
+     "y": 955,
+     "height": 420,
+     "facing": "right",
+     "action": "run",
+     "to_x": 820,
+     "then": "idle",
+     "acts": [
+      {
+       "at": "line:3",
+       "do": "laugh"
+      }
+     ]
+    },
+    {
+     "id": "chintu",
+     "x": 1100,
+     "y": 955,
+     "height": 440,
+     "facing": "left",
+     "action": "idle",
+     "acts": [
+      {
+       "at": "line:1",
+       "do": "shake"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "steps"
+    },
+    {
+     "at": "line:1",
+     "name": "knock"
+    },
+    {
+     "at": "line:2",
+     "name": "slide_down"
+    },
+    {
+     "at": "line:3",
+     "name": "giggle"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "pinky",
+     "emotion": "bossy, cheerful",
+     "text": "चिंटू! टीचर बुला रही हैं... होमवर्क दिखाओ!"
+    },
+    {
+     "speaker": "chintu",
+     "emotion": "confident, then panicking",
+     "text": "अभी लो! अरे... ये खुल क्यों नहीं रहा?!"
+    },
+    {
+     "emotion": "giggling, cheeky",
+     "text": "गोलू-प्रूफ़ डिब्बा... चिंटू-प्रूफ़ भी निकला!"
+    },
+    {
+     "speaker": "pinky",
+     "emotion": "laughing",
+     "text": "दस ताले... और चाबी? गोलू खा गया!"
+    }
+   ]
+  }
+ ],
+ "thumbnail": {
+  "lines": [
+   "गोलू खोल",
+   "पाएगा?!"
+  ],
+  "hero": "chintu",
+  "expr": "happy",
+  "colors": [
+   "#FFF3B0",
+   "#E0482F"
+  ],
+  "badge": "?",
+  "prop": "<g><rect x=\"960\" y=\"700\" width=\"300\" height=\"250\" rx=\"14\" fill=\"#C98A4B\" stroke=\"#4A2A0E\" stroke-width=\"10\"/><rect x=\"945\" y=\"680\" width=\"330\" height=\"60\" rx=\"12\" fill=\"#B87636\" stroke=\"#4A2A0E\" stroke-width=\"10\"/><path d=\"M960 820 L1260 820\" stroke=\"#7A7A88\" stroke-width=\"16\"/><path d=\"M1060 700 L1060 950 M1160 700 L1160 950\" stroke=\"#7A7A88\" stroke-width=\"14\"/><path d=\"M988 800 v-22 a22 22 0 0 1 44 0 v22\" fill=\"none\" stroke=\"#5A5A66\" stroke-width=\"10\"/><rect x=\"976\" y=\"800\" width=\"68\" height=\"56\" rx=\"10\" fill=\"#FFC21A\" stroke=\"#5A3A00\" stroke-width=\"7\"/><circle cx=\"1010\" cy=\"824\" r=\"8\" fill=\"#5A3A00\"/><rect x=\"1006\" y=\"826\" width=\"8\" height=\"18\" fill=\"#5A3A00\"/><path d=\"M1088 830 v-22 a22 22 0 0 1 44 0 v22\" fill=\"none\" stroke=\"#5A5A66\" stroke-width=\"10\"/><rect x=\"1076\" y=\"830\" width=\"68\" height=\"56\" rx=\"10\" fill=\"#FFC21A\" stroke=\"#5A3A00\" stroke-width=\"7\"/><circle cx=\"1110\" cy=\"854\" r=\"8\" fill=\"#5A3A00\"/><rect x=\"1106\" y=\"856\" width=\"8\" height=\"18\" fill=\"#5A3A00\"/><path d=\"M1188 790 v-22 a22 22 0 0 1 44 0 v22\" fill=\"none\" stroke=\"#5A5A66\" stroke-width=\"10\"/><rect x=\"1176\" y=\"790\" width=\"68\" height=\"56\" rx=\"10\" fill=\"#FFC21A\" stroke=\"#5A3A00\" stroke-width=\"7\"/><circle cx=\"1210\" cy=\"814\" r=\"8\" fill=\"#5A3A00\"/><rect x=\"1206\" y=\"816\" width=\"8\" height=\"18\" fill=\"#5A3A00\"/></g>"
+ }
+}

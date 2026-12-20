@@ -1,0 +1,259 @@
+{
+ "date": "2026-12-21-3",
+ "format": "short",
+ "short_type": "twist",
+ "title": "Laddu Ne Jalebi Nahi Khayi?! 🥺❤️ Sach Kya Hai? | Hindi Cartoon #shorts",
+ "thumbnail_text": "जलेबी क्यों नहीं खाई?",
+ "description": "Mele se lautkar sabse badi khabar: Laddu ne jalebi nahi khayi! Dadaji pareshan, kya Laddu beemar hai? Phir Laddu jalebi lekar chupke se bhaaga... sach jaankar dil khush ho jayega!",
+ "moral": "",
+ "tags": [
+  "hindi cartoon",
+  "twist ending",
+  "friendship",
+  "laddu",
+  "jalebi",
+  "heart touching",
+  "family cartoon"
+ ],
+ "hashtags": [
+  "#Dosti",
+  "#TwistEnding"
+ ],
+ "music": "playful",
+ "cta": "दोस्ती ज़िंदाबाद! सब्सक्राइब करो!",
+ "narrator_gemini": {
+  "voice": "Leda",
+  "style": "a warm, playful Indian storyteller with perfect comic timing, telling a funny story to the whole family"
+ },
+ "trend": "'a little kindness' story Shorts with a warm reveal",
+ "scenes": [
+  {
+   "time_of_day": "sunset",
+   "camera": "push_in",
+   "ambience": "birds",
+   "particles": "none",
+   "transition": "fade",
+   "background": "an Indian village courtyard at dusk with a mango tree, a blue painted house, paper lanterns and a charpai",
+   "props": [
+    {
+     "id": "jalebi",
+     "x": 960,
+     "size": 90
+    }
+   ],
+   "characters": [
+    {
+     "id": "laddu",
+     "x": 820,
+     "y": 955,
+     "height": 430,
+     "facing": "right",
+     "action": "idle",
+     "acts": [
+      {
+       "at": "line:2",
+       "do": "shake"
+      }
+     ]
+    },
+    {
+     "id": "dadaji",
+     "x": 1100,
+     "y": 955,
+     "height": 470,
+     "facing": "left",
+     "action": "idle",
+     "acts": [
+      {
+       "at": "line:1",
+       "do": "point"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "drumroll"
+    },
+    {
+     "at": "line:2",
+     "name": "tummy"
+    }
+   ],
+   "narration": [
+    {
+     "emotion": "shocked, dramatic",
+     "text": "मेले से लौटकर सबसे बड़ी ख़बर... लड्डू ने जलेबी नहीं खाई!"
+    },
+    {
+     "speaker": "dadaji",
+     "emotion": "worried",
+     "text": "लड्डू बेटा! तबीयत तो ठीक है?"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "secretive, a bit nervous",
+     "text": "मैं... बाद में खाऊँगा!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "sunset",
+   "camera": "pan_right",
+   "ambience": "birds",
+   "particles": "leaves",
+   "transition": "smoothleft",
+   "background": "an Indian village courtyard at dusk with a mango tree, a blue painted house, paper lanterns and a charpai",
+   "characters": [
+    {
+     "id": "dadaji",
+     "x": 820,
+     "y": 955,
+     "height": 470,
+     "facing": "right",
+     "action": "idle",
+     "acts": [
+      {
+       "at": "line:1",
+       "do": "shake"
+      }
+     ]
+    },
+    {
+     "id": "laddu",
+     "x": 1100,
+     "y": 955,
+     "height": 430,
+     "facing": "left",
+     "action": "idle",
+     "acts": [
+      {
+       "at": "line:0",
+       "do": "run",
+       "to_x": 1450
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "zip"
+    },
+    {
+     "at": "line:1",
+     "name": "boing"
+    }
+   ],
+   "narration": [
+    {
+     "emotion": "suspenseful, curious",
+     "text": "और लड्डू जलेबी लेकर... चुपके से भागा!"
+    },
+    {
+     "speaker": "dadaji",
+     "emotion": "worried, then puzzled",
+     "text": "अरे! लड्डू तो कभी जलेबी नहीं छोड़ता!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "indoor",
+   "camera": "push_in",
+   "ambience": "indoor",
+   "particles": "sparkles",
+   "transition": "circleopen",
+   "background": "a cosy Indian village bedroom at dusk with a wooden bed, a warm quilt, a small window and a glowing lantern",
+   "props": [
+    {
+     "id": "jalebi",
+     "x": 960,
+     "size": 90
+    }
+   ],
+   "characters": [
+    {
+     "id": "laddu",
+     "x": 450,
+     "y": 955,
+     "height": 430,
+     "facing": "right",
+     "action": "run",
+     "to_x": 820,
+     "then": "give"
+    },
+    {
+     "id": "chintu",
+     "x": 1100,
+     "y": 955,
+     "height": 440,
+     "facing": "left",
+     "action": "sit",
+     "mood": "sad",
+     "acts": [
+      {
+       "at": "line:2",
+       "do": "clap"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "hiccup"
+    },
+    {
+     "at": "line:1",
+     "name": "chime"
+    },
+    {
+     "at": "line:4",
+     "name": "giggle"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "chintu",
+     "emotion": "sad, sniffly",
+     "text": "आँच्छू! मैं तो मेला देख ही नहीं पाया..."
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "loving, proud",
+     "text": "इसीलिए तो... तेरी जलेबी ले आया!"
+    },
+    {
+     "speaker": "chintu",
+     "emotion": "surprised, then happy",
+     "text": "लड्डू! तूने अपनी जलेबी नहीं खाई... मेरे लिए?"
+    },
+    {
+     "speaker": "chintu",
+     "emotion": "loving, warm",
+     "text": "आधी तू खा, आधी मैं!"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "happy, then laughing",
+     "text": "अब ठीक है! दोस्ती की जलेबी... सबसे मीठी!"
+    }
+   ]
+  }
+ ],
+ "thumbnail": {
+  "lines": [
+   "जलेबी क्यों",
+   "नहीं खाई?!"
+  ],
+  "hero": "laddu",
+  "expr": "sad",
+  "prop3d": "jalebi",
+  "colors": [
+   "#FFE0EC",
+   "#D6246E"
+  ],
+  "badge": "?"
+ }
+}
