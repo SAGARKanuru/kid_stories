@@ -1,0 +1,898 @@
+{
+ "date": "2026-12-21",
+ "format": "race",
+ "trend": "funny dance kids' songs (Dudi Dudi Dam Dam style) turned into an original body-parts action chant",
+ "title": "Sir Pe Pagdi, Naak Pe Chashma! 👳 Body Parts Song | Hindi Rhymes for Kids",
+ "theme": "a gift made with love",
+ "learning": "parts of the body (सिर, आँखें, नाक, हाथ)",
+ "moral": "प्यार से बना तोहफ़ा सबसे अच्छा होता है।",
+ "cold_open": true,
+ "intro": "नमस्ते दोस्तों! लिटिल लैंटर्न स्टोरीज़ में स्वागत है! आज का गाना... सिर पे पगड़ी!",
+ "outro": "द एंड! याद रखना: प्यार से बना तोहफ़ा सबसे अच्छा होता है। फिर मिलेंगे... बाय-बाय!",
+ "description": "सिर पे पगड़ी, नाक पे चश्मा! शरीर के अंगों का गाना | बच्चों की हिंदी कविताएँ\nAaj Dadaji ka birthday hai! Laddu aur Chintu bhoose ka ek bada Dadaji-putla bana rahe hain, par paanch baje Dadaji jaag jayenge... aur Golu putle ka sir lekar bhaag gaya! Laddu, Chintu, Pinky, Dadaji aur Golu ke saath seekho sir, aankhein, naak aur haath (parts of the body), ek mazedaar chant ke saath.",
+ "tags": [
+  "parts of the body",
+  "body parts song",
+  "sharir ke ang",
+  "hindi rhymes",
+  "kids songs",
+  "hindi kids story",
+  "toddler learning",
+  "head eyes nose hands",
+  "Laddu and Chintu",
+  "Golu",
+  "Masti Nagar",
+  "hindi cartoon",
+  "dadaji"
+ ],
+ "music": "playful",
+ "narrator_gemini": {
+  "voice": "Leda",
+  "style": "a warm, cheerful Indian storyteller didi telling a story to small children in simple Hindi, lively, expressive, smiling"
+ },
+ "title_scene": 1,
+ "thumbnail_scene": 0,
+ "thumbnail_text": "पुतले का सिर कहाँ?",
+ "short_scene": 3,
+ "scenes": [
+  {
+   "time_of_day": "day",
+   "camera": "push_in",
+   "ambience": "birds",
+   "particles": "dust",
+   "transition": "fade",
+   "background": "a sunny Indian village farm with big golden hay stacks, a wooden cart, a mud wall and a few clay pots",
+   "props": [
+    {
+     "id": "matka",
+     "x": 1250,
+     "size": 120
+    }
+   ],
+   "characters": [
+    {
+     "id": "golu",
+     "x": 1450,
+     "y": 955,
+     "height": 250,
+     "facing": "left",
+     "action": "run",
+     "to_x": 1150,
+     "then": "hop"
+    },
+    {
+     "id": "laddu",
+     "x": 520,
+     "y": 955,
+     "height": 410,
+     "facing": "right",
+     "action": "point",
+     "acts": [
+      {
+       "at": "line:1",
+       "do": "run",
+       "to_x": 820
+      }
+     ]
+    },
+    {
+     "id": "chintu",
+     "x": 300,
+     "y": 955,
+     "height": 430,
+     "facing": "right",
+     "action": "shake"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "zip"
+    },
+    {
+     "at": "line:2",
+     "name": "bleat"
+    },
+    {
+     "at": "line:3",
+     "name": "drumroll"
+    }
+   ],
+   "narration": [
+    {
+     "emotion": "shocked, giggling",
+     "text": "अरे! गोलू... पुतले का सिर लेकर भाग रहा है!"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "panicking",
+     "text": "गोलू! रुको! वो दादाजी का सिर है!"
+    },
+    {
+     "speaker": "golu",
+     "emotion": "cheeky, munching bleat",
+     "text": "बा-आ-आ!"
+    },
+    {
+     "speaker": "chintu",
+     "emotion": "panicking, very fast",
+     "text": "और पाँच बजे दादाजी जाग जाएँगे! जल्दी!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "day",
+   "camera": "pan_right",
+   "ambience": "birds",
+   "particles": "leaves",
+   "transition": "smoothleft",
+   "background": "a sunny Indian village courtyard with a mango tree, a blue painted house, a charpai and flower pots",
+   "characters": [
+    {
+     "id": "laddu",
+     "x": 480,
+     "y": 955,
+     "height": 410,
+     "facing": "right",
+     "action": "idle"
+    },
+    {
+     "id": "chintu",
+     "x": 780,
+     "y": 955,
+     "height": 430,
+     "facing": "right",
+     "action": "idle",
+     "acts": [
+      {
+       "at": "line:4",
+       "do": "dance"
+      }
+     ]
+    },
+    {
+     "id": "dadaji",
+     "x": 1350,
+     "y": 955,
+     "height": 480,
+     "facing": "left",
+     "action": "sleep",
+     "acts": [
+      {
+       "at": "line:3",
+       "do": "idle"
+      },
+      {
+       "at": "line:4",
+       "do": "sleep"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:2",
+     "name": "snore"
+    },
+    {
+     "at": "line:3",
+     "name": "boing"
+    }
+   ],
+   "narration": [
+    {
+     "emotion": "whispering, sneaky",
+     "text": "थोड़ी देर पहले... दादाजी चारपाई पे सो रहे थे।"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "whispering, excited",
+     "text": "श्श्श! आज दादाजी का जन्मदिन है! भूसे का दादाजी बनाएँगे!"
+    },
+    {
+     "speaker": "dadaji",
+     "emotion": "sleepy, snoring",
+     "text": "ख़र्र... ख़र्र..."
+    },
+    {
+     "speaker": "dadaji",
+     "emotion": "startled, then sleepy",
+     "text": "मैं जाग रहा हूँ! ...ख़र्र।"
+    },
+    {
+     "speaker": "chintu",
+     "emotion": "rhythmic sing-song chant, like a nursery rhyme",
+     "text": "सिर पे पगड़ी, टप-टप-टप!"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "rhythmic sing-song chant, like a nursery rhyme",
+     "text": "आँखों पे चश्मा, झप-झप-झप!"
+    },
+    {
+     "speaker": "chintu",
+     "emotion": "rhythmic sing-song chant, like a nursery rhyme",
+     "text": "नाक के नीचे, मूँछ घनी!"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "rhythmic sing-song chant, like a nursery rhyme",
+     "text": "हाथ में छड़ी, ठक-ठक-ठक!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "day",
+   "camera": "drift",
+   "ambience": "birds",
+   "particles": "dust",
+   "transition": "circleopen",
+   "background": "a sunny Indian village farm with big golden hay stacks, a wooden cart, a mud wall and a few clay pots",
+   "popups": [
+    {
+     "at": "line:3",
+     "text": "सिर",
+     "sub": "Head • सिर पे पगड़ी",
+     "shape": "circle",
+     "color": "#F28C28",
+     "sound": "ding"
+    },
+    {
+     "at": "line:5",
+     "text": "आँखें",
+     "sub": "Eyes • आँखों पे चश्मा",
+     "shape": "circle",
+     "color": "#2E86DE",
+     "count": 2,
+     "sound": "ding"
+    }
+   ],
+   "characters": [
+    {
+     "id": "laddu",
+     "x": 520,
+     "y": 955,
+     "height": 410,
+     "facing": "right",
+     "action": "idle",
+     "acts": [
+      {
+       "at": "line:1",
+       "do": "shake"
+      }
+     ]
+    },
+    {
+     "id": "chintu",
+     "x": 1300,
+     "y": 955,
+     "height": 430,
+     "facing": "left",
+     "action": "jump",
+     "acts": [
+      {
+       "at": "line:1",
+       "do": "point"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "idea"
+    },
+    {
+     "at": "line:1",
+     "name": "slide_down"
+    },
+    {
+     "at": "line:3",
+     "name": "ding"
+    },
+    {
+     "at": "line:5",
+     "name": "ding"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "chintu",
+     "emotion": "proud inventor, fast",
+     "text": "आइडिया! पहले पगड़ी... पैर पे!"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "laughing",
+     "text": "चिंटू! पैर पे पगड़ी?! हा हा!"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "curious, asking the viewer",
+     "text": "बच्चों, बताओ... पगड़ी कहाँ पहनते हैं?",
+     "pause": 2.5
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "cheering",
+     "text": "सिर पे! शाबाश! सिर पे पगड़ी!"
+    },
+    {
+     "speaker": "chintu",
+     "emotion": "confused, then hopeful",
+     "text": "और चश्मा... घुटनों पे?"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "giggling, correcting",
+     "text": "नहीं! चश्मा आँखों पे! दो आँखें, दो काँच!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "indoor",
+   "camera": "push_in",
+   "ambience": "indoor",
+   "particles": "none",
+   "transition": "smoothright",
+   "background": "a bright Indian village kitchen with a clay stove, steel plates on shelves, a jalebi plate on a low table and a window",
+   "props": [
+    {
+     "id": "jalebi",
+     "x": 800,
+     "size": 80
+    }
+   ],
+   "popups": [
+    {
+     "at": "line:4",
+     "text": "नाक",
+     "sub": "Nose • नाक के नीचे मूँछ",
+     "shape": "heart",
+     "color": "#E8414E",
+     "sound": "ding"
+    }
+   ],
+   "characters": [
+    {
+     "id": "laddu",
+     "x": 560,
+     "y": 955,
+     "height": 410,
+     "facing": "right",
+     "action": "give",
+     "acts": [
+      {
+       "at": "line:4",
+       "do": "sit"
+      }
+     ]
+    },
+    {
+     "id": "golu",
+     "x": 1000,
+     "y": 955,
+     "height": 250,
+     "facing": "left",
+     "action": "idle",
+     "acts": [
+      {
+       "at": "line:2",
+       "do": "eat"
+      }
+     ]
+    },
+    {
+     "id": "chintu",
+     "x": 1350,
+     "y": 955,
+     "height": 430,
+     "facing": "left",
+     "action": "idle",
+     "acts": [
+      {
+       "at": "line:3",
+       "do": "wobble"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "idea"
+    },
+    {
+     "at": "line:2",
+     "name": "bleat"
+    },
+    {
+     "at": "line:4",
+     "name": "ding"
+    },
+    {
+     "at": "line:5",
+     "name": "tummy"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "laddu",
+     "emotion": "proud, hungry",
+     "text": "मूँछ के लिए... दो जलेबी! नाक के नीचे!"
+    },
+    {
+     "speaker": "chintu",
+     "emotion": "impressed",
+     "text": "वाह! एकदम दादाजी की मूँछ!"
+    },
+    {
+     "speaker": "golu",
+     "emotion": "happy, munching",
+     "text": "चप-चप-चप... बा-आ-आ!"
+    },
+    {
+     "speaker": "chintu",
+     "emotion": "shocked, glasses slipping",
+     "text": "गोलू ने मूँछ खा ली! उफ़्फ़!"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "curious, then cheerful",
+     "text": "बच्चों, मूँछ कहाँ होती है? नाक के नीचे!",
+     "pause": 2.0
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "embarrassed, giggling",
+     "text": "और मेरा पेट भी बोला... गुड़-गुड़!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "day",
+   "camera": "pan_left",
+   "ambience": "wind",
+   "particles": "leaves",
+   "transition": "wipeleft",
+   "background": "a sunny Indian village farm with big golden hay stacks, a wooden cart, a mud wall and a few clay pots",
+   "props": [
+    {
+     "id": "matka",
+     "x": 1100,
+     "size": 110
+    }
+   ],
+   "popups": [
+    {
+     "at": "line:1",
+     "text": "हाथ",
+     "sub": "Hands • हाथ में छड़ी",
+     "shape": "circle",
+     "color": "#2FA83A",
+     "count": 2,
+     "sound": "ding"
+    }
+   ],
+   "characters": [
+    {
+     "id": "pinky",
+     "x": 1750,
+     "y": 955,
+     "height": 420,
+     "facing": "left",
+     "action": "run",
+     "to_x": 1350,
+     "start": 1.0,
+     "then": "cheer",
+     "acts": [
+      {
+       "at": "line:3",
+       "do": "idle"
+      }
+     ]
+    },
+    {
+     "id": "chintu",
+     "x": 520,
+     "y": 955,
+     "height": 430,
+     "facing": "right",
+     "action": "clap",
+     "acts": [
+      {
+       "at": "line:3",
+       "do": "wobble"
+      }
+     ]
+    },
+    {
+     "id": "golu",
+     "x": 900,
+     "y": 955,
+     "height": 250,
+     "facing": "right",
+     "action": "eat"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "whistle"
+    },
+    {
+     "at": "line:3",
+     "name": "bonk"
+    },
+    {
+     "at": "line:4",
+     "name": "bleat"
+    },
+    {
+     "at": "line:6",
+     "name": "ding"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "pinky",
+     "emotion": "proud, loud",
+     "text": "फ़्वीईईट! हाथ के लिए छड़ी! पिंकी पे छोड़ दो!"
+    },
+    {
+     "speaker": "chintu",
+     "emotion": "cheering",
+     "text": "दो हाथ, एक छड़ी! अब पुतला तैयार!"
+    },
+    {
+     "emotion": "suspenseful whisper",
+     "text": "पर पुतला हिला... डगमग, डगमग..."
+    },
+    {
+     "speaker": "chintu",
+     "emotion": "shocked, then dramatic despair",
+     "text": "धड़ाम! पूरा पुतला गिर गया!"
+    },
+    {
+     "speaker": "golu",
+     "emotion": "happy munching bleat",
+     "text": "चप-चप... बा-आ-आ!"
+    },
+    {
+     "speaker": "pinky",
+     "emotion": "panicking, then sad",
+     "text": "और गोलू भूसा खाने लगा! पाँच मिनट बचे!"
+    },
+    {
+     "speaker": "pinky",
+     "emotion": "kind, then worried",
+     "text": "गोलू पे गुस्सा नहीं... वो तो भूखा था। पर अब क्या?"
+    }
+   ]
+  },
+  {
+   "time_of_day": "sunset",
+   "camera": "push_in",
+   "ambience": "birds",
+   "particles": "sparkles",
+   "transition": "circleopen",
+   "background": "an Indian village courtyard at sunset with a mango tree, a blue painted house, glowing paper lanterns and a charpai",
+   "characters": [
+    {
+     "id": "laddu",
+     "x": 520,
+     "y": 955,
+     "height": 410,
+     "facing": "right",
+     "action": "jump",
+     "acts": [
+      {
+       "at": "line:3",
+       "do": "dance"
+      }
+     ]
+    },
+    {
+     "id": "pinky",
+     "x": 820,
+     "y": 955,
+     "height": 420,
+     "facing": "right",
+     "action": "dance"
+    },
+    {
+     "id": "dadaji",
+     "x": 1350,
+     "y": 955,
+     "height": 480,
+     "facing": "left",
+     "action": "sleep",
+     "acts": [
+      {
+       "at": "line:2",
+       "do": "shake"
+      },
+      {
+       "at": "line:7",
+       "do": "laugh"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "idea"
+    },
+    {
+     "at": "line:2",
+     "name": "boing"
+    },
+    {
+     "at": "line:3",
+     "name": "drumroll"
+    },
+    {
+     "at": "line:7",
+     "name": "tada"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "laddu",
+     "emotion": "excited, sudden idea",
+     "text": "आइडिया! पुतला नहीं... हम बनेंगे दादाजी!"
+    },
+    {
+     "emotion": "giggling, fast",
+     "text": "पगड़ी लड्डू के सिर पे, रुई की मूँछ पिंकी की नाक के नीचे!"
+    },
+    {
+     "speaker": "dadaji",
+     "emotion": "startled, then amazed",
+     "text": "मैं जाग रहा हूँ! अरे... इतने सारे दादाजी?!"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "cheering",
+     "text": "हैप्पी बर्थडे, दादाजी!"
+    },
+    {
+     "speaker": "pinky",
+     "emotion": "rhythmic sing-song chant, like a nursery rhyme",
+     "text": "सिर पे पगड़ी, टप-टप-टप!"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "rhythmic sing-song chant, like a nursery rhyme",
+     "text": "आँखों पे चश्मा, झप-झप-झप!"
+    },
+    {
+     "speaker": "pinky",
+     "emotion": "rhythmic sing-song chant, like a nursery rhyme",
+     "text": "नाक के नीचे, मूँछ घनी!"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "rhythmic sing-song chant, like a nursery rhyme",
+     "text": "हाथ में छड़ी, ठक-ठक-ठक!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "sunset",
+   "camera": "still",
+   "ambience": "birds",
+   "particles": "none",
+   "transition": "dissolve",
+   "background": "an Indian village courtyard at sunset with a mango tree, a blue painted house, glowing paper lanterns and a charpai",
+   "popups": [
+    {
+     "at": "line:1",
+     "text": "आँखें",
+     "sub": "Eyes • आँखों पे चश्मा",
+     "shape": "circle",
+     "color": "#2E86DE",
+     "count": 2,
+     "sound": "tada"
+    },
+    {
+     "at": "line:3",
+     "text": "हाथ",
+     "sub": "Hands • हाथ में छड़ी",
+     "shape": "circle",
+     "color": "#2FA83A",
+     "count": 2,
+     "sound": "tada"
+    }
+   ],
+   "characters": [
+    {
+     "id": "chintu",
+     "x": 560,
+     "y": 955,
+     "height": 430,
+     "facing": "right",
+     "action": "idle",
+     "acts": [
+      {
+       "at": "line:1",
+       "do": "cheer"
+      },
+      {
+       "at": "line:3",
+       "do": "clap"
+      }
+     ]
+    },
+    {
+     "id": "dadaji",
+     "x": 1350,
+     "y": 955,
+     "height": 480,
+     "facing": "left",
+     "action": "point"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "chime"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "dadaji",
+     "emotion": "playful quiz, twinkling",
+     "text": "हो हो हो! चलो, याद करें! बच्चों, चश्मा कहाँ पहनते हैं?",
+     "pause": 2.5
+    },
+    {
+     "speaker": "chintu",
+     "emotion": "cheering",
+     "text": "आँखों पे!"
+    },
+    {
+     "speaker": "dadaji",
+     "emotion": "curious",
+     "text": "और छड़ी किसमें पकड़ते हैं?",
+     "pause": 2.5
+    },
+    {
+     "speaker": "chintu",
+     "emotion": "laughing",
+     "text": "हाथ में! ठक-ठक-ठक!"
+    },
+    {
+     "speaker": "dadaji",
+     "emotion": "warm, loving",
+     "text": "पुतला गिरा तो क्या? प्यार से बना तोहफ़ा सबसे अच्छा होता है!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "night",
+   "camera": "pull_out",
+   "ambience": "night",
+   "particles": "confetti",
+   "transition": "circleopen",
+   "background": "an Indian village courtyard at night with a mango tree, glowing paper lanterns, diyas on the steps and a deep blue starry sky",
+   "props": [
+    {
+     "id": "diya",
+     "x": 900,
+     "size": 70
+    }
+   ],
+   "characters": [
+    {
+     "id": "dadaji",
+     "x": 560,
+     "y": 955,
+     "height": 480,
+     "facing": "right",
+     "action": "dance",
+     "acts": [
+      {
+       "at": "line:5",
+       "do": "shake"
+      }
+     ]
+    },
+    {
+     "id": "laddu",
+     "x": 1100,
+     "y": 955,
+     "height": 410,
+     "facing": "left",
+     "action": "dance"
+    },
+    {
+     "id": "golu",
+     "x": 1400,
+     "y": 955,
+     "height": 250,
+     "facing": "left",
+     "action": "hop",
+     "acts": [
+      {
+       "at": "line:4",
+       "do": "run",
+       "to_x": 760
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "tada"
+    },
+    {
+     "at": "line:4",
+     "name": "bleat"
+    },
+    {
+     "at": "line:5",
+     "name": "boing"
+    },
+    {
+     "at": "line:6",
+     "name": "giggle"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "dadaji",
+     "emotion": "rhythmic sing-song chant, like a nursery rhyme",
+     "text": "सिर पे पगड़ी, टप-टप-टप!"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "rhythmic sing-song chant, like a nursery rhyme",
+     "text": "आँखों पे चश्मा, झप-झप-झप!"
+    },
+    {
+     "speaker": "dadaji",
+     "emotion": "rhythmic sing-song chant, like a nursery rhyme",
+     "text": "नाक के नीचे, मूँछ घनी!"
+    },
+    {
+     "speaker": "dadaji",
+     "emotion": "rhythmic sing-song chant, like a nursery rhyme",
+     "text": "हाथ में छड़ी, ठक-ठक-ठक!"
+    },
+    {
+     "speaker": "golu",
+     "emotion": "cheeky, hungry bleat",
+     "text": "बा-आ-आ!"
+    },
+    {
+     "speaker": "dadaji",
+     "emotion": "shocked, then belly laughing",
+     "text": "अरे गोलू! ये रुई की मूँछ नहीं... मेरी असली मूँछ है!"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "laughing",
+     "text": "हा हा! गोलू, जन्मदिन की जलेबी खाओ, मूँछ नहीं!"
+    }
+   ]
+  }
+ ],
+ "thumbnail": {
+  "lines": [
+   "पुतले का",
+   "सिर कहाँ?!"
+  ],
+  "hero": "laddu",
+  "expr": "shock",
+  "friend": "golu",
+  "friend_expr": "happy",
+  "prop": "<g><ellipse cx=\"1110\" cy=\"820\" rx=\"150\" ry=\"130\" fill=\"#F2C14E\" stroke=\"#6B4A10\" stroke-width=\"10\"/><path d=\"M975 760 Q1110 600 1245 760 Q1110 720 975 760Z\" fill=\"#F27A1A\" stroke=\"#7A3300\" stroke-width=\"10\"/><path d=\"M985 745 Q1110 650 1235 745\" fill=\"none\" stroke=\"#FFB14A\" stroke-width=\"12\"/><circle cx=\"1060\" cy=\"810\" r=\"34\" fill=\"#E8F6FF\" stroke=\"#222\" stroke-width=\"10\"/><circle cx=\"1160\" cy=\"810\" r=\"34\" fill=\"#E8F6FF\" stroke=\"#222\" stroke-width=\"10\"/><path d=\"M1094 810 L1126 810\" stroke=\"#222\" stroke-width=\"9\"/><path d=\"M1110 870 Q1060 840 1010 880 Q1040 900 1110 880 Q1180 900 1210 880 Q1160 840 1110 870Z\" fill=\"#FFFFFF\" stroke=\"#555\" stroke-width=\"7\"/><path d=\"M990 700 l-20 -30 M1230 700 l20 -30 M960 820 l-35 0 M1260 820 l35 0\" stroke=\"#D9A23A\" stroke-width=\"10\" stroke-linecap=\"round\"/></g>",
+  "colors": [
+   "#FFF1B8",
+   "#E06A00"
+  ]
+ }
+}
