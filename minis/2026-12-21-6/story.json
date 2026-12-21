@@ -1,0 +1,254 @@
+{
+ "date": "2026-12-21-6",
+ "format": "short",
+ "short_type": "twist",
+ "moral": "",
+ "music": "playful",
+ "narrator_gemini": {
+  "voice": "Leda",
+  "style": "a warm, playful Indian storyteller with perfect comic timing and a big heart, telling a funny, touching story to the whole family"
+ },
+ "hashtags": [
+  "#FunnyCartoon",
+  "#TwistEnding"
+ ],
+ "title": "Dadaji Ko Meetha Pasand Nahi? 👴❤️ Laddu Ne Pakda Raaz | Hindi Cartoon #shorts",
+ "thumbnail_text": "दादाजी को मीठा पसंद नहीं?",
+ "description": "Roz Dadaji kehte hain: 'Mujhe meetha pasand hi nahi, tum kha lo!' Aur Laddu khushi khushi kha leta hai. Par ek shaam mithai ki dukaan par Laddu ne jo dekha... uske baad sab badal gaya.",
+ "tags": [
+  "hindi cartoon",
+  "twist ending",
+  "dadaji",
+  "grandpa",
+  "laddu",
+  "family",
+  "heart touching",
+  "funny cartoon"
+ ],
+ "cta": "दादा-दादी को भेजो! सब्सक्राइब करो!",
+ "trend": "'a little kindness' heart-twist story Shorts for the whole family (grandparents' quiet sacrifices)",
+ "scenes": [
+  {
+   "time_of_day": "day",
+   "camera": "push_in",
+   "ambience": "birds",
+   "particles": "dust",
+   "transition": "fade",
+   "background": "a sunny Indian village courtyard with a mango tree, a blue painted house, a charpai and a brass plate on a low stool",
+   "props": [
+    {
+     "id": "laddoo",
+     "x": 960,
+     "size": 90
+    }
+   ],
+   "characters": [
+    {
+     "id": "laddu",
+     "x": 820,
+     "y": 955,
+     "height": 430,
+     "facing": "right",
+     "action": "give"
+    },
+    {
+     "id": "dadaji",
+     "x": 1100,
+     "y": 955,
+     "height": 470,
+     "facing": "left",
+     "action": "idle",
+     "acts": [
+      {
+       "at": "line:1",
+       "do": "give"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "pop"
+    },
+    {
+     "at": "line:2",
+     "name": "tummy"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "laddu",
+     "emotion": "loving, offering",
+     "text": "दादाजी, आपका लड्डू!"
+    },
+    {
+     "speaker": "dadaji",
+     "emotion": "gentle, smiling",
+     "text": "ना बेटा, मुझे मीठा पसंद ही नहीं। तुम खाओ!"
+    },
+    {
+     "emotion": "playful, giggling",
+     "text": "रोज़ यही... दादाजी का लड्डू, लड्डू के पेट में!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "sunset",
+   "camera": "drift",
+   "ambience": "city",
+   "particles": "none",
+   "transition": "smoothleft",
+   "background": "a colourful Indian village sweet shop at dusk with glass jars, trays of round yellow laddoos, jalebis and glowing lanterns",
+   "props": [
+    {
+     "id": "laddoo",
+     "x": 960,
+     "size": 90
+    }
+   ],
+   "characters": [
+    {
+     "id": "laddu",
+     "x": 450,
+     "y": 955,
+     "height": 430,
+     "facing": "right",
+     "action": "walk",
+     "to_x": 800,
+     "then": "idle",
+     "acts": [
+      {
+       "at": "line:2",
+       "do": "shake"
+      }
+     ]
+    },
+    {
+     "id": "dadaji",
+     "x": 1100,
+     "y": 955,
+     "height": 470,
+     "facing": "left",
+     "action": "idle",
+     "mood": "loving"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "steps"
+    },
+    {
+     "at": "line:2",
+     "name": "drumroll"
+    }
+   ],
+   "narration": [
+    {
+     "emotion": "curious whisper",
+     "text": "पर एक शाम... मिठाई की दुकान पर..."
+    },
+    {
+     "speaker": "dadaji",
+     "emotion": "dreamy, then loving",
+     "text": "आहा, लड्डू की ख़ुशबू! एक खा लूँ? ...नहीं, लड्डू के लिए।"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "shocked whisper",
+     "text": "दादाजी को मीठा... पसंद है?!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "morning",
+   "camera": "push_in",
+   "ambience": "birds",
+   "particles": "sparkles",
+   "transition": "circleopen",
+   "background": "a sunny Indian village courtyard with a mango tree, a blue painted house, a charpai and a brass plate on a low stool",
+   "props": [
+    {
+     "id": "laddoo",
+     "x": 960,
+     "size": 100
+    }
+   ],
+   "characters": [
+    {
+     "id": "laddu",
+     "x": 820,
+     "y": 955,
+     "height": 430,
+     "facing": "right",
+     "action": "give",
+     "acts": [
+      {
+       "at": "line:1",
+       "do": "laugh"
+      }
+     ]
+    },
+    {
+     "id": "dadaji",
+     "x": 1100,
+     "y": 955,
+     "height": 470,
+     "facing": "left",
+     "action": "idle",
+     "acts": [
+      {
+       "at": "line:1",
+       "do": "laugh"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "pop"
+    },
+    {
+     "at": "line:1",
+     "name": "giggle"
+    },
+    {
+     "at": "line:2",
+     "name": "chime"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "laddu",
+     "emotion": "cheeky, loving",
+     "text": "आज से नया नियम: एक आपका, एक मेरा!"
+    },
+    {
+     "speaker": "dadaji",
+     "emotion": "caught, then belly laughing",
+     "text": "हो हो हो! पकड़ा गया!"
+    },
+    {
+     "emotion": "warm, soft",
+     "text": "कभी-कभी 'मुझे पसंद नहीं' का मतलब होता है... 'तुम ज़्यादा पसंद हो।'"
+    }
+   ]
+  }
+ ],
+ "thumbnail": {
+  "lines": [
+   "दादाजी को मीठा",
+   "पसंद नहीं?!"
+  ],
+  "hero": "dadaji",
+  "expr": "curious",
+  "prop3d": "laddoo",
+  "colors": [
+   "#FFF4D6",
+   "#E0701A"
+  ],
+  "badge": "?"
+ }
+}

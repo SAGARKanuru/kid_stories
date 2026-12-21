@@ -1,0 +1,299 @@
+{
+ "date": "2026-12-21-4",
+ "format": "short",
+ "short_type": "twist",
+ "moral": "",
+ "music": "adventurous",
+ "narrator_gemini": {
+  "voice": "Leda",
+  "style": "a warm, playful Indian storyteller with perfect comic timing and a big heart, telling a funny, touching story to the whole family"
+ },
+ "hashtags": [
+  "#FunnyCartoon",
+  "#TwistEnding"
+ ],
+ "title": "Jadui Ped Ne Patang Di?! 🪁🌳 Raaz Kya Hai? | Hindi Cartoon #shorts",
+ "thumbnail_text": "पेड़ ने पतंग दी?",
+ "description": "Laddu ne mannat wale bargad mein apne saare sikke daale aur maangi ek patang. Agli subah ped par sach mein patang latki thi! Bhor mein Laddu ne jaadu pakadne ka plan banaya... par jaadugar nikla koi aur!",
+ "tags": [
+  "hindi cartoon",
+  "twist ending",
+  "friendship",
+  "kite festival",
+  "patang",
+  "laddu chintu",
+  "funny cartoon",
+  "heart touching"
+ ],
+ "cta": "दोस्ती का जादू! सब्सक्राइब करो!",
+ "trend": "kite season (Makar Sankranti) + 'a little kindness' story Shorts, with a double twist",
+ "scenes": [
+  {
+   "time_of_day": "day",
+   "camera": "push_in",
+   "ambience": "birds",
+   "particles": "leaves",
+   "transition": "fade",
+   "background": "a huge old banyan tree in an Indian village with hanging roots, a hollow in its trunk, red threads tied around it and a round stone platform",
+   "characters": [
+    {
+     "id": "laddu",
+     "x": 450,
+     "y": 955,
+     "height": 430,
+     "facing": "right",
+     "action": "walk",
+     "to_x": 820,
+     "then": "give"
+    },
+    {
+     "id": "chintu",
+     "x": 1100,
+     "y": 955,
+     "height": 440,
+     "facing": "left",
+     "action": "idle",
+     "acts": [
+      {
+       "at": "line:2",
+       "do": "shake"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "chime"
+    },
+    {
+     "at": "line:2",
+     "name": "giggle"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "laddu",
+     "emotion": "hopeful, whispering",
+     "text": "जादुई पेड़! मेरे सारे सिक्के ले लो..."
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "dreamy, pleading",
+     "text": "बस पतंग मेले के लिए... एक पतंग दे दो!"
+    },
+    {
+     "speaker": "chintu",
+     "emotion": "cheeky, hiding a smile",
+     "text": "हम्म... पेड़ ज़रूर सुनेगा!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "morning",
+   "camera": "pull_out",
+   "ambience": "birds",
+   "particles": "sparkles",
+   "transition": "fadeblack",
+   "background": "a huge old banyan tree in an Indian village with hanging roots, a hollow in its trunk, red threads tied around it and a round stone platform",
+   "props": [
+    {
+     "id": "kite",
+     "x": 1120,
+     "size": 170
+    }
+   ],
+   "characters": [
+    {
+     "id": "laddu",
+     "x": 450,
+     "y": 955,
+     "height": 430,
+     "facing": "right",
+     "action": "run",
+     "to_x": 900,
+     "then": "jump"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "twinkle"
+    },
+    {
+     "at": "line:1",
+     "name": "tada"
+    }
+   ],
+   "narration": [
+    {
+     "emotion": "amazed, wonder",
+     "text": "अगली सुबह... पेड़ पे लटकी थी... एक पतंग!"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "overjoyed, then curious",
+     "text": "पेड़ ने सुन ली! पर ये जादू करता कौन है?"
+    }
+   ]
+  },
+  {
+   "time_of_day": "morning",
+   "camera": "drift",
+   "ambience": "birds",
+   "particles": "none",
+   "transition": "circleopen",
+   "background": "a huge old banyan tree in an Indian village at dawn with hanging roots, a hollow in its trunk, red threads, soft pink sky and morning mist",
+   "props": [
+    {
+     "id": "bush",
+     "x": 1230,
+     "size": 170
+    }
+   ],
+   "characters": [
+    {
+     "id": "laddu",
+     "x": 820,
+     "y": 955,
+     "height": 430,
+     "facing": "right",
+     "action": "idle",
+     "mood": "curious",
+     "acts": [
+      {
+       "at": "line:1",
+       "do": "shake"
+      }
+     ]
+    },
+    {
+     "id": "chintu",
+     "x": 1450,
+     "y": 955,
+     "height": 440,
+     "facing": "left",
+     "action": "walk",
+     "to_x": 1100,
+     "then": "give"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "steps"
+    },
+    {
+     "at": "line:1",
+     "name": "drumroll"
+    }
+   ],
+   "narration": [
+    {
+     "emotion": "suspenseful whisper",
+     "text": "भोर में पहरा... झाड़ी हिली... जादूगर आया!"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "shocked",
+     "text": "चिंटू?! तुम... जादूगर हो?!"
+    },
+    {
+     "speaker": "chintu",
+     "emotion": "shy, then proud",
+     "text": "पूरी रात जागकर पतंग बनाई... तुम्हारे लिए!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "morning",
+   "camera": "push_in",
+   "ambience": "birds",
+   "particles": "petals",
+   "transition": "dissolve",
+   "background": "a huge old banyan tree in an Indian village at dawn with hanging roots, a hollow in its trunk, red threads, soft pink sky and morning mist",
+   "props": [
+    {
+     "id": "kite",
+     "x": 960,
+     "size": 150
+    }
+   ],
+   "characters": [
+    {
+     "id": "laddu",
+     "x": 820,
+     "y": 955,
+     "height": 430,
+     "facing": "right",
+     "action": "idle",
+     "acts": [
+      {
+       "at": "line:1",
+       "do": "laugh"
+      }
+     ]
+    },
+    {
+     "id": "chintu",
+     "x": 1100,
+     "y": 955,
+     "height": 440,
+     "facing": "left",
+     "action": "idle",
+     "acts": [
+      {
+       "at": "line:2",
+       "do": "clap"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "pop"
+    },
+    {
+     "at": "line:1",
+     "name": "giggle"
+    },
+    {
+     "at": "line:2",
+     "name": "chime"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "chintu",
+     "emotion": "cheeky, giggling",
+     "text": "और धागा? तुम्हारे सिक्कों से ख़रीदा!"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "surprised, then laughing",
+     "text": "मतलब मेरी विश... मैंने ही पूरी की?!"
+    },
+    {
+     "speaker": "chintu",
+     "emotion": "warm, loving",
+     "text": "आधी तुमने... आधी दोस्ती ने!"
+    }
+   ]
+  }
+ ],
+ "thumbnail": {
+  "lines": [
+   "पेड़ ने",
+   "पतंग दी?!"
+  ],
+  "hero": "laddu",
+  "expr": "shock",
+  "prop3d": "kite",
+  "colors": [
+   "#E6FFD8",
+   "#1B9E4B"
+  ],
+  "badge": "?"
+ }
+}

@@ -1,6 +1,6 @@
 """Write today's 3 Hindi Shorts with the Claude API (needs the ANTHROPIC_API_KEY secret).
 
-Creates minis/<date>-1 (twist adventure), -2 (funny twist gag), -3 (heart twist), each a story.json that
+Creates minis/<date>-1 (twist adventure), -2 (scary Short), -3 (heart twist), each a story.json that
 kidsvideo.run renders and uploads. Skips any that already exist.
 
     python tools/write_shorts.py            # today (India date)
@@ -21,13 +21,16 @@ import yaml  # noqa: E402
 from kidsvideo import ROOT  # noqa: E402
 from kidsvideo.check import validate  # noqa: E402
 
-KINDS = {1: "twist adventure (all ages, short_type 'twist'): a mission, mystery object, treasure or plan, then a surprise "
-            "twist ending that flips everything (e.g. the treasure box holds Dadaji's old 2/100 maths report card) - "
-            "follow 'Twist Shorts' in the rules",
-         2: "funny twist gag (all ages, short_type 'twist'): one funny situation whose last line turns it upside down "
-            "(role reversal, irony, a plan that worked too well) - follow 'Twist Shorts' in the rules",
-         3: "heart twist (all ages, short_type 'twist'): it looks like one thing, the ending reveals a sweet or kind "
-            "truth, finishing on a warm line - follow 'Twist Shorts' in the rules"}
+KINDS = {1: "twist adventure (for everyone, short_type 'twist'): a mission, mystery object, treasure or plan, then a "
+            "surprise twist ending that flips everything AND reveals something true about people (friendship, family, "
+            "kindness) - follow 'Twist Shorts' and 'Make it the best' in the rules",
+         2: "scary Short (for everyone, short_type 'scary', music 'spooky', the hushed ghost-story narrator_gemini style "
+            "from the rules): eerie night hook, dread that builds three times, a relief reveal, then ONE last chill in the "
+            "final line that makes viewers want part 2 - real goosebumps but family-safe; follow 'Stories for everyone + "
+            "a scary story every day' in the rules",
+         3: "heart twist (for everyone, short_type 'twist'): it looks like one thing, the ending reveals a sweet or kind "
+            "truth that parents and grandparents feel too, finishing on a warm, quotable line - follow 'Twist Shorts' and "
+            "'Make it the best' in the rules"}
 EXAMPLE_FILE = "minis/2026-12-19-1/story.json"  # the model twist Short (falls back to EXAMPLE below)
 
 EXAMPLE = {
@@ -123,17 +126,14 @@ def main():
         print(f"Shorts for {date} already written")
         return
     kinds = dict(KINDS)
-    if datetime.strptime(date, "%Y-%m-%d").weekday() in (1, 3, 5):  # Tue, Thu, Sat
-        kinds[2] = ("spooky-funny gag (ages 4-10), short_type 'spooky-funny': a spooky hook (a 'ghost', glowing "
-                    "eyes in the dark, a strange sound at night), a little suspense, then a silly or sweet reveal "
-                    "(Golu under a bedsheet, Mirchi copying a sound, a lost kitten) - suspense, never horror; follow "
-                    "'Spooky-funny' in the rules")
     try:
         example = json.loads((ROOT / EXAMPLE_FILE).read_text())
     except Exception:
         example = EXAMPLE
-    system = ("You write original, kind, very funny Hindi YouTube Shorts with surprise twist endings for the whole "
-              "family (kids, parents and grandparents) for the channel "
+    system = ("You are a brilliant, original storyteller writing Hindi YouTube Shorts with surprise twist endings for "
+              "everyone (kids, teens, parents and grandparents): funny, meaningful and, in the scary slot, truly spooky "
+              "but family-safe. Before writing each one, pitch five premises to yourself and keep the freshest. "
+              "Channel: "
               f"{cfg_all['channel_name']}, starring our own cast in the village Masti Nagar. You follow the rules "
               "exactly and answer with JSON only.\n\n" + _context(date))
     ask = (f"Write {len(todo)} Shorts for {date}: "
@@ -147,7 +147,9 @@ def main():
            "to_x; see 'Real 3D' in the rules, also for 'acts' and 3D 'props'); every line has an 'emotion'; sfx from: chime twinkle pop boing whoosh splash "
            "knock steps honk slide_up slide_down ding tada drumroll bonk zip jingle hiccup giggle bleat snore tummy "
            "whistle idea. Every Short needs a 'thumbnail' block (see 'Designed thumbnail' in the rules) with its own "
-           "words, prop and colours. Make each idea fresh, surprising and easy to follow without sound. "
+           "words, prop and colours. Make each idea fresh, surprising and easy to follow without sound, with a twist that "
+           "also has heart (the scary one ends on a last chill instead). Every cta asks to subscribe with a reason; never "
+           "ask for comments. "
            'Answer as {"shorts": [story, ...]} in the order asked.')
     messages = [{"role": "user", "content": ask}]
     text = _claude(wcfg, system, messages)

@@ -128,9 +128,10 @@ def validate(story: dict) -> list[str]:
                     if not re.search(r"[\u0900-\u097F]", ln.get("text", "")):
                         errs.append(f"scene {i + 1}: write the line in Hindi (Devanagari): {ln.get('text', '')[:40]}")
         return errs
-    if not story.get("learning"):
+    scary = story.get("format") == "scary"  # Friday scary episode: a story, no learning topic or popups needed
+    if not story.get("learning") and not scary:
         errs.append("missing 'learning' (what the episode teaches, e.g. 'counting to 5')")
-    if not any(sc.get("popups") for sc in story.get("scenes", [])):
+    if not scary and not any(sc.get("popups") for sc in story.get("scenes", [])):
         errs.append("no learning popups: add 'popups' to at least 2 scenes")
     lines = [ln for sc in story.get("scenes", []) for ln in sc.get("narration", [])]
     if lines and story.get("date", "") >= "2026-12-02":

@@ -1,0 +1,304 @@
+{
+ "date": "2026-12-21-5",
+ "format": "short",
+ "short_type": "scary",
+ "moral": "",
+ "music": "spooky",
+ "title": "Andhere Se Gend Kaun Lautata Hai?! 👻🏏 Raat Ka Raaz | Scary Hindi Story #shorts",
+ "thumbnail_text": "गेंद कौन लौटाता है?",
+ "description": "Aadhi raat, khaali maidaan. Laddu ki gend andhere mein gayi... aur thak, thak, apne aap laut aayi! Ek baar, do baar, teen baar. Kaun hai wahan? Aakhir tak dekhna... aur phir socho, doosri gend kisne bheji?",
+ "tags": [
+  "scary story",
+  "hindi horror story for kids",
+  "darawani kahani",
+  "raat ka raaz",
+  "bhoot ki kahani",
+  "twist ending",
+  "hindi cartoon",
+  "laddu",
+  "golu"
+ ],
+ "hashtags": [
+  "#DarawaniKahani",
+  "#ScaryStory"
+ ],
+ "cta": "पार्ट 2 चाहिए? सब्सक्राइब करो!",
+ "narrator_gemini": {
+  "voice": "Leda",
+  "style": "a hushed, gripping Indian ghost-story teller at night, slow eerie pauses, building suspense, then a playful relief, then a chilling whisper"
+ },
+ "trend": "night-time scary story Shorts (darawani kahani) with a relief twist and a last chill",
+ "scenes": [
+  {
+   "time_of_day": "night",
+   "camera": "push_in",
+   "ambience": "night",
+   "particles": "none",
+   "transition": "fadeblack",
+   "background": "an empty Indian village cricket field at night under a huge dark banyan tree, a big pale moon, thin mist and a deep blue and purple sky",
+   "props": [
+    {
+     "id": "ball",
+     "x": 1040,
+     "size": 70
+    }
+   ],
+   "characters": [
+    {
+     "id": "laddu",
+     "x": 820,
+     "y": 955,
+     "height": 430,
+     "facing": "right",
+     "action": "point",
+     "acts": [
+      {
+       "at": "line:2",
+       "do": "shake"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:1",
+     "name": "knock"
+    },
+    {
+     "at": "line:2",
+     "name": "steps"
+    }
+   ],
+   "narration": [
+    {
+     "emotion": "hushed, eerie, slow",
+     "text": "आधी रात... खाली मैदान... लड्डू की गेंद अंधेरे में गई..."
+    },
+    {
+     "emotion": "chilling whisper",
+     "text": "ठक... ठक... और गेंद अपने आप लौट आई!"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "scared, whispering",
+     "text": "क-कौन है वहाँ?"
+    }
+   ]
+  },
+  {
+   "time_of_day": "night",
+   "camera": "drift",
+   "ambience": "night",
+   "particles": "none",
+   "transition": "dissolve",
+   "background": "an empty Indian village cricket field at night under a huge dark banyan tree, a big pale moon, thin mist and a deep blue and purple sky",
+   "props": [
+    {
+     "id": "ball",
+     "x": 1040,
+     "size": 70
+    }
+   ],
+   "characters": [
+    {
+     "id": "laddu",
+     "x": 820,
+     "y": 955,
+     "height": 430,
+     "facing": "right",
+     "action": "give",
+     "mood": "scared",
+     "acts": [
+      {
+       "at": "line:1",
+       "do": "shake"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "whoosh"
+    },
+    {
+     "at": "line:0",
+     "name": "knock"
+    },
+    {
+     "at": "line:1",
+     "name": "drumroll"
+    }
+   ],
+   "narration": [
+    {
+     "emotion": "tense, building suspense",
+     "text": "फिर फेंकी... फिर लौटी। तीसरी बार... फिर!"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "scared, then trying to be brave",
+     "text": "अगर दोस्त हो... तो सामने आओ!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "night",
+   "camera": "push_in",
+   "ambience": "night",
+   "particles": "fireflies",
+   "transition": "circleopen",
+   "background": "an empty Indian village cricket field at night under a huge dark banyan tree, a big pale moon, thin mist and a deep blue and purple sky",
+   "props": [
+    {
+     "id": "lantern",
+     "x": 960,
+     "size": 110
+    }
+   ],
+   "characters": [
+    {
+     "id": "laddu",
+     "x": 820,
+     "y": 955,
+     "height": 430,
+     "facing": "right",
+     "action": "idle",
+     "acts": [
+      {
+       "at": "line:1",
+       "do": "laugh"
+      }
+     ]
+    },
+    {
+     "id": "golu",
+     "x": 1450,
+     "y": 955,
+     "height": 250,
+     "facing": "left",
+     "action": "run",
+     "to_x": 1100,
+     "then": "hop"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "twinkle"
+    },
+    {
+     "at": "line:1",
+     "name": "giggle"
+    },
+    {
+     "at": "line:2",
+     "name": "bleat"
+    }
+   ],
+   "narration": [
+    {
+     "emotion": "relieved, giggling",
+     "text": "लालटेन की रोशनी पड़ी... गोलू! सींग से गेंद लौटा रहा था!"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "relieved, laughing",
+     "text": "गोलू! तुम थे! मैं तो डर ही गया था!"
+    },
+    {
+     "speaker": "golu",
+     "emotion": "cheeky, proud bleat",
+     "text": "बा-आ-आ!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "night",
+   "camera": "still",
+   "ambience": "night",
+   "particles": "none",
+   "transition": "fadeblack",
+   "background": "an empty Indian village cricket field at night under a huge dark banyan tree, a big pale moon, thin mist and a deep blue and purple sky",
+   "props": [
+    {
+     "id": "ball",
+     "x": 960,
+     "size": 70
+    }
+   ],
+   "characters": [
+    {
+     "id": "laddu",
+     "x": 820,
+     "y": 955,
+     "height": 430,
+     "facing": "right",
+     "action": "idle",
+     "mood": "scared",
+     "acts": [
+      {
+       "at": "line:1",
+       "do": "shake"
+      }
+     ]
+    },
+    {
+     "id": "golu",
+     "x": 1100,
+     "y": 955,
+     "height": 250,
+     "facing": "left",
+     "action": "idle",
+     "mood": "scared",
+     "acts": [
+      {
+       "at": "line:2",
+       "do": "shake"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "knock"
+    },
+    {
+     "at": "line:2",
+     "name": "drumroll"
+    }
+   ],
+   "narration": [
+    {
+     "emotion": "slow, chilling whisper",
+     "text": "तभी अंधेरे से... ठक... एक और गेंद लुढ़कती आई।"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "frozen, scared whisper",
+     "text": "गोलू... ये दूसरी गेंद... कौन भेज रहा है?"
+    },
+    {
+     "speaker": "golu",
+     "emotion": "tiny, scared bleat",
+     "text": "बा...?"
+    }
+   ]
+  }
+ ],
+ "thumbnail": {
+  "lines": [
+   "गेंद कौन",
+   "लौटाता है?!"
+  ],
+  "hero": "laddu",
+  "expr": "shock",
+  "colors": [
+   "#C9D2FF",
+   "#24125E"
+  ],
+  "badge": "?",
+  "prop": "<g><circle cx=\"1130\" cy=\"830\" r=\"110\" fill=\"#C8142B\" stroke=\"#4A0610\" stroke-width=\"10\"/><circle cx=\"1095\" cy=\"790\" r=\"34\" fill=\"#E8485A\" opacity=\"0.7\"/><path d=\"M1045 760 Q1130 800 1215 760 M1045 900 Q1130 860 1215 900\" fill=\"none\" stroke=\"#FFF3E0\" stroke-width=\"7\"/><path d=\"M1060 772 l8 -14 M1060 888 l8 14\" stroke=\"#FFF3E0\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M1076 767 l8 -14 M1076 893 l8 14\" stroke=\"#FFF3E0\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M1092 762 l8 -14 M1092 898 l8 14\" stroke=\"#FFF3E0\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M1108 757 l8 -14 M1108 903 l8 14\" stroke=\"#FFF3E0\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M1124 752 l8 -14 M1124 908 l8 14\" stroke=\"#FFF3E0\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M1140 757 l8 -14 M1140 903 l8 14\" stroke=\"#FFF3E0\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M1156 762 l8 -14 M1156 898 l8 14\" stroke=\"#FFF3E0\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M1172 767 l8 -14 M1172 893 l8 14\" stroke=\"#FFF3E0\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M1188 772 l8 -14 M1188 888 l8 14\" stroke=\"#FFF3E0\" stroke-width=\"5\" stroke-linecap=\"round\"/></g>"
+ }
+}

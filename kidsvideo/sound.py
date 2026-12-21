@@ -358,6 +358,7 @@ def envelope(a: np.ndarray, fps: int) -> np.ndarray:
 NOTE = {n: i for i, n in enumerate(["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"])}
 PROGRESSIONS = [[0, 5, 3, 4], [0, 3, 4, 0], [0, 4, 5, 3], [5, 3, 0, 4], [0, 3, 5, 4]]
 MAJOR = [0, 2, 4, 5, 7, 9, 11]
+MINOR = [0, 2, 3, 5, 7, 8, 10]  # "spooky" mood (scary Shorts and Friday scary episodes)
 
 
 def _hz(midi):
@@ -375,8 +376,9 @@ def _bell(freq, dur, decay=3.0, bright=0.35):
 def music(duration: float, seed: int, mood: str = "gentle") -> np.ndarray:
     """Original procedural music-box + warm pad bed. Returns (n, 2)."""
     rng = np.random.default_rng(seed)
-    bpm = {"gentle": 72, "playful": 96, "dreamy": 62, "adventurous": 88}.get(mood, 72)
+    bpm = {"gentle": 72, "playful": 96, "dreamy": 62, "adventurous": 88, "spooky": 54}.get(mood, 72)
     beat = 60 / bpm
+    SC = MINOR if mood == "spooky" else MAJOR
     key = 60 + int(rng.integers(-3, 5))
     prog = PROGRESSIONS[int(rng.integers(len(PROGRESSIONS)))]
     n = int(duration * SR) + SR * 3
@@ -387,9 +389,9 @@ def music(duration: float, seed: int, mood: str = "gentle") -> np.ndarray:
     motif = [int(x) for x in rng.integers(0, 5, 8)]
     while t0 < duration + 2:
         deg = prog[ci % len(prog)]
-        root = key + MAJOR[deg]
-        tones = [root, key + MAJOR[(deg + 2) % 7] + (12 if (deg + 2) >= 7 else 0),
-                 key + MAJOR[(deg + 4) % 7] + (12 if (deg + 4) >= 7 else 0)]
+        root = key + SC[deg]
+        tones = [root, key + SC[(deg + 2) % 7] + (12 if (deg + 2) >= 7 else 0),
+                 key + SC[(deg + 4) % 7] + (12 if (deg + 4) >= 7 else 0)]
         # pad
         tt = np.arange(int((chord_len + 1.5) * SR)) / SR
         env = np.minimum(1, tt / 1.2) * np.minimum(1, np.maximum(0, (chord_len + 1.5 - tt) / 1.5))
@@ -397,7 +399,7 @@ def music(duration: float, seed: int, mood: str = "gentle") -> np.ndarray:
         for m in tones:
             f = _hz(m - 12)
             pad += np.sin(2 * np.pi * f * tt) + 0.5 * np.sin(2 * np.pi * f * 1.003 * tt + 1)
-        pad = _fft_filter((pad * env).astype(np.float32), hi=1400) * 0.05
+        pad = _fft_filter((pad * env).astype(np.float32), hi=900 if mood == "spooky" else 1400) * (0.07 if mood == "spooky" else 0.05)
         place(L, pad, t0)
         place(R, np.roll(pad, 300), t0)
         # bass
@@ -407,11 +409,11 @@ def music(duration: float, seed: int, mood: str = "gentle") -> np.ndarray:
         place(R, _bell(_hz(root - 24), 2.0, decay=1.8, bright=0.1) * 0.07, t0 + bar)
         # music-box melody (pentatonic around chord), varied motif
         scale = sorted(set([tones[0], tones[1], tones[2], tones[0] + 12, tones[1] + 12]))
-        step = beat if mood in ("gentle", "dreamy") else beat / 2
+        step = beat if mood in ("gentle", "dreamy", "spooky") else beat / 2
         tt_ = t0
         k = 0
         while tt_ < t0 + chord_len - 0.01:
-            if rng.random() < (0.72 if mood != "dreamy" else 0.5):
+            if rng.random() < (0.38 if mood == "spooky" else 0.72 if mood != "dreamy" else 0.5):
                 idx = (motif[k % len(motif)] + (ci // 4)) % len(scale)
                 note = scale[idx] + 12
                 b = _bell(_hz(note), 1.8, decay=2.6) * (0.085 if k % 4 == 0 else 0.06)
