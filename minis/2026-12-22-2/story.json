@@ -1,0 +1,306 @@
+{
+ "date": "2026-12-22-2",
+ "format": "short",
+ "short_type": "scary",
+ "moral": "",
+ "music": "spooky",
+ "title": "Bhoose Mein Lori Kaun Gaata Hai?! 👻🎶 Raat Ka Raaz | Scary Hindi Story #shorts",
+ "thumbnail_text": "लोरी कौन गाता है?",
+ "description": "भूसे में लोरी कौन गाता है?! Aadhi raat, bhoose ke dher se aayi Dadaji wali lori... par Dadaji toh ghar mein so rahe the! Pinky ek kadam badhi, do kadam, teen... Aakhir tak dekhna. Aur phir socho... doosri lori kisne gaayi?",
+ "tags": [
+  "scary story",
+  "darawani kahani",
+  "bhoot ki kahani",
+  "raat ka raaz",
+  "hindi horror story for kids",
+  "twist ending",
+  "hindi cartoon",
+  "pinky",
+  "mirchi tota"
+ ],
+ "hashtags": [
+  "#DarawaniKahani",
+  "#ScaryStory"
+ ],
+ "cta": "अगली रात क्या होगा? सब्सक्राइब करो!",
+ "narrator_gemini": {
+  "voice": "Leda",
+  "style": "a hushed, gripping Indian ghost-story teller at night, slow eerie pauses, building suspense, then a playful relief, then a chilling whisper"
+ },
+ "trend": "night-time scary story Shorts (darawani kahani) with a relief twist and a last chill",
+ "scenes": [
+  {
+   "time_of_day": "night",
+   "camera": "push_in",
+   "ambience": "night",
+   "particles": "none",
+   "transition": "fadeblack",
+   "background": "an Indian village farm at night with a big haystack and a small hay barn, thin mist, a big pale moon and a deep blue and purple sky",
+   "props": [
+    {
+     "id": "lantern",
+     "x": 1080,
+     "size": 110
+    }
+   ],
+   "characters": [
+    {
+     "id": "pinky",
+     "x": 450,
+     "y": 955,
+     "height": 410,
+     "facing": "right",
+     "action": "walk",
+     "to_x": 820,
+     "then": "idle",
+     "mood": "scared"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "steps"
+    },
+    {
+     "at": "line:2",
+     "name": "knock"
+    }
+   ],
+   "narration": [
+    {
+     "emotion": "hushed, eerie, slow",
+     "text": "आधी रात... भूसे के ढेर से... कोई लोरी गा रहा था।"
+    },
+    {
+     "emotion": "chilling whisper",
+     "text": "वही लोरी जो दादाजी गाते हैं..."
+    },
+    {
+     "emotion": "tense whisper",
+     "text": "पर दादाजी तो घर में सो रहे थे!"
+    },
+    {
+     "speaker": "pinky",
+     "emotion": "scared whisper",
+     "text": "कौन... गा रहा है?"
+    }
+   ]
+  },
+  {
+   "time_of_day": "night",
+   "camera": "drift",
+   "ambience": "night",
+   "particles": "none",
+   "transition": "dissolve",
+   "background": "an Indian village farm at night with a big haystack and a small hay barn, thin mist, a big pale moon and a deep blue and purple sky",
+   "props": [
+    {
+     "id": "lantern",
+     "x": 1080,
+     "size": 110
+    }
+   ],
+   "characters": [
+    {
+     "id": "pinky",
+     "x": 820,
+     "y": 955,
+     "height": 410,
+     "facing": "right",
+     "action": "idle",
+     "mood": "scared",
+     "acts": [
+      {
+       "at": "line:2",
+       "do": "shake"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "steps"
+    },
+    {
+     "at": "line:1",
+     "name": "steps"
+    },
+    {
+     "at": "line:2",
+     "name": "whoosh"
+    },
+    {
+     "at": "line:3",
+     "name": "drumroll"
+    }
+   ],
+   "narration": [
+    {
+     "emotion": "slow, tense",
+     "text": "एक क़दम... लोरी रुकी।"
+    },
+    {
+     "emotion": "building suspense",
+     "text": "दूसरा क़दम... लोरी पास आई।"
+    },
+    {
+     "emotion": "sharp whisper",
+     "text": "तीसरा क़दम... भूसा हिला!"
+    },
+    {
+     "speaker": "pinky",
+     "emotion": "scared, then brave",
+     "text": "मैं डरती नहीं... बाहर आओ!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "night",
+   "camera": "push_in",
+   "ambience": "night",
+   "particles": "fireflies",
+   "transition": "circleopen",
+   "background": "an Indian village farm at night with a big haystack and a small hay barn, thin mist, a big pale moon and a deep blue and purple sky",
+   "characters": [
+    {
+     "id": "pinky",
+     "x": 820,
+     "y": 955,
+     "height": 410,
+     "facing": "right",
+     "action": "idle",
+     "acts": [
+      {
+       "at": "line:2",
+       "do": "laugh"
+      }
+     ]
+    },
+    {
+     "id": "mirchi",
+     "x": 1100,
+     "y": 955,
+     "height": 300,
+     "facing": "left",
+     "action": "hop",
+     "enter": "pop"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "pop"
+    },
+    {
+     "at": "line:1",
+     "name": "twinkle"
+    },
+    {
+     "at": "line:2",
+     "name": "giggle"
+    }
+   ],
+   "narration": [
+    {
+     "emotion": "relieved, playful",
+     "text": "भूसे से निकला... मिर्ची तोता!"
+    },
+    {
+     "speaker": "mirchi",
+     "emotion": "cheeky, sing-song squawk",
+     "text": "लोरी-लोरी! ला-ला-ला!"
+    },
+    {
+     "speaker": "pinky",
+     "emotion": "relieved, laughing",
+     "text": "मिर्ची! तुमने दादाजी की नक़ल की!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "night",
+   "camera": "still",
+   "ambience": "night",
+   "particles": "none",
+   "transition": "fadeblack",
+   "background": "an Indian village farm at night with a big haystack and a small hay barn, thin mist, a big pale moon and a deep blue and purple sky",
+   "characters": [
+    {
+     "id": "pinky",
+     "x": 820,
+     "y": 955,
+     "height": 410,
+     "facing": "right",
+     "action": "idle",
+     "mood": "scared",
+     "acts": [
+      {
+       "at": "line:2",
+       "do": "shake"
+      }
+     ]
+    },
+    {
+     "id": "mirchi",
+     "x": 1100,
+     "y": 955,
+     "height": 300,
+     "facing": "left",
+     "action": "idle",
+     "mood": "scared",
+     "acts": [
+      {
+       "at": "line:3",
+       "do": "shake"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:1",
+     "name": "whoosh"
+    },
+    {
+     "at": "line:3",
+     "name": "drumroll"
+    }
+   ],
+   "narration": [
+    {
+     "emotion": "soft, slowing down",
+     "text": "पिंकी हँसी... मिर्ची ने चोंच बंद की..."
+    },
+    {
+     "emotion": "slow, chilling whisper",
+     "text": "पर लोरी... फिर शुरू हो गई।"
+    },
+    {
+     "speaker": "pinky",
+     "emotion": "frozen, scared whisper",
+     "text": "मिर्ची... अब कौन गा रहा है?"
+    },
+    {
+     "speaker": "mirchi",
+     "emotion": "tiny, scared squawk",
+     "text": "मैं नहीं... मैं नहीं!"
+    }
+   ]
+  }
+ ],
+ "thumbnail": {
+  "lines": [
+   "लोरी कौन",
+   "गाता है?!"
+  ],
+  "hero": "pinky",
+  "expr": "shock",
+  "colors": [
+   "#D6C9FF",
+   "#2A0F5C"
+  ],
+  "badge": "?",
+  "prop": "<g stroke=\"#1E0A40\" stroke-width=\"10\" stroke-linejoin=\"round\"><ellipse cx=\"1060\" cy=\"920\" rx=\"62\" ry=\"46\" fill=\"#FFD23F\" transform=\"rotate(-20 1060 920)\"/><ellipse cx=\"1220\" cy=\"880\" rx=\"62\" ry=\"46\" fill=\"#FFD23F\" transform=\"rotate(-20 1220 880)\"/><rect x=\"1102\" y=\"700\" width=\"20\" height=\"215\" fill=\"#FFD23F\"/><rect x=\"1262\" y=\"660\" width=\"20\" height=\"215\" fill=\"#FFD23F\"/><path d=\"M1102 700 L1282 660 L1282 720 L1102 760 Z\" fill=\"#FFD23F\"/></g><ellipse cx=\"1040\" cy=\"900\" rx=\"18\" ry=\"10\" fill=\"#FFF6C8\" opacity=\"0.8\"/><ellipse cx=\"1200\" cy=\"860\" rx=\"18\" ry=\"10\" fill=\"#FFF6C8\" opacity=\"0.8\"/>"
+ }
+}

@@ -1,0 +1,266 @@
+{
+ "date": "2026-12-22-1",
+ "format": "short",
+ "short_type": "twist",
+ "moral": "",
+ "music": "playful",
+ "narrator_gemini": {
+  "voice": "Leda",
+  "style": "a warm, playful Indian storyteller with perfect comic timing and a big heart, telling a funny, touching story to the whole family"
+ },
+ "hashtags": [
+  "#FunnyCartoon",
+  "#TwistEnding"
+ ],
+ "title": "Dadaji Ko ABCD Nahi Aati?! 📝😂 Master Laddu | Funny Hindi Cartoon #shorts",
+ "thumbnail_text": "दादाजी फ़ेल?!",
+ "description": "दादाजी को ABCD नहीं आती?! Master Laddu roz Dadaji ki class leta hai... aur Dadaji roz fail! A for Aam, B for Bakri! Par jab Laddu gaya, toh Dadaji ne kya khola? Aur aakhir mein Laddu ka raaz... dil khush kar dega!",
+ "tags": [
+  "hindi cartoon",
+  "funny cartoon",
+  "twist ending",
+  "dadaji",
+  "laddu",
+  "abcd",
+  "grandpa and grandson",
+  "family story",
+  "funny hindi story"
+ ],
+ "cta": "रोज़ नई मज़ेदार कहानी! सब्सक्राइब करो!",
+ "trend": "ABC / magic slate learning Shorts, flipped into a grandparent role-reversal with a double twist",
+ "scenes": [
+  {
+   "time_of_day": "day",
+   "camera": "push_in",
+   "ambience": "birds",
+   "particles": "none",
+   "transition": "fade",
+   "background": "a sunny Indian village courtyard with a blue painted house, a neem tree, a wooden charpai and flower pots",
+   "props": [
+    {
+     "id": "book",
+     "x": 960,
+     "size": 90
+    }
+   ],
+   "characters": [
+    {
+     "id": "laddu",
+     "x": 450,
+     "y": 955,
+     "height": 430,
+     "facing": "right",
+     "action": "walk",
+     "to_x": 820,
+     "then": "point"
+    },
+    {
+     "id": "dadaji",
+     "x": 1100,
+     "y": 955,
+     "height": 460,
+     "facing": "left",
+     "action": "idle",
+     "acts": [
+      {
+       "at": "line:2",
+       "do": "cheer"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "chime"
+    },
+    {
+     "at": "line:2",
+     "name": "boing"
+    },
+    {
+     "at": "line:3",
+     "name": "giggle"
+    }
+   ],
+   "narration": [
+    {
+     "emotion": "excited, playful",
+     "text": "मास्टर लड्डू की क्लास! और छात्र हैं... दादाजी!"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "strict, teacher-like",
+     "text": "दादाजी, बोलो... A फ़ॉर?"
+    },
+    {
+     "speaker": "dadaji",
+     "emotion": "proud, very confident",
+     "text": "A फ़ॉर... आम! B फ़ॉर... बकरी!"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "sighing, then giggling",
+     "text": "ग़लत! आप फिर से फेल!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "day",
+   "camera": "drift",
+   "ambience": "birds",
+   "particles": "none",
+   "transition": "smoothleft",
+   "background": "a sunny Indian village courtyard with a blue painted house, a neem tree, a wooden charpai and flower pots",
+   "props": [
+    {
+     "id": "book",
+     "x": 960,
+     "size": 110
+    }
+   ],
+   "characters": [
+    {
+     "id": "dadaji",
+     "x": 820,
+     "y": 955,
+     "height": 460,
+     "facing": "right",
+     "action": "idle",
+     "acts": [
+      {
+       "at": "line:2",
+       "do": "laugh"
+      }
+     ]
+    },
+    {
+     "id": "pinky",
+     "x": 1450,
+     "y": 955,
+     "height": 410,
+     "facing": "left",
+     "action": "run",
+     "to_x": 1100,
+     "then": "jump"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "slide_up"
+    },
+    {
+     "at": "line:1",
+     "name": "pop"
+    },
+    {
+     "at": "line:2",
+     "name": "giggle"
+    }
+   ],
+   "narration": [
+    {
+     "emotion": "sneaky, then surprised",
+     "text": "लड्डू गया... और दादाजी ने खोला... अंग्रेज़ी अख़बार!"
+    },
+    {
+     "speaker": "pinky",
+     "emotion": "shocked",
+     "text": "दादाजी! आपको तो सब आता है!"
+    },
+    {
+     "speaker": "dadaji",
+     "emotion": "cheeky whisper, then loving",
+     "text": "श्श्श! मास्टर जी को जीतने दो..."
+    }
+   ]
+  },
+  {
+   "time_of_day": "sunset",
+   "camera": "push_in",
+   "ambience": "birds",
+   "particles": "petals",
+   "transition": "dissolve",
+   "background": "a colourful Indian village lane with painted houses, a mango tree and bright doors in the afternoon",
+   "characters": [
+    {
+     "id": "laddu",
+     "x": 820,
+     "y": 955,
+     "height": 430,
+     "facing": "right",
+     "action": "idle",
+     "acts": [
+      {
+       "at": "line:1",
+       "do": "laugh"
+      }
+     ]
+    },
+    {
+     "id": "chintu",
+     "x": 1450,
+     "y": 955,
+     "height": 440,
+     "facing": "left",
+     "action": "walk",
+     "to_x": 1100,
+     "then": "idle",
+     "acts": [
+      {
+       "at": "line:3",
+       "do": "clap"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "giggle"
+    },
+    {
+     "at": "line:3",
+     "name": "chime"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "chintu",
+     "emotion": "teasing, giggling",
+     "text": "दादाजी को ABCD भी नहीं आती?"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "cheeky smile, whispering",
+     "text": "आती है! वो अख़बार पढ़ते हैं।"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "soft, loving",
+     "text": "पर ग़लत बोलकर वो बहुत हँसते हैं..."
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "proud, warm",
+     "text": "उस हँसी के लिए... मैं रोज़ मास्टर बनूँगा!"
+    }
+   ]
+  }
+ ],
+ "thumbnail": {
+  "lines": [
+   "दादाजी",
+   "फ़ेल हो गए?!"
+  ],
+  "hero": "dadaji",
+  "expr": "shock",
+  "prop3d": "book",
+  "colors": [
+   "#FFF4C2",
+   "#E8590C"
+  ],
+  "badge": "?"
+ }
+}
