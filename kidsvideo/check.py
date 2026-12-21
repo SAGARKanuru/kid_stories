@@ -110,10 +110,12 @@ def validate(story: dict) -> list[str]:
     mini = story.get("format") in ("mini", "short")
     if mini:
         n = sum(len(ln.get("text", "").split()) for sc in story.get("scenes", []) for ln in sc.get("narration", []))
-        if not 22 <= n <= 110:
-            errs.append(f"Short has {n} words; keep it 30-90 words (~20-40 seconds)")
-        if not 2 <= len(story.get("scenes", [])) <= 6:
-            errs.append("a Short needs 2-6 scenes")
+        chapter = bool(story.get("chapter"))  # a library chapter for the long compilations (chapters/), 45-100 s
+        if not 22 <= n <= (230 if chapter else 110):
+            errs.append(f"Short has {n} words; keep it 30-90 words (~20-40 seconds)" if not chapter else
+                        f"chapter has {n} words; keep it 80-220 words (~45-100 seconds)")
+        if not 2 <= len(story.get("scenes", [])) <= (8 if chapter else 6):
+            errs.append("a Short needs 2-6 scenes" if not chapter else "a chapter needs 2-8 scenes")
         if story.get("date", "") >= "2026-12-14":
             for i, sc in enumerate(story.get("scenes", [])):
                 if not sc.get("background"):

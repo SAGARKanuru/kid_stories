@@ -102,8 +102,8 @@ youtube:
   videos_per_day: 1               # at most this many long episodes upload per India day (each = video + its own Short)
   shorts: true                   # the daily Short: a vertical Short (< 60 s) of each episode's funniest part
   minis: true                    # standalone Hindi Shorts in minis/<date>-1, -2, -3 (full-screen, 20-40 s)
-  minis_per_run: 3
-  minis_publish_at: ["08:00", "13:00", "19:00"]   # India time; each Short goes public at the next free slot
+  minis_per_run: 3                # 2 new Shorts a day; 3 lets a backlog catch up
+  minis_publish_at: ["13:00", "19:00"]   # India time; 2 Shorts a day (funny + scary), each goes public at the next free slot
   shorts_backfill_per_run: 0     # Shorts for OLDER episodes: off, to keep one Short a day
   shorts_backfill_from_history: false  # true = also rebuild Shorts for deleted (October) episodes from git history
   playlists: true                # put every video into topic playlists (Learn Counting, Bedtime Stories, ...)
@@ -119,6 +119,12 @@ youtube:
     music_volume: 0.10
     delete_clips_after_upload: true
   playlist_id: ""                # optional: add each upload to this playlist
+
+# Long compilation videos (kidsvideo/compile.py) cut from the video library (kidsvideo/library.py):
+# Monday + Wednesday ~30 min funny, Friday 25-30 min scary. Plans live in compilations/<date>/compilation.json.
+compilations:
+  enabled: true
+  min_minutes: 18                # a compilation waits until the library has at least this much of its kind
 
 # Daily Hindi Shorts written in GitHub Actions with the Claude API (secret ANTHROPIC_API_KEY)
 writer:

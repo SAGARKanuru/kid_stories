@@ -1092,7 +1092,7 @@ def _vertical_overlays(story, segs, work, total):
 def make_vertical_short(ep_dir, story, segs, total):
     """Full-screen 1080x1920 Short: the middle of the (high-resolution) frame, title on top, big timed captions."""
     work = ep_dir / "build"
-    dur = min(total, 59.0)
+    dur = min(total, float(story.get("max_seconds", 59.0)))  # library chapters may run longer than a Short
     ovs = _vertical_overlays(story, segs, work, dur)
     args = ["ffmpeg", "-v", "error", "-y", "-t", f"{dur:.3f}", "-i", str(ep_dir / "video.mp4")]
     for path, _, _ in ovs:

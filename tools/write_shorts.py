@@ -1,6 +1,6 @@
 """Write today's 3 Hindi Shorts with the Claude API (needs the ANTHROPIC_API_KEY secret).
 
-Creates minis/<date>-1 (twist adventure), -2 (scary Short), -3 (heart twist), each a story.json that
+Creates minis/<date>-1 (funny Short) and -2 (scary Short), each a story.json that
 kidsvideo.run renders and uploads. Skips any that already exist.
 
     python tools/write_shorts.py            # today (India date)
@@ -21,16 +21,13 @@ import yaml  # noqa: E402
 from kidsvideo import ROOT  # noqa: E402
 from kidsvideo.check import validate  # noqa: E402
 
-KINDS = {1: "twist adventure (for everyone, short_type 'twist'): a mission, mystery object, treasure or plan, then a "
-            "surprise twist ending that flips everything AND reveals something true about people (friendship, family, "
-            "kindness) - follow 'Twist Shorts' and 'Make it the best' in the rules",
+KINDS = {1: "funny Short (for everyone, short_type 'twist', music 'playful'): a funny situation, adventure, plan or gag "
+            "with a surprise twist ending that flips everything AND has heart (friendship, family, kindness) - follow "
+            "'Twist Shorts' and 'Make it the best' in the rules",
          2: "scary Short (for everyone, short_type 'scary', music 'spooky', the hushed ghost-story narrator_gemini style "
             "from the rules): eerie night hook, dread that builds three times, a relief reveal, then ONE last chill in the "
             "final line that makes viewers want part 2 - real goosebumps but family-safe; follow 'Stories for everyone + "
-            "a scary story every day' in the rules",
-         3: "heart twist (for everyone, short_type 'twist'): it looks like one thing, the ending reveals a sweet or kind "
-            "truth that parents and grandparents feel too, finishing on a warm, quotable line - follow 'Twist Shorts' and "
-            "'Make it the best' in the rules"}
+            "a scary story every day' in the rules"}
 EXAMPLE_FILE = "minis/2026-12-19-1/story.json"  # the model twist Short (falls back to EXAMPLE below)
 
 EXAMPLE = {
@@ -121,7 +118,7 @@ def main():
         return
     ist = timezone(timedelta(hours=5, minutes=30))
     date = sys.argv[1] if len(sys.argv) > 1 else datetime.now(ist).strftime("%Y-%m-%d")
-    todo = [k for k in (1, 2, 3) if not (ROOT / "minis" / f"{date}-{k}" / "story.json").exists()]
+    todo = [k for k in (1, 2) if not (ROOT / "minis" / f"{date}-{k}" / "story.json").exists()]
     if not todo:
         print(f"Shorts for {date} already written")
         return
@@ -147,8 +144,8 @@ def main():
            "to_x; see 'Real 3D' in the rules, also for 'acts' and 3D 'props'); every line has an 'emotion'; sfx from: chime twinkle pop boing whoosh splash "
            "knock steps honk slide_up slide_down ding tada drumroll bonk zip jingle hiccup giggle bleat snore tummy "
            "whistle idea. Every Short needs a 'thumbnail' block (see 'Designed thumbnail' in the rules) with its own "
-           "words, prop and colours. Make each idea fresh, surprising and easy to follow without sound, with a twist that "
-           "also has heart (the scary one ends on a last chill instead). Every cta asks to subscribe with a reason; never "
+           "words, prop and colours. Make each idea fresh, surprising and easy to follow without sound; the funny one has a "
+           "twist with heart, the scary one ends on a last chill. Every cta asks to subscribe with a reason; never "
            "ask for comments. "
            'Answer as {"shorts": [story, ...]} in the order asked.')
     messages = [{"role": "user", "content": ask}]

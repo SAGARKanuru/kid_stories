@@ -234,6 +234,9 @@ def process_minis(cfg, upload: bool, limit: int = 1) -> int:
             meta = render_episode(ep)
             if not meta.get("short"):
                 raise RuntimeError("no Short was made")
+            from . import library
+            library.save(ep, story, Path(meta["short"]))
+            commit_files([library.DIR], f"Video library: {ep.name} [skip ci]")
             if upload:
                 from .upload import upload_short
                 info = upload_short(ep, story, cfg, None, next_short_slot(cfg))
@@ -324,6 +327,9 @@ def main():
         try:
             meta = render_episode(ep)
             print(f"  video ready: {meta['duration']:.0f}s")
+            from . import library
+            library.save(ep, story, Path(meta["video"]))
+            commit_files([library.DIR], f"Video library: {ep.name} [skip ci]")
             info = None
             if not args.no_upload:
                 stage = "upload"
@@ -349,6 +355,9 @@ def main():
     if not args.episode and cfg["youtube"].get("minis", False):
         shorts_made += process_minis(cfg, upload=not args.no_upload,
                                      limit=int(cfg["youtube"].get("minis_per_run", 1)))
+    if not args.episode and (cfg.get("compilations") or {}).get("enabled", True):
+        from .compile import process as compilations
+        compilations(cfg, upload=not args.no_upload)
     if not args.episode and cfg["youtube"].get("realistic", {}).get("enabled", False):
         from .clips import process as realistic
         shorts_made += realistic(cfg, upload=not args.no_upload)

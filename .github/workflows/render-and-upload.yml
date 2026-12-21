@@ -3,9 +3,9 @@ name: Render & upload episode
 on:
   push:
     branches: [main]
-    paths: ["episodes/**/story.json", "clips/**", "minis/**/story.json", "kidsvideo/**", "config.yaml", "requirements.txt"]
+    paths: ["episodes/**/story.json", "clips/**", "minis/**/story.json", "compilations/**/compilation.json", "kidsvideo/**", "config.yaml", "requirements.txt"]
   schedule:
-    - cron: "41 22 * * *"   # 04:11 India time: write today's 3 Hindi Shorts with the Claude API, render, upload
+    - cron: "41 22 * * *"   # 04:11 India time: write today's 2 Hindi Shorts with the Claude API, render, upload
   workflow_dispatch:
     inputs:
       episode:
@@ -22,6 +22,7 @@ concurrency:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   render:
@@ -90,6 +91,7 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           ARGS=""
           if [ -n "${{ github.event.inputs.episode }}" ]; then ARGS="--episode ${{ github.event.inputs.episode }}"; fi
@@ -105,7 +107,7 @@ jobs:
         run: |
           git config user.name "kids-story-bot"
           git config user.email "kids-story-bot@users.noreply.github.com"
-          git add data/history.json data/playlists.json data/shorts.json episodes/*/upload.json clips/*/upload.json minis/*/upload.json 2>/dev/null || true
+          git add data/history.json data/playlists.json data/shorts.json data/library episodes/*/upload.json clips/*/upload.json minis/*/upload.json compilations/*/upload.json compilations/*/build_items.json 2>/dev/null || true
           if ! git diff --cached --quiet; then
             git commit -m "Record uploaded episode [skip ci]"
             for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done

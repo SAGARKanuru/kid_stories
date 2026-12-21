@@ -1,0 +1,72 @@
+name: Render videos for the library
+
+# Renders chapters/ (library-only story parts for the long compilations) and the folders listed in
+# data/library_backfill.txt, WITHOUT uploading them, and keeps the finished videos in the "library" release.
+on:
+  push:
+    branches: [main]
+    paths: ["chapters/**/story.json", "data/library_backfill.txt"]
+  schedule:
+    - cron: "23 1 * * *"   # 06:53 India time, after the morning writing
+  workflow_dispatch:
+
+concurrency:
+  group: library
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Python for Blender (3D characters)
+        id: py3d
+        continue-on-error: true
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          update-environment: false
+
+      - name: Install Blender
+        continue-on-error: true   # without it the videos are made with the 2D characters
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 libice6
+          "${{ steps.py3d.outputs.python-path }}" -m venv "$HOME/blender"
+          "$HOME/blender/bin/pip" install -q bpy==5.3.1
+          "$HOME/blender/bin/python" -c "import bpy; print('Blender', bpy.app.version_string)"
+          echo "BLENDER_PYTHON=$HOME/blender/bin/python" >> "$GITHUB_ENV"
+
+      - name: Install ffmpeg, Cairo and espeak-ng
+        run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg libcairo2 espeak-ng libraqm0 libfribidi0 libharfbuzz0b
+
+      - name: Cache backup voice model
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: kokoro-82m-v1
+
+      - name: Install Python packages
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt
+
+      - name: Render for the library
+        env:
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python -m kidsvideo.library render 270

@@ -46,9 +46,9 @@ def build_description(story: dict, cfg: dict) -> str:
     tags = " ".join("#" + t.replace(" ", "") for t in story.get("tags", [])[:5])
     return (
         f"{story['description']}\n\n"
-        f"🌟 Moral of the story: {story['moral']}\n\n"
-        f"A new animated story every day from {cfg['channel_name']} — gentle, original tales for "
-        f"{cfg['story']['audience']}.\n\n"
+        + (f"🌟 Moral of the story: {story['moral']}\n\n" if story.get("moral") else "")
+        + f"A new animated story every day from {cfg['channel_name']} — original Hindi stories for "
+        f"the whole family.\n\n"
         f"{tags}"
     )[:4900]
 

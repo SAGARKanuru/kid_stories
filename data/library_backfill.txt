@@ -1,0 +1,27 @@
+# Older videos to render again (no upload) so they can go into the long compilations. One folder per line.
+# funny / heart Shorts
+minis/2026-12-13-2
+minis/2026-12-13-3
+minis/2026-12-14-2
+minis/2026-12-14-3
+minis/2026-12-15-3
+minis/2026-12-16-2
+minis/2026-12-16-3
+minis/2026-12-17-3
+minis/2026-12-18-2
+minis/2026-12-18-3
+minis/2026-12-19-1
+minis/2026-12-19-3
+minis/2026-12-20-1
+minis/2026-12-20-2
+minis/2026-12-20-3
+minis/2026-12-21-1
+minis/2026-12-21-2
+minis/2026-12-21-3
+minis/2026-12-21-4
+minis/2026-12-21-6
+# scary / spooky Shorts
+minis/2026-12-15-2
+minis/2026-12-17-2
+minis/2026-12-19-2
+minis/2026-12-21-5
