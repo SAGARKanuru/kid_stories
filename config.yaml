@@ -121,10 +121,10 @@ youtube:
   playlist_id: ""                # optional: add each upload to this playlist
 
 # Long compilation videos (kidsvideo/compile.py) cut from the video library (kidsvideo/library.py):
-# Monday + Wednesday ~30 min funny, Friday 25-30 min scary. Plans live in compilations/<date>/compilation.json.
+# Monday + Wednesday funny, Friday scary, each 4-6 minutes (always under 6 minutes). Plans live in compilations/<date>/compilation.json.
 compilations:
   enabled: true
-  min_minutes: 18                # a compilation waits until the library has at least this much of its kind
+  min_minutes: 4                 # a compilation waits until the library has at least this much of its kind
 
 # Daily Hindi Shorts written in GitHub Actions with the Claude API (secret ANTHROPIC_API_KEY)
 writer:

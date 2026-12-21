@@ -1,9 +1,9 @@
 """Long compilation videos cut from the video library (kidsvideo.library):
-Monday + Wednesday = ~30 min funny video, Friday = 25-30 min scary video.
+Monday + Wednesday = funny video, Friday = scary video, each 4-6 minutes (always under 6 minutes).
 
 The daily writer puts a plan in compilations/<date>/compilation.json:
-    {"date": "2026-12-25", "kind": "scary", "minutes": 28,
-     "title": "Purani Haveli Ka Raaz 👻 Poori Kahani | 30 Min Scary Hindi Story",
+    {"date": "2026-12-25", "kind": "scary", "minutes": 5.5,
+     "title": "Purani Haveli Ka Raaz 👻 Poori Kahani | Scary Hindi Story",
      "description": "...", "tags": [...], "thumbnail": {... like a Short's, see STORY_SPEC.md ...},
      "items": ["chapters/2026-12-25-scary-01", "chapters/2026-12-25-scary-02", ...]}   # optional, in this order
 After the listed items it fills up with library videos of the same kind (never used ones first, newest first,
@@ -23,7 +23,8 @@ from PIL import Image, ImageDraw, ImageFilter
 from . import ROOT, library, thumbs
 
 KINDS = {"funny": ["funny"], "scary": ["scary", "spooky-funny"]}
-CARD_S, INTRO_S, OUTRO_S = 2.2, 3.5, 5.0
+CARD_S, INTRO_S, OUTRO_S = 2.0, 3.0, 4.0
+MAX_S = 355  # owner's rule: every long video stays under 6 minutes
 W, H, FPS = 1920, 1080, 24
 ENC = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p", "-r", str(FPS),
        "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-ac", "2"]
@@ -50,8 +51,8 @@ def problems(plan: dict) -> list[str]:
         errs.append(f"kind must be one of {sorted(KINDS)}")
     if len(plan.get("title", "")) > 100:
         errs.append("title longer than 100 characters")
-    if not 10 <= float(plan.get("minutes", 30)) <= 60:
-        errs.append("minutes must be 10-60")
+    if not 3 <= float(plan.get("minutes", 5.5)) <= 5.9:
+        errs.append("minutes must be 3-5.9 (long videos stay under 6 minutes)")
     for it in plan.get("items", []):
         if not (ROOT / it / "story.json").exists():
             errs.append(f"item '{it}' has no story.json")
@@ -63,11 +64,14 @@ def problems(plan: dict) -> list[str]:
 def choose(plan: dict, folder: Path) -> tuple[list[dict], list[str]]:
     """Library records in play order, plus the listed items that are not rendered yet."""
     recs = {r["folder"]: r for r in library.records()}
-    target = float(plan.get("minutes", 30)) * 60
+    target = min(float(plan.get("minutes", 5.5)) * 60, MAX_S)
+    room = MAX_S - INTRO_S - OUTRO_S
     picked, missing, total = [], [], 0.0
     for it in plan.get("items", []):
         r = recs.get(it.rstrip("/"))
-        if r:
+        if r and total + r["duration"] + CARD_S > room:
+            print(f"  '{it}' left out: the video would be 6 minutes or longer")
+        elif r:
             picked.append(r)
             total += r["duration"] + CARD_S
         else:
@@ -85,7 +89,7 @@ def choose(plan: dict, folder: Path) -> tuple[list[dict], list[str]]:
     for r in fresh + old:
         if total >= target - 20:
             break
-        if total + r["duration"] > target + 90:
+        if total + r["duration"] + CARD_S > min(target + 30, room):
             continue
         picked.append(r)
         total += r["duration"] + CARD_S
@@ -154,11 +158,11 @@ def build(folder: Path, upload: bool = True, cfg=None) -> dict | None:
         return None
     picked, missing = choose(plan, folder)
     total = sum(r["duration"] + CARD_S for r in picked) + INTRO_S + OUTRO_S
-    need = float((cfg.get("compilations") or {}).get("min_minutes", 20)) * 60
+    need = float((cfg.get("compilations") or {}).get("min_minutes", 4)) * 60
     if missing and plan.get("date", "") >= ist_today():
         print(f"… compilation {folder.name} waits: {len(missing)} listed videos are still being rendered")
         return None
-    if total < min(need, float(plan.get("minutes", 30)) * 60 * 0.8):
+    if total < min(need, float(plan.get("minutes", 5.5)) * 60 * 0.8):
         print(f"::warning title=Compilation {folder.name} waits::only {total / 60:.1f} min of {plan['kind']} videos in "
               f"the library (needs {need / 60:.0f}); it uploads as soon as there is enough")
         return None
@@ -236,7 +240,7 @@ def main():
         thumbs.make(as_story(plan), folder / "thumbnail.jpg", vertical=False)
         picked, missing = choose(plan, folder)
         mins = sum(r["duration"] + CARD_S for r in picked) / 60
-        print(f"library now gives {len(picked)} videos, {mins:.1f} min (target {plan.get('minutes', 30)});"
+        print(f"library now gives {len(picked)} videos, {mins:.1f} min (target {plan.get('minutes', 5.5)}, always < 6);"
               f" not rendered yet: {missing or 'none'}")
         print(f"thumbnail: {folder / 'thumbnail.jpg'}")
         sys.exit(1 if errs else 0)

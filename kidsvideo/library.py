@@ -1,5 +1,5 @@
 """Video library: every finished video is kept as an asset of the GitHub release "library", so that the long
-compilation videos (Mon/Wed funny 30 min, Fri scary 25-30 min; see kidsvideo.compile) can be cut from them later.
+compilation videos (Mon/Wed funny, Fri scary, each under 6 minutes; see kidsvideo.compile) can be cut from them later.
 
 Each saved video has a small record in data/library/<name>.json (one file per video, so parallel jobs never clash):
     {"name": "minis-2026-12-21-4", "folder": "minis/2026-12-21-4", "kind": "funny", "aspect": "9:16",
