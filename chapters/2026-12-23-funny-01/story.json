@@ -1,0 +1,399 @@
+{
+ "date": "2026-12-23",
+ "format": "short",
+ "short_type": "twist",
+ "chapter": true,
+ "kind": "funny",
+ "max_seconds": 120,
+ "chapter_title": "Golu Ki Naukri: Chai Ki Dukaan",
+ "title": "Golu Ki Naukri: Chai Ki Dukaan",
+ "moral": "",
+ "music": "playful",
+ "narrator_gemini": {
+  "voice": "Leda",
+  "style": "a warm, playful Indian storyteller with perfect comic timing and a big heart, telling a funny, touching story to the whole family"
+ },
+ "description": "Golu ne Dadaji ki nayi pagdi kha li! Ab Golu ko naukri karni padegi. Pehli naukri: chai ki dukaan.",
+ "tags": [
+  "funny hindi stories",
+  "hindi cartoon",
+  "golu",
+  "golu ki naukri",
+  "laddu chintu"
+ ],
+ "scenes": [
+  {
+   "time_of_day": "day",
+   "camera": "push_in",
+   "ambience": "birds",
+   "particles": "none",
+   "transition": "fade",
+   "background": "a sunny Indian village courtyard with a blue painted house, a neem tree, a wooden charpai and flower pots",
+   "characters": [
+    {
+     "id": "dadaji",
+     "x": 820,
+     "y": 955,
+     "height": 460,
+     "facing": "right",
+     "action": "idle",
+     "mood": "shocked",
+     "acts": [
+      {
+       "at": "line:1",
+       "do": "shake"
+      }
+     ]
+    },
+    {
+     "id": "golu",
+     "x": 1450,
+     "y": 955,
+     "height": 250,
+     "facing": "left",
+     "action": "run",
+     "to_x": 1100,
+     "then": "eat"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "bonk"
+    },
+    {
+     "at": "line:2",
+     "name": "bleat"
+    }
+   ],
+   "narration": [
+    {
+     "emotion": "shocked, comic",
+     "text": "धड़ाम! दादाजी की नई पगड़ी... गोलू के मुँह में!"
+    },
+    {
+     "speaker": "dadaji",
+     "emotion": "shocked, comically wailing",
+     "text": "मेरी शहर वाली पगड़ी! पूरे पाँच सौ रुपये की!"
+    },
+    {
+     "speaker": "dadaji",
+     "emotion": "comically scolding",
+     "text": "गोलू! ये पगड़ी है... पालक नहीं!"
+    },
+    {
+     "speaker": "golu",
+     "emotion": "cheeky, chewing",
+     "text": "बा-आ-आ!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "day",
+   "camera": "drift",
+   "ambience": "birds",
+   "particles": "none",
+   "transition": "smoothleft",
+   "background": "a sunny Indian village courtyard with a blue painted house, a neem tree, a wooden charpai and flower pots",
+   "characters": [
+    {
+     "id": "laddu",
+     "x": 450,
+     "y": 955,
+     "height": 430,
+     "facing": "right",
+     "action": "walk",
+     "to_x": 820,
+     "then": "point"
+    },
+    {
+     "id": "golu",
+     "x": 1100,
+     "y": 955,
+     "height": 250,
+     "facing": "left",
+     "action": "idle",
+     "acts": [
+      {
+       "at": "line:2",
+       "do": "wobble"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:2",
+     "name": "boing"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "laddu",
+     "emotion": "serious, bossy",
+     "text": "गोलू! अब तुम्हें नौकरी करनी पड़ेगी!"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "determined",
+     "text": "पगड़ी के पैसे... तुम ख़ुद कमाओगे!"
+    },
+    {
+     "speaker": "golu",
+     "emotion": "confused",
+     "text": "बा?"
+    }
+   ]
+  },
+  {
+   "time_of_day": "day",
+   "camera": "push_in",
+   "ambience": "city",
+   "particles": "none",
+   "transition": "wipeleft",
+   "background": "a busy Indian village market with a tea stall under a bright striped awning, clay cups, a kettle and biscuit jars",
+   "characters": [
+    {
+     "id": "chintu",
+     "x": 450,
+     "y": 955,
+     "height": 440,
+     "facing": "right",
+     "action": "walk",
+     "to_x": 820,
+     "then": "point"
+    },
+    {
+     "id": "golu",
+     "x": 1100,
+     "y": 955,
+     "height": 250,
+     "facing": "left",
+     "action": "idle",
+     "acts": [
+      {
+       "at": "line:2",
+       "do": "hop"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "tada"
+    },
+    {
+     "at": "line:2",
+     "name": "jingle"
+    }
+   ],
+   "narration": [
+    {
+     "emotion": "excited, announcing",
+     "text": "पहली नौकरी... चाय की दुकान!"
+    },
+    {
+     "speaker": "chintu",
+     "emotion": "explaining, proud of his plan",
+     "text": "गोलू, बस घंटी बजाओ... ग्राहक बुलाओ!"
+    },
+    {
+     "speaker": "chintu",
+     "emotion": "dreamy, scheming",
+     "text": "ग्राहक आएँगे, पैसे आएँगे... पगड़ी आएगी!"
+    },
+    {
+     "emotion": "amazed",
+     "text": "टन-टन! गोलू ने घंटी बजाई... और लाइन लग गई!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "day",
+   "camera": "pull_out",
+   "ambience": "city",
+   "particles": "none",
+   "transition": "fade",
+   "background": "a busy Indian village market with a tea stall under a bright striped awning, clay cups, a kettle and biscuit jars",
+   "props": [
+    {
+     "id": "basket",
+     "x": 1180,
+     "size": 110
+    }
+   ],
+   "characters": [
+    {
+     "id": "chintu",
+     "x": 820,
+     "y": 955,
+     "height": 440,
+     "facing": "right",
+     "action": "cheer"
+    },
+    {
+     "id": "golu",
+     "x": 1100,
+     "y": 955,
+     "height": 250,
+     "facing": "left",
+     "action": "idle",
+     "acts": [
+      {
+       "at": "line:2",
+       "do": "eat"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:1",
+     "name": "drumroll"
+    },
+    {
+     "at": "line:2",
+     "name": "tummy"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "chintu",
+     "emotion": "overjoyed",
+     "text": "वाह! गोलू तो सुपरस्टार है!"
+    },
+    {
+     "emotion": "suspense, cheeky",
+     "text": "पर ग्राहक चाय माँगते रहे... और गोलू..."
+    },
+    {
+     "emotion": "comic shock",
+     "text": "बिस्कुट का पूरा डिब्बा खा गया!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "day",
+   "camera": "still",
+   "ambience": "city",
+   "particles": "none",
+   "transition": "fade",
+   "background": "a busy Indian village market with a tea stall under a bright striped awning, clay cups, a kettle and biscuit jars",
+   "characters": [
+    {
+     "id": "chintu",
+     "x": 820,
+     "y": 955,
+     "height": 440,
+     "facing": "right",
+     "action": "idle",
+     "mood": "shocked",
+     "acts": [
+      {
+       "at": "line:0",
+       "do": "shake"
+      }
+     ]
+    },
+    {
+     "id": "golu",
+     "x": 1100,
+     "y": 955,
+     "height": 250,
+     "facing": "left",
+     "action": "bounce"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:1",
+     "name": "bleat"
+    },
+    {
+     "at": "line:2",
+     "name": "slide_down"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "chintu",
+     "emotion": "panicking",
+     "text": "गोलू! बिस्कुट बेचने थे, खाने नहीं!"
+    },
+    {
+     "speaker": "chintu",
+     "emotion": "exasperated",
+     "text": "ये चाय की दुकान है, तुम्हारी रसोई नहीं!"
+    },
+    {
+     "speaker": "golu",
+     "emotion": "happy, very full",
+     "text": "बा-आ-आ!"
+    },
+    {
+     "emotion": "comic, dramatic",
+     "text": "चाय वाले ने हाथ जोड़े... नौकरी ख़त्म!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "sunset",
+   "camera": "push_in",
+   "ambience": "birds",
+   "particles": "leaves",
+   "transition": "fadeblack",
+   "background": "a colourful Indian village lane at sunset with painted houses, glowing windows and a mango tree",
+   "characters": [
+    {
+     "id": "laddu",
+     "x": 450,
+     "y": 955,
+     "height": 430,
+     "facing": "right",
+     "action": "walk",
+     "to_x": 820,
+     "then": "idle",
+     "acts": [
+      {
+       "at": "line:1",
+       "do": "laugh"
+      }
+     ]
+    },
+    {
+     "id": "golu",
+     "x": 1450,
+     "y": 955,
+     "height": 250,
+     "facing": "left",
+     "action": "walk",
+     "to_x": 1100,
+     "then": "hop"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:2",
+     "name": "idea"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "laddu",
+     "emotion": "sighing, then giggling",
+     "text": "पहली नौकरी... सिर्फ़ पाँच मिनट!"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "giggling, surprised",
+     "text": "पर चाय वाले ने कहा... ऐसी भीड़ कभी नहीं आई!"
+    },
+    {
+     "emotion": "cheeky, cliffhanger",
+     "text": "गोलू हार मानने वाला नहीं था... कल नई नौकरी!"
+    }
+   ]
+  }
+ ]
+}

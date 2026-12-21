@@ -1,0 +1,412 @@
+{
+ "date": "2026-12-23",
+ "format": "short",
+ "short_type": "twist",
+ "chapter": true,
+ "kind": "funny",
+ "max_seconds": 120,
+ "chapter_title": "Golu Ki Naukri: Cricket Ka Fielder",
+ "title": "Golu Ki Naukri: Cricket Ka Fielder",
+ "moral": "",
+ "music": "playful",
+ "narrator_gemini": {
+  "voice": "Leda",
+  "style": "a warm, playful Indian storyteller with perfect comic timing and a big heart, telling a funny, touching story to the whole family"
+ },
+ "description": "Doosri naukri: Pinky ki cricket team ka fielder! Par Golu gend pakadta nahi... sir se maarta hai!",
+ "tags": [
+  "funny hindi stories",
+  "hindi cartoon",
+  "golu",
+  "golu ki naukri",
+  "laddu chintu"
+ ],
+ "scenes": [
+  {
+   "time_of_day": "day",
+   "camera": "push_in",
+   "ambience": "birds",
+   "particles": "none",
+   "transition": "fade",
+   "background": "an Indian village cricket field on a sunny afternoon with a neem tree, stumps made of sticks and a low brick wall",
+   "props": [
+    {
+     "id": "bat",
+     "x": 700,
+     "size": 150
+    }
+   ],
+   "characters": [
+    {
+     "id": "pinky",
+     "x": 820,
+     "y": 955,
+     "height": 410,
+     "facing": "right",
+     "action": "point"
+    },
+    {
+     "id": "golu",
+     "x": 1450,
+     "y": 955,
+     "height": 250,
+     "facing": "left",
+     "action": "run",
+     "to_x": 1100,
+     "then": "hop"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "whistle"
+    },
+    {
+     "at": "line:2",
+     "name": "bleat"
+    }
+   ],
+   "narration": [
+    {
+     "emotion": "excited, announcing",
+     "text": "दूसरी नौकरी! पिंकी की क्रिकेट टीम को चाहिए... एक फ़ील्डर!"
+    },
+    {
+     "speaker": "pinky",
+     "emotion": "bossy, confident",
+     "text": "गोलू, गेंद आए तो पकड़ना! समझे?"
+    },
+    {
+     "speaker": "pinky",
+     "emotion": "encouraging",
+     "text": "और पगड़ी के पैसे भी मिलेंगे!"
+    },
+    {
+     "speaker": "golu",
+     "emotion": "eager",
+     "text": "बा-आ!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "day",
+   "camera": "pan_right",
+   "ambience": "birds",
+   "particles": "none",
+   "transition": "fade",
+   "background": "an Indian village cricket field on a sunny afternoon with a neem tree, stumps made of sticks and a low brick wall",
+   "props": [
+    {
+     "id": "ball",
+     "x": 960,
+     "size": 60
+    }
+   ],
+   "characters": [
+    {
+     "id": "laddu",
+     "x": 820,
+     "y": 955,
+     "height": 430,
+     "facing": "right",
+     "action": "idle",
+     "acts": [
+      {
+       "at": "line:1",
+       "do": "jump"
+      }
+     ]
+    },
+    {
+     "id": "golu",
+     "x": 1100,
+     "y": 955,
+     "height": 250,
+     "facing": "left",
+     "action": "idle",
+     "acts": [
+      {
+       "at": "line:1",
+       "do": "run",
+       "to_x": 1180
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:2",
+     "name": "zip"
+    }
+   ],
+   "narration": [
+    {
+     "emotion": "playful",
+     "text": "दूसरी टीम का बल्लेबाज़... लड्डू!"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "boastful",
+     "text": "आज मैं छक्का मारूँगा! पूरे गाँव में नाम होगा!"
+    },
+    {
+     "emotion": "fast, excited",
+     "text": "ठक! गेंद उड़ी... और गोलू दौड़ा!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "day",
+   "camera": "push_in",
+   "ambience": "birds",
+   "particles": "dust",
+   "transition": "fade",
+   "background": "an Indian village cricket field on a sunny afternoon with a neem tree, stumps made of sticks and a low brick wall",
+   "characters": [
+    {
+     "id": "laddu",
+     "x": 820,
+     "y": 955,
+     "height": 430,
+     "facing": "right",
+     "action": "idle",
+     "acts": [
+      {
+       "at": "line:2",
+       "do": "laugh"
+      }
+     ]
+    },
+    {
+     "id": "golu",
+     "x": 1100,
+     "y": 955,
+     "height": 250,
+     "facing": "left",
+     "action": "jump"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "boing"
+    },
+    {
+     "at": "line:1",
+     "name": "whoosh"
+    },
+    {
+     "at": "line:2",
+     "name": "giggle"
+    }
+   ],
+   "narration": [
+    {
+     "emotion": "comic shock",
+     "text": "गोलू ने गेंद पकड़ी नहीं... सिर से मारी! बोइंग!"
+    },
+    {
+     "emotion": "amazed",
+     "text": "गेंद सीधी... बाउंड्री के पार!"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "laughing, cheeky",
+     "text": "छक्का! धन्यवाद, गोलू!"
+    },
+    {
+     "speaker": "golu",
+     "emotion": "proud, clueless",
+     "text": "बा-आ-आ!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "day",
+   "camera": "push_in",
+   "ambience": "birds",
+   "particles": "none",
+   "transition": "fade",
+   "background": "an Indian village cricket field on a sunny afternoon with a neem tree, stumps made of sticks and a low brick wall",
+   "characters": [
+    {
+     "id": "pinky",
+     "x": 820,
+     "y": 955,
+     "height": 410,
+     "facing": "right",
+     "action": "idle",
+     "mood": "shocked",
+     "acts": [
+      {
+       "at": "line:0",
+       "do": "shake"
+      }
+     ]
+    },
+    {
+     "id": "golu",
+     "x": 1100,
+     "y": 955,
+     "height": 250,
+     "facing": "left",
+     "action": "idle",
+     "acts": [
+      {
+       "at": "line:1",
+       "do": "jump"
+      },
+      {
+       "at": "line:2",
+       "do": "jump"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:1",
+     "name": "boing"
+    },
+    {
+     "at": "line:2",
+     "name": "boing"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "pinky",
+     "emotion": "shocked, eye-rolling",
+     "text": "गोलू! तुम किसकी टीम में हो?!"
+    },
+    {
+     "speaker": "pinky",
+     "emotion": "exasperated",
+     "text": "गोलू! पकड़ना था... मारना नहीं!"
+    },
+    {
+     "emotion": "comic, faster",
+     "text": "फिर दूसरी गेंद... बोइंग! फिर छक्का!"
+    },
+    {
+     "emotion": "comic, even faster",
+     "text": "तीसरी गेंद... बोइंग! एक और छक्का!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "day",
+   "camera": "pull_out",
+   "ambience": "birds",
+   "particles": "confetti",
+   "transition": "fade",
+   "background": "an Indian village cricket field on a sunny afternoon with a neem tree, stumps made of sticks and a low brick wall",
+   "characters": [
+    {
+     "id": "laddu",
+     "x": 820,
+     "y": 955,
+     "height": 430,
+     "facing": "right",
+     "action": "dance"
+    },
+    {
+     "id": "pinky",
+     "x": 1100,
+     "y": 955,
+     "height": 410,
+     "facing": "left",
+     "action": "idle",
+     "acts": [
+      {
+       "at": "line:1",
+       "do": "point"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "tada"
+    },
+    {
+     "at": "line:1",
+     "name": "whistle"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "laddu",
+     "emotion": "overjoyed",
+     "text": "मेरी टीम जीत गई! गोलू ज़िंदाबाद!"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "cheeky, laughing",
+     "text": "गोलू, कल से तुम मेरी टीम में!"
+    },
+    {
+     "speaker": "pinky",
+     "emotion": "fake strict, then giggling",
+     "text": "गोलू... तुम्हारी नौकरी... ख़त्म!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "sunset",
+   "camera": "push_in",
+   "ambience": "birds",
+   "particles": "leaves",
+   "transition": "fadeblack",
+   "background": "a colourful Indian village lane at sunset with painted houses, glowing windows and a mango tree",
+   "characters": [
+    {
+     "id": "pinky",
+     "x": 450,
+     "y": 955,
+     "height": 410,
+     "facing": "right",
+     "action": "walk",
+     "to_x": 820,
+     "then": "idle",
+     "acts": [
+      {
+       "at": "line:1",
+       "do": "laugh"
+      }
+     ]
+    },
+    {
+     "id": "golu",
+     "x": 1100,
+     "y": 955,
+     "height": 250,
+     "facing": "left",
+     "action": "hop"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:2",
+     "name": "slide_down"
+    }
+   ],
+   "narration": [
+    {
+     "emotion": "warm",
+     "text": "पिंकी ने गोलू के सिर पर हाथ फेरा..."
+    },
+    {
+     "speaker": "pinky",
+     "emotion": "giggling, loving",
+     "text": "फ़ील्डर बेकार... पर सिर से छक्का? कमाल का!"
+    },
+    {
+     "emotion": "comic sigh, cliffhanger",
+     "text": "दो नौकरियाँ गईं... और पगड़ी के पैसे? अब भी ज़ीरो!"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,393 @@
+{
+ "date": "2026-12-25",
+ "format": "short",
+ "short_type": "scary",
+ "chapter": true,
+ "kind": "scary",
+ "max_seconds": 120,
+ "chapter_title": "Kohre Ki Ghanti: Kohre Mein Aankhein",
+ "title": "Kohre Ki Ghanti: Kohre Mein Aankhein",
+ "moral": "",
+ "music": "spooky",
+ "narrator_gemini": {
+  "voice": "Leda",
+  "style": "a hushed, gripping Indian ghost-story teller at night, slow eerie pauses, building suspense, then a playful relief, then a chilling whisper"
+ },
+ "description": "Agli raat Dadaji bhi saath aaye. Kuen ke paas teen baar ghanti baji... aur kohre mein do chamakti aankhein!",
+ "tags": [
+  "scary hindi story",
+  "darawani kahani",
+  "kohre ki ghanti",
+  "raat ka raaz"
+ ],
+ "series": "kohre-ki-ghanti",
+ "part": 2,
+ "scenes": [
+  {
+   "time_of_day": "night",
+   "camera": "push_in",
+   "ambience": "night",
+   "particles": "none",
+   "transition": "fadeblack",
+   "background": "a misty Indian village courtyard on a foggy winter night with a blue painted house, a neem tree, a pale moon and a deep blue sky",
+   "characters": [
+    {
+     "id": "laddu",
+     "x": 820,
+     "y": 955,
+     "height": 430,
+     "facing": "right",
+     "action": "idle",
+     "mood": "worried"
+    },
+    {
+     "id": "dadaji",
+     "x": 1450,
+     "y": 955,
+     "height": 460,
+     "facing": "left",
+     "action": "walk",
+     "to_x": 1100,
+     "then": "idle",
+     "acts": [
+      {
+       "at": "line:1",
+       "do": "laugh"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:1",
+     "name": "steps"
+    }
+   ],
+   "narration": [
+    {
+     "emotion": "hushed",
+     "text": "अगली रात... लड्डू ने सब दादाजी को बताया।"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "scared, pleading",
+     "text": "दादाजी, घंटी अपने आप बजती है... सच में!"
+    },
+    {
+     "speaker": "dadaji",
+     "emotion": "amused, then brave",
+     "text": "घंटी अपने आप? हो हो... आज मैं भी चलूँगा!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "night",
+   "camera": "push_in",
+   "ambience": "wind",
+   "particles": "none",
+   "transition": "fade",
+   "background": "an old stone well in an Indian village field on a foggy winter night with a bare tree, thick mist, frost on the grass and a pale moon",
+   "props": [
+    {
+     "id": "lantern",
+     "x": 960,
+     "size": 100
+    }
+   ],
+   "characters": [
+    {
+     "id": "laddu",
+     "x": 450,
+     "y": 955,
+     "height": 430,
+     "facing": "right",
+     "action": "walk",
+     "to_x": 820,
+     "then": "idle",
+     "mood": "scared"
+    },
+    {
+     "id": "dadaji",
+     "x": 1100,
+     "y": 955,
+     "height": 460,
+     "facing": "left",
+     "action": "idle",
+     "mood": "curious"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:1",
+     "name": "jingle"
+    }
+   ],
+   "narration": [
+    {
+     "emotion": "slow, eerie",
+     "text": "आधी रात... कुएँ के पास... सब चुप।"
+    },
+    {
+     "emotion": "hushed whisper",
+     "text": "लालटेन धीमी... साँसें भी धीमी।"
+    },
+    {
+     "emotion": "hushed whisper",
+     "text": "टन... पहली घंटी। दूर से।"
+    },
+    {
+     "speaker": "dadaji",
+     "emotion": "calm, then unsure",
+     "text": "हवा होगी, बेटा... बस हवा।"
+    }
+   ]
+  },
+  {
+   "time_of_day": "night",
+   "camera": "drift",
+   "ambience": "wind",
+   "particles": "none",
+   "transition": "fade",
+   "background": "an old stone well in an Indian village field on a foggy winter night with a bare tree, thick mist, frost on the grass and a pale moon",
+   "props": [
+    {
+     "id": "lantern",
+     "x": 960,
+     "size": 100
+    }
+   ],
+   "characters": [
+    {
+     "id": "laddu",
+     "x": 820,
+     "y": 955,
+     "height": 430,
+     "facing": "right",
+     "action": "idle",
+     "mood": "scared",
+     "acts": [
+      {
+       "at": "line:1",
+       "do": "shake"
+      }
+     ]
+    },
+    {
+     "id": "dadaji",
+     "x": 1100,
+     "y": 955,
+     "height": 460,
+     "facing": "left",
+     "action": "idle",
+     "mood": "worried"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "jingle"
+    },
+    {
+     "at": "line:1",
+     "name": "whoosh"
+    }
+   ],
+   "narration": [
+    {
+     "emotion": "tense, building",
+     "text": "टन-टन... दूसरी घंटी। पास से।"
+    },
+    {
+     "emotion": "chilling whisper",
+     "text": "तभी किसी ने लड्डू की शॉल... धीरे से खींची!"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "scared whisper",
+     "text": "दादाजी! किसी ने मुझे छुआ!"
+    },
+    {
+     "speaker": "dadaji",
+     "emotion": "unsure whisper",
+     "text": "शायद... कोई झाड़ी होगी।"
+    }
+   ]
+  },
+  {
+   "time_of_day": "night",
+   "camera": "still",
+   "ambience": "wind",
+   "particles": "none",
+   "transition": "fadeblack",
+   "background": "an old stone well in an Indian village field on a foggy winter night with a bare tree, thick mist, frost on the grass and a pale moon",
+   "characters": [
+    {
+     "id": "laddu",
+     "x": 820,
+     "y": 955,
+     "height": 430,
+     "facing": "right",
+     "action": "idle",
+     "mood": "scared"
+    },
+    {
+     "id": "dadaji",
+     "x": 1100,
+     "y": 955,
+     "height": 460,
+     "facing": "left",
+     "action": "give",
+     "mood": "worried"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "jingle"
+    },
+    {
+     "at": "line:1",
+     "name": "whoosh"
+    }
+   ],
+   "narration": [
+    {
+     "emotion": "sharp whisper",
+     "text": "टन-टन-टन... तीसरी घंटी... बिल्कुल पीछे!"
+    },
+    {
+     "emotion": "sudden, eerie",
+     "text": "और फ़्फ़ू... हवा ने लालटेन बुझा दी!"
+    },
+    {
+     "speaker": "dadaji",
+     "emotion": "whispering, protective",
+     "text": "घबराओ मत... मैं यहीं हूँ।"
+    }
+   ]
+  },
+  {
+   "time_of_day": "night",
+   "camera": "push_in",
+   "ambience": "wind",
+   "particles": "fireflies",
+   "transition": "fade",
+   "background": "an old stone well in an Indian village field on a foggy winter night with a bare tree, thick mist, frost on the grass and a pale moon",
+   "characters": [
+    {
+     "id": "laddu",
+     "x": 820,
+     "y": 955,
+     "height": 430,
+     "facing": "right",
+     "action": "idle",
+     "mood": "scared",
+     "acts": [
+      {
+       "at": "line:2",
+       "do": "shake"
+      }
+     ]
+    },
+    {
+     "id": "dadaji",
+     "x": 1100,
+     "y": 955,
+     "height": 460,
+     "facing": "left",
+     "action": "idle",
+     "mood": "shocked"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:1",
+     "name": "drumroll"
+    }
+   ],
+   "narration": [
+    {
+     "emotion": "slow, building suspense",
+     "text": "तभी कोहरे में... नीचे ज़मीन के पास..."
+    },
+    {
+     "emotion": "slow, chilling",
+     "text": "दो चमकती आँखें... उन्हें देख रही थीं।"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "frozen, scared whisper",
+     "text": "द-दादाजी... वो क्या है?"
+    },
+    {
+     "speaker": "dadaji",
+     "emotion": "whispering, protective",
+     "text": "श्श्श... हिलना मत।"
+    }
+   ]
+  },
+  {
+   "time_of_day": "night",
+   "camera": "still",
+   "ambience": "wind",
+   "particles": "none",
+   "transition": "fadeblack",
+   "background": "an old stone well in an Indian village field on a foggy winter night with a bare tree, thick mist, frost on the grass and a pale moon",
+   "characters": [
+    {
+     "id": "laddu",
+     "x": 820,
+     "y": 955,
+     "height": 430,
+     "facing": "right",
+     "action": "idle",
+     "mood": "scared"
+    },
+    {
+     "id": "dadaji",
+     "x": 1100,
+     "y": 955,
+     "height": 460,
+     "facing": "left",
+     "action": "idle",
+     "mood": "scared",
+     "acts": [
+      {
+       "at": "line:1",
+       "do": "shake"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:1",
+     "name": "whoosh"
+    },
+    {
+     "at": "line:2",
+     "name": "jingle"
+    }
+   ],
+   "narration": [
+    {
+     "emotion": "slow, eerie",
+     "text": "आँखें झपकीं... एक बार... दो बार..."
+    },
+    {
+     "emotion": "sudden whisper",
+     "text": "और फिर... गायब!"
+    },
+    {
+     "emotion": "slow, chilling whisper",
+     "text": "पीछे रह गई... बस एक आवाज़... टन।"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "tiny scared whisper",
+     "text": "दादाजी... वो फिर आएगा?"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,387 @@
+{
+ "date": "2026-12-23",
+ "format": "short",
+ "short_type": "twist",
+ "chapter": true,
+ "kind": "funny",
+ "max_seconds": 120,
+ "chapter_title": "Golu Ki Naukri: Dadaji Ka Baag",
+ "title": "Golu Ki Naukri: Dadaji Ka Baag",
+ "moral": "",
+ "music": "playful",
+ "narrator_gemini": {
+  "voice": "Leda",
+  "style": "a warm, playful Indian storyteller with perfect comic timing and a big heart, telling a funny, touching story to the whole family"
+ },
+ "description": "Teesri naukri sabse anokhi: Dadaji ka ghaas bhara baag! Aur aakhir mein Dadaji ne pagdi ka asli raaz bataya.",
+ "tags": [
+  "funny hindi stories",
+  "hindi cartoon",
+  "golu",
+  "golu ki naukri",
+  "laddu chintu"
+ ],
+ "scenes": [
+  {
+   "time_of_day": "day",
+   "camera": "drift",
+   "ambience": "birds",
+   "particles": "none",
+   "transition": "fade",
+   "background": "an overgrown Indian village garden full of tall wild grass and weeds, a guava tree and a little wooden gate",
+   "characters": [
+    {
+     "id": "laddu",
+     "x": 820,
+     "y": 955,
+     "height": 430,
+     "facing": "right",
+     "action": "sit",
+     "mood": "tired"
+    },
+    {
+     "id": "chintu",
+     "x": 1100,
+     "y": 955,
+     "height": 440,
+     "facing": "left",
+     "action": "sit",
+     "mood": "sad"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:2",
+     "name": "tummy"
+    }
+   ],
+   "narration": [
+    {
+     "emotion": "tired, slow",
+     "text": "तीसरा दिन... लड्डू और चिंटू थक कर बैठ गए।"
+    },
+    {
+     "speaker": "chintu",
+     "emotion": "sad, tired",
+     "text": "गोलू को अब कोई नौकरी नहीं देगा!"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "worried, sighing",
+     "text": "और पगड़ी के पैसे? मेरी गुल्लक में बस दस रुपये!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "day",
+   "camera": "push_in",
+   "ambience": "birds",
+   "particles": "none",
+   "transition": "smoothleft",
+   "background": "an overgrown Indian village garden full of tall wild grass and weeds, a guava tree and a little wooden gate",
+   "characters": [
+    {
+     "id": "dadaji",
+     "x": 820,
+     "y": 955,
+     "height": 460,
+     "facing": "right",
+     "action": "idle",
+     "mood": "tired",
+     "acts": [
+      {
+       "at": "line:1",
+       "do": "wobble"
+      }
+     ]
+    },
+    {
+     "id": "golu",
+     "x": 1450,
+     "y": 955,
+     "height": 250,
+     "facing": "left",
+     "action": "walk",
+     "to_x": 1100,
+     "then": "idle"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:2",
+     "name": "twinkle"
+    }
+   ],
+   "narration": [
+    {
+     "emotion": "playful",
+     "text": "उधर दादाजी का बाग़... घास से भरा पड़ा था।"
+    },
+    {
+     "speaker": "dadaji",
+     "emotion": "tired, groaning",
+     "text": "हाय मेरी कमर! इतनी घास कौन काटेगा?"
+    },
+    {
+     "emotion": "excited, sneaky",
+     "text": "तभी गोलू की आँखें चमकीं... घास!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "day",
+   "camera": "pull_out",
+   "ambience": "birds",
+   "particles": "leaves",
+   "transition": "fade",
+   "background": "an overgrown Indian village garden full of tall wild grass and weeds, a guava tree and a little wooden gate",
+   "characters": [
+    {
+     "id": "dadaji",
+     "x": 820,
+     "y": 955,
+     "height": 460,
+     "facing": "right",
+     "action": "idle",
+     "acts": [
+      {
+       "at": "line:1",
+       "do": "clap"
+      }
+     ]
+    },
+    {
+     "id": "golu",
+     "x": 1100,
+     "y": 955,
+     "height": 250,
+     "facing": "left",
+     "action": "eat"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "zip"
+    },
+    {
+     "at": "line:2",
+     "name": "bleat"
+    }
+   ],
+   "narration": [
+    {
+     "emotion": "fast, delighted",
+     "text": "कुर-कुर-कुर! गोलू ने सारी घास... चट कर दी!"
+    },
+    {
+     "speaker": "dadaji",
+     "emotion": "amazed, delighted",
+     "text": "वाह गोलू! ये तो सबसे अच्छी नौकरी है!"
+    },
+    {
+     "speaker": "golu",
+     "emotion": "proud",
+     "text": "बा-आ-आ!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "day",
+   "camera": "push_in",
+   "ambience": "birds",
+   "particles": "none",
+   "transition": "fade",
+   "background": "an overgrown Indian village garden full of tall wild grass and weeds, a guava tree and a little wooden gate",
+   "props": [
+    {
+     "id": "carrot",
+     "x": 960,
+     "size": 90
+    }
+   ],
+   "characters": [
+    {
+     "id": "dadaji",
+     "x": 820,
+     "y": 955,
+     "height": 460,
+     "facing": "right",
+     "action": "give"
+    },
+    {
+     "id": "golu",
+     "x": 1100,
+     "y": 955,
+     "height": 250,
+     "facing": "left",
+     "action": "idle",
+     "acts": [
+      {
+       "at": "line:1",
+       "do": "run",
+       "to_x": 1180
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "ding"
+    },
+    {
+     "at": "line:1",
+     "name": "zip"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "dadaji",
+     "emotion": "proud, warm",
+     "text": "ये लो, तुम्हारी पहली तनख़्वाह... एक गाजर!"
+    },
+    {
+     "emotion": "surprised",
+     "text": "पर गोलू ने गाजर नहीं खाई... वो भागा!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "sunset",
+   "camera": "push_in",
+   "ambience": "birds",
+   "particles": "none",
+   "transition": "fade",
+   "background": "a colourful Indian village lane at sunset with painted houses, glowing windows and a mango tree",
+   "props": [
+    {
+     "id": "carrot",
+     "x": 960,
+     "size": 80
+    }
+   ],
+   "characters": [
+    {
+     "id": "laddu",
+     "x": 820,
+     "y": 955,
+     "height": 430,
+     "facing": "right",
+     "action": "idle",
+     "mood": "sad",
+     "acts": [
+      {
+       "at": "line:1",
+       "do": "shake"
+      }
+     ]
+    },
+    {
+     "id": "golu",
+     "x": 1450,
+     "y": 955,
+     "height": 250,
+     "facing": "left",
+     "action": "run",
+     "to_x": 1100,
+     "then": "give"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:2",
+     "name": "chime"
+    }
+   ],
+   "narration": [
+    {
+     "emotion": "warm, surprised",
+     "text": "सीधा लड्डू के पास... और गाजर उसके हाथ में!"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "touched, soft",
+     "text": "गोलू... ये पगड़ी के पैसे... मेरे लिए?"
+    },
+    {
+     "speaker": "golu",
+     "emotion": "soft, loving",
+     "text": "बा-आ।"
+    }
+   ]
+  },
+  {
+   "time_of_day": "sunset",
+   "camera": "push_in",
+   "ambience": "birds",
+   "particles": "petals",
+   "transition": "dissolve",
+   "background": "a sunny Indian village courtyard with a blue painted house, a neem tree, a wooden charpai and flower pots at sunset",
+   "characters": [
+    {
+     "id": "dadaji",
+     "x": 1100,
+     "y": 955,
+     "height": 460,
+     "facing": "left",
+     "action": "idle",
+     "acts": [
+      {
+       "at": "line:3",
+       "do": "laugh"
+      }
+     ]
+    },
+    {
+     "id": "laddu",
+     "x": 450,
+     "y": 955,
+     "height": 430,
+     "facing": "right",
+     "action": "walk",
+     "to_x": 820,
+     "then": "idle",
+     "acts": [
+      {
+       "at": "line:2",
+       "do": "jump"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "giggle"
+    },
+    {
+     "at": "line:3",
+     "name": "tada"
+    }
+   ],
+   "narration": [
+    {
+     "speaker": "dadaji",
+     "emotion": "cheeky whisper",
+     "text": "सच बताऊँ? वो नई पगड़ी बहुत चुभती थी!"
+    },
+    {
+     "speaker": "dadaji",
+     "emotion": "loving, nostalgic",
+     "text": "ये पुरानी पगड़ी... तुम्हारी दादी ने बाँधी थी।"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "shocked, then laughing",
+     "text": "मतलब गोलू ने... आपकी मदद की थी?!"
+    },
+    {
+     "speaker": "dadaji",
+     "emotion": "big belly laugh",
+     "text": "हो हो हो! गोलू की नौकरी... पक्की!"
+    }
+   ]
+  }
+ ]
+}
