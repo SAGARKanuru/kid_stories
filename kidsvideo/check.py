@@ -44,7 +44,8 @@ def validate(story: dict) -> list[str]:
         for cid in sorted(used & retired - set(extra)):
             errs.append(f"'{cid}' has retired - use the current cast in characters/*.json")
     known |= retired
-    errs += thumbs.problems(story)
+    if not story.get("chapter"):  # library chapters are never uploaded alone, so they need no thumbnail
+        errs += thumbs.problems(story)
     words = 0
     for i, sc in enumerate(story.get("scenes", [])):
         tag = f"scene {i + 1}"
