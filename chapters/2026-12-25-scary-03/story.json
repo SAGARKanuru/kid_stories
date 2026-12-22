@@ -1,0 +1,378 @@
+{
+ "date": "2026-12-25",
+ "format": "short",
+ "short_type": "scary",
+ "chapter": true,
+ "kind": "scary",
+ "max_seconds": 120,
+ "moral": "",
+ "music": "spooky",
+ "narrator_gemini": {
+  "voice": "Leda",
+  "style": "a hushed, gripping Indian ghost-story teller at night, slow eerie pauses, building suspense, then a playful relief, then a chilling whisper"
+ },
+ "series": "kohre-ki-ghanti",
+ "part": 3,
+ "chapter_title": "Kohre Ki Ghanti: Gayab Ghanti",
+ "title": "Kohre Ki Ghanti: Gayab Ghanti",
+ "description": "Chintu ne kuen ke chaaron taraf aata bichhaya. Subah do alag nishaan mile... aur Golu ki ghanti gayab!",
+ "tags": [
+  "scary hindi story",
+  "darawani kahani",
+  "kohre ki ghanti",
+  "raat ka raaz"
+ ],
+ "scenes": [
+  {
+   "time_of_day": "day",
+   "camera": "push_in",
+   "ambience": "birds",
+   "particles": "none",
+   "transition": "fadeblack",
+   "background": "a sunny Indian village courtyard on a cold winter day with a blue painted house, a neem tree and a sack of flour",
+   "characters": [
+    {
+     "id": "chintu",
+     "x": 1450,
+     "y": 955,
+     "height": 420,
+     "facing": "left",
+     "action": "run",
+     "to_x": 1100,
+     "then": "jump"
+    },
+    {
+     "id": "laddu",
+     "x": 820,
+     "y": 955,
+     "height": 430,
+     "facing": "right",
+     "action": "idle",
+     "mood": "worried"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:1",
+     "name": "idea"
+    },
+    {
+     "at": "line:3",
+     "name": "tummy"
+    }
+   ],
+   "narration": [
+    {
+     "emotion": "hushed, then a little brighter",
+     "text": "अगले दिन... चिंटू को आया एक आइडिया!"
+    },
+    {
+     "speaker": "chintu",
+     "emotion": "excited whisper",
+     "text": "आइडिया! कुएँ के चारों ओर आटा बिछाओ!"
+    },
+    {
+     "speaker": "chintu",
+     "emotion": "proud, clever",
+     "text": "जो भी आएगा... उसके निशान पकड़े जाएँगे!"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "worried, then sulky",
+     "text": "आटा? मेरी रोटी का आटा?!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "morning",
+   "camera": "drift",
+   "ambience": "wind",
+   "particles": "none",
+   "transition": "fade",
+   "background": "an old stone well in an Indian village field on a cold misty winter morning with a bare tree, frost on the grass and white flour spread on the ground",
+   "characters": [
+    {
+     "id": "laddu",
+     "x": 450,
+     "y": 955,
+     "height": 430,
+     "facing": "right",
+     "action": "walk",
+     "to_x": 820,
+     "then": "point"
+    },
+    {
+     "id": "chintu",
+     "x": 1100,
+     "y": 955,
+     "height": 420,
+     "facing": "left",
+     "action": "idle",
+     "mood": "shocked",
+     "acts": [
+      {
+       "at": "line:2",
+       "do": "shake"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "steps"
+    },
+    {
+     "at": "line:2",
+     "name": "drumroll"
+    }
+   ],
+   "narration": [
+    {
+     "emotion": "hushed, slow",
+     "text": "सुबह... आटे पर निशान थे।"
+    },
+    {
+     "emotion": "chilling whisper",
+     "text": "छोटे-छोटे खुर... और उनके पास... नन्हे पंजों की खरोंचें!"
+    },
+    {
+     "speaker": "chintu",
+     "emotion": "shocked whisper",
+     "text": "दो अलग निशान... मतलब... दो मेहमान!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "morning",
+   "camera": "push_in",
+   "ambience": "birds",
+   "particles": "none",
+   "transition": "smoothleft",
+   "background": "a small goat shed with hay in an Indian village farm on a cold misty winter morning, a wooden fence and soft sunlight",
+   "characters": [
+    {
+     "id": "laddu",
+     "x": 450,
+     "y": 955,
+     "height": 430,
+     "facing": "right",
+     "action": "run",
+     "to_x": 820,
+     "then": "idle",
+     "mood": "shocked"
+    },
+    {
+     "id": "golu",
+     "x": 1100,
+     "y": 955,
+     "height": 250,
+     "facing": "left",
+     "action": "idle",
+     "mood": "worried"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "steps"
+    },
+    {
+     "at": "line:2",
+     "name": "bleat"
+    }
+   ],
+   "narration": [
+    {
+     "emotion": "tense",
+     "text": "लड्डू भागा... सीधा गोलू के बाड़े में।"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "shocked",
+     "text": "गोलू! तुम्हारी घंटी... कहाँ गई?!"
+    },
+    {
+     "speaker": "golu",
+     "emotion": "confused, tiny bleat",
+     "text": "बा-आ...?"
+    },
+    {
+     "emotion": "chilling whisper",
+     "text": "गोलू के गले में... बस ख़ाली पट्टा।"
+    }
+   ]
+  },
+  {
+   "time_of_day": "day",
+   "camera": "drift",
+   "ambience": "birds",
+   "particles": "none",
+   "transition": "fade",
+   "background": "a guava tree in an Indian village garden on a cold misty winter afternoon with a wooden fence and soft pale sunlight",
+   "characters": [
+    {
+     "id": "pinky",
+     "x": 450,
+     "y": 955,
+     "height": 410,
+     "facing": "right",
+     "action": "walk",
+     "to_x": 820,
+     "then": "idle",
+     "mood": "curious"
+    },
+    {
+     "id": "mirchi",
+     "x": 1100,
+     "y": 955,
+     "height": 200,
+     "facing": "left",
+     "action": "idle",
+     "mood": "sleepy"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:2",
+     "name": "snore"
+    }
+   ],
+   "narration": [
+    {
+     "emotion": "puzzled, light",
+     "text": "और आज मिर्ची... बिल्कुल चुप था। बस जम्हाई!"
+    },
+    {
+     "speaker": "pinky",
+     "emotion": "curious",
+     "text": "मिर्ची, आज कुछ बोलोगे नहीं?"
+    },
+    {
+     "speaker": "mirchi",
+     "emotion": "sleepy, yawning squawk",
+     "text": "आआह... नींद! नींद!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "night",
+   "camera": "push_in",
+   "ambience": "wind",
+   "particles": "none",
+   "transition": "fadeblack",
+   "background": "a huge old banyan tree with hanging roots near a stone well in an Indian village field on a foggy winter night, thick mist and a pale moon",
+   "props": [
+    {
+     "id": "lantern",
+     "x": 960,
+     "size": 100
+    }
+   ],
+   "characters": [
+    {
+     "id": "laddu",
+     "x": 820,
+     "y": 955,
+     "height": 430,
+     "facing": "right",
+     "action": "point",
+     "mood": "scared"
+    },
+    {
+     "id": "pinky",
+     "x": 1100,
+     "y": 955,
+     "height": 410,
+     "facing": "left",
+     "action": "idle",
+     "mood": "scared"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "jingle"
+    },
+    {
+     "at": "line:1",
+     "name": "whoosh"
+    }
+   ],
+   "narration": [
+    {
+     "emotion": "hushed, eerie, slow",
+     "text": "उस रात... घंटी फिर बजी। टन... टन..."
+    },
+    {
+     "emotion": "chilling whisper",
+     "text": "पर इस बार... आवाज़ ऊपर से आई... बरगद से!"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "scared whisper",
+     "text": "बकरी की घंटी... पेड़ पे कैसे?"
+    }
+   ]
+  },
+  {
+   "time_of_day": "night",
+   "camera": "still",
+   "ambience": "wind",
+   "particles": "none",
+   "transition": "fade",
+   "background": "a huge old banyan tree with hanging roots near a stone well in an Indian village field on a foggy winter night, thick mist and a pale moon",
+   "characters": [
+    {
+     "id": "laddu",
+     "x": 820,
+     "y": 955,
+     "height": 430,
+     "facing": "right",
+     "action": "idle",
+     "mood": "scared",
+     "acts": [
+      {
+       "at": "line:1",
+       "do": "shake"
+      }
+     ]
+    },
+    {
+     "id": "pinky",
+     "x": 1100,
+     "y": 955,
+     "height": 410,
+     "facing": "left",
+     "action": "idle",
+     "mood": "shocked"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "drumroll"
+    },
+    {
+     "at": "line:1",
+     "name": "whoosh"
+    }
+   ],
+   "narration": [
+    {
+     "emotion": "slow, building suspense",
+     "text": "तभी नीचे कोहरे से... एक धीमी आवाज़ आई..."
+    },
+    {
+     "emotion": "very soft, eerie, far away",
+     "text": "म्मा..."
+    },
+    {
+     "speaker": "pinky",
+     "emotion": "frozen, scared whisper",
+     "text": "ल-लड्डू... कोहरे में कोई... किसी को बुला रहा है।"
+    }
+   ]
+  }
+ ]
+}
