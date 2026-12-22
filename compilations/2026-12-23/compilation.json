@@ -1,0 +1,41 @@
+{
+ "date": "2026-12-23",
+ "kind": "funny",
+ "minutes": 5.5,
+ "title": "Golu Ki Naukri! 🐐😂 Pagdi Ke Paise Kaun Kamayega? | Funny Hindi Stories",
+ "description": "गोलू की नौकरी! पगड़ी के पैसे कौन कमाएगा?\nGolu ne Dadaji ki nayi pagdi kha li! Ab pagdi ke paise Golu khud kamayega. Chai ki dukaan, cricket ka maidan aur Dadaji ka baag... teen naukriyan, teen mazedaar mushkilein! Phir dekho Masti Nagar ki aur funny kahaniyan: Laddu, Chintu, Pinky, Dadaji aur Golu ke saath.",
+ "tags": [
+  "funny hindi stories",
+  "hindi cartoon",
+  "golu ki naukri",
+  "golu",
+  "laddu chintu",
+  "dadaji",
+  "hindi kahani",
+  "funny cartoon",
+  "family stories",
+  "twist ending",
+  "masti nagar",
+  "hindi stories for kids"
+ ],
+ "thumbnail": {
+  "lines": [
+   "गोलू की",
+   "नौकरी?!"
+  ],
+  "hero": "golu",
+  "expr": "happy",
+  "friend": "dadaji",
+  "friend_expr": "shock",
+  "colors": [
+   "#FFF4C2",
+   "#E65100"
+  ],
+  "prop": "<g stroke=\"#5A2300\" stroke-width=\"10\" stroke-linejoin=\"round\"><path d=\"M1060 880 Q1040 720 1150 650 Q1250 600 1350 660 Q1440 730 1410 880 Z\" fill=\"#FF8F1F\"/><path d=\"M1065 820 Q1230 700 1405 820 M1060 860 Q1235 760 1410 860 M1100 720 Q1240 660 1380 740\" fill=\"none\" stroke=\"#C85A00\" stroke-width=\"12\"/><path d=\"M1050 880 H1420 Q1430 920 1400 930 H1070 Q1040 920 1050 880 Z\" fill=\"#E86F00\"/><path d=\"M1350 660 Q1372 640 1392 662 Q1410 645 1428 672 Q1440 690 1425 705 Q1405 690 1395 705 Q1380 688 1362 700 Z\" fill=\"#FFF6E8\"/><circle cx=\"1235\" cy=\"700\" r=\"26\" fill=\"#FFD84A\"/></g>"
+ },
+ "items": [
+  "chapters/2026-12-23-funny-01",
+  "chapters/2026-12-23-funny-02",
+  "chapters/2026-12-23-funny-03"
+ ]
+}
