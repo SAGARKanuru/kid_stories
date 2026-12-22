@@ -1,0 +1,312 @@
+{
+ "date": "2026-12-23-2",
+ "format": "short",
+ "short_type": "scary",
+ "moral": "",
+ "music": "spooky",
+ "narrator_gemini": {
+  "voice": "Leda",
+  "style": "a hushed, gripping Indian ghost-story teller at night, slow eerie pauses, building suspense, then a playful relief, then a chilling whisper"
+ },
+ "title": "Bujhi Laltain Phir Kaise Jali?! 👻🏮 Raat Ka Raaz | Scary Hindi Story #shorts",
+ "thumbnail_text": "बुझी लालटेन फिर जली?",
+ "description": "बुझी लालटेन फिर कैसे जली? रात का राज़!\nAadhi raat... Pinky ne laltain bujhayi. Par andhere mein woh phir jal uthi! Ek baar, do baar, teen baar. Kaun jala raha hai? Aakhir tak dekhna... aur phir socho, gali ke aakhri ghar mein laltain kisne jalayi?",
+ "tags": [
+  "scary story",
+  "darawani kahani",
+  "bhoot ki kahani",
+  "raat ka raaz",
+  "hindi horror story for kids",
+  "scary hindi story",
+  "twist ending",
+  "hindi cartoon",
+  "pinky",
+  "chintu"
+ ],
+ "hashtags": [
+  "#DarawaniKahani",
+  "#ScaryStory"
+ ],
+ "cta": "पार्ट 2 चाहिए? सब्सक्राइब करो!",
+ "trend": "night-time scary story Shorts (darawani kahani) with a relief twist and a last chill",
+ "scenes": [
+  {
+   "time_of_day": "night",
+   "camera": "push_in",
+   "ambience": "night",
+   "particles": "fireflies",
+   "transition": "fadeblack",
+   "background": "a quiet Indian village courtyard at night with a wooden charpai, a neem tree, a narrow lane of dark houses behind, thin mist, a pale moon and a deep blue and purple sky",
+   "props": [
+    {
+     "id": "lantern",
+     "x": 960,
+     "size": 110
+    }
+   ],
+   "characters": [
+    {
+     "id": "pinky",
+     "x": 1100,
+     "y": 955,
+     "height": 410,
+     "facing": "left",
+     "action": "idle",
+     "mood": "curious"
+    },
+    {
+     "id": "chintu",
+     "x": 450,
+     "y": 955,
+     "height": 420,
+     "facing": "right",
+     "action": "walk",
+     "to_x": 820,
+     "then": "idle",
+     "acts": [
+      {
+       "at": "line:2",
+       "do": "shake"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "whoosh"
+    },
+    {
+     "at": "line:1",
+     "name": "drumroll"
+    }
+   ],
+   "narration": [
+    {
+     "emotion": "hushed, eerie, slow",
+     "text": "आधी रात... पिंकी ने लालटेन बुझाई... फ़ूँ!"
+    },
+    {
+     "emotion": "chilling whisper",
+     "text": "पर अंधेरे में... लालटेन फिर जल उठी।"
+    },
+    {
+     "speaker": "chintu",
+     "emotion": "scared whisper",
+     "text": "प-पिंकी... मैंने तो कुछ नहीं किया!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "night",
+   "camera": "drift",
+   "ambience": "night",
+   "particles": "none",
+   "transition": "dissolve",
+   "background": "a quiet Indian village courtyard at night with a wooden charpai, a neem tree, a narrow lane of dark houses behind, thin mist, a pale moon and a deep blue and purple sky",
+   "props": [
+    {
+     "id": "lantern",
+     "x": 960,
+     "size": 110
+    }
+   ],
+   "characters": [
+    {
+     "id": "chintu",
+     "x": 820,
+     "y": 955,
+     "height": 420,
+     "facing": "right",
+     "action": "idle",
+     "mood": "scared"
+    },
+    {
+     "id": "pinky",
+     "x": 1100,
+     "y": 955,
+     "height": 410,
+     "facing": "left",
+     "action": "idle",
+     "mood": "worried",
+     "acts": [
+      {
+       "at": "line:2",
+       "do": "point"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "whoosh"
+    },
+    {
+     "at": "line:1",
+     "name": "whoosh"
+    },
+    {
+     "at": "line:2",
+     "name": "steps"
+    }
+   ],
+   "narration": [
+    {
+     "emotion": "tense, slow",
+     "text": "दूसरी बार... फ़ूँ... फिर जली।"
+    },
+    {
+     "emotion": "building suspense, chilling",
+     "text": "तीसरी बार... और अब रोशनी हिलने लगी!"
+    },
+    {
+     "speaker": "pinky",
+     "emotion": "brave whisper",
+     "text": "डरो मत... पास जाकर देखते हैं।"
+    }
+   ]
+  },
+  {
+   "time_of_day": "night",
+   "camera": "push_in",
+   "ambience": "night",
+   "particles": "fireflies",
+   "transition": "circleopen",
+   "background": "a quiet Indian village courtyard at night with a wooden charpai, a neem tree, a narrow lane of dark houses behind, thin mist, a pale moon and a deep blue and purple sky",
+   "props": [
+    {
+     "id": "lantern",
+     "x": 960,
+     "size": 110
+    }
+   ],
+   "characters": [
+    {
+     "id": "chintu",
+     "x": 820,
+     "y": 955,
+     "height": 420,
+     "facing": "right",
+     "action": "idle",
+     "acts": [
+      {
+       "at": "line:1",
+       "do": "laugh"
+      }
+     ]
+    },
+    {
+     "id": "pinky",
+     "x": 1450,
+     "y": 955,
+     "height": 410,
+     "facing": "left",
+     "action": "walk",
+     "to_x": 1100,
+     "then": "give"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "twinkle"
+    },
+    {
+     "at": "line:1",
+     "name": "giggle"
+    }
+   ],
+   "narration": [
+    {
+     "emotion": "relieved, full of wonder",
+     "text": "पिंकी ने ढक्कन खोला... और निकले... जुगनू!"
+    },
+    {
+     "speaker": "chintu",
+     "emotion": "relieved, laughing",
+     "text": "अरे! लालटेन में जुगनुओं का घर!"
+    },
+    {
+     "speaker": "pinky",
+     "emotion": "giggling",
+     "text": "भूत नहीं... रोशनी वाले दोस्त!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "night",
+   "camera": "still",
+   "ambience": "night",
+   "particles": "none",
+   "transition": "fadeblack",
+   "background": "a quiet Indian village courtyard at night with a wooden charpai, a neem tree, a narrow lane of dark houses behind, thin mist, a pale moon and a deep blue and purple sky",
+   "characters": [
+    {
+     "id": "chintu",
+     "x": 820,
+     "y": 955,
+     "height": 420,
+     "facing": "right",
+     "action": "idle",
+     "mood": "scared",
+     "acts": [
+      {
+       "at": "line:1",
+       "do": "shake"
+      }
+     ]
+    },
+    {
+     "id": "pinky",
+     "x": 1100,
+     "y": 955,
+     "height": 410,
+     "facing": "left",
+     "action": "point",
+     "mood": "scared"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "drumroll"
+    },
+    {
+     "at": "line:2",
+     "name": "steps"
+    }
+   ],
+   "narration": [
+    {
+     "emotion": "slow, chilling whisper",
+     "text": "तभी गली के आख़िरी घर में... एक लालटेन जली।"
+    },
+    {
+     "speaker": "chintu",
+     "emotion": "frozen, scared whisper",
+     "text": "पिंकी... उस घर में तो... कोई नहीं रहता।"
+    },
+    {
+     "speaker": "pinky",
+     "emotion": "tiny scared whisper",
+     "text": "और वो रोशनी... इधर आ रही है..."
+    }
+   ]
+  }
+ ],
+ "thumbnail": {
+  "lines": [
+   "बुझी लालटेन",
+   "फिर जली?!"
+  ],
+  "hero": "chintu",
+  "expr": "shock",
+  "prop3d": "lantern",
+  "colors": [
+   "#FFE9B8",
+   "#1B1F5E"
+  ],
+  "badge": "?"
+ }
+}

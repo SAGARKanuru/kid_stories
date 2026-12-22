@@ -1,0 +1,225 @@
+{
+ "date": "2026-12-23-1",
+ "format": "short",
+ "short_type": "twist",
+ "moral": "",
+ "music": "playful",
+ "narrator_gemini": {
+  "voice": "Leda",
+  "style": "a warm, playful Indian storyteller with perfect comic timing and a big heart, telling a funny, touching story to the whole family"
+ },
+ "title": "Laddu Ka Sabse Bada Moza! 🧦🎅 Santa Ka Raaz | Funny Hindi Cartoon #shorts",
+ "thumbnail_text": "इतना बड़ा मोज़ा क्यों?",
+ "description": "लड्डू का सबसे बड़ा मोज़ा! सांता का राज़ क्या है?\nSanta aane wala hai... aur Laddu ne taanga ghar ka sabse bada moza, Dadaji wala! Chintu bola: saare gift tumhare? Par mozay ke andar ek chitthi bhi thi... Aakhir tak dekho!",
+ "tags": [
+  "funny hindi cartoon",
+  "hindi cartoon",
+  "christmas story",
+  "santa",
+  "twist ending",
+  "laddu",
+  "dadaji",
+  "heart touching",
+  "family story",
+  "hindi kahani"
+ ],
+ "hashtags": [
+  "#FunnyCartoon",
+  "#Christmas"
+ ],
+ "cta": "रोज़ नई मज़ेदार कहानी! सब्सक्राइब करो!",
+ "trend": "Christmas / Santa season + 'a little kindness' heartwarming story Shorts, with a double twist",
+ "scenes": [
+  {
+   "time_of_day": "night",
+   "camera": "push_in",
+   "ambience": "indoor",
+   "particles": "sparkles",
+   "transition": "fade",
+   "background": "a cosy Indian village bedroom at night with a wooden charpai, a warm quilt, a small window with stars and a glowing lantern",
+   "characters": [
+    {
+     "id": "laddu",
+     "x": 450,
+     "y": 955,
+     "height": 430,
+     "facing": "right",
+     "action": "walk",
+     "to_x": 820,
+     "then": "give"
+    },
+    {
+     "id": "chintu",
+     "x": 1100,
+     "y": 955,
+     "height": 420,
+     "facing": "left",
+     "action": "idle",
+     "acts": [
+      {
+       "at": "line:1",
+       "do": "point"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "steps"
+    },
+    {
+     "at": "line:2",
+     "name": "giggle"
+    }
+   ],
+   "narration": [
+    {
+     "emotion": "excited, cheeky",
+     "text": "सांता आने वाला है! और लड्डू ने टाँगा... सबसे बड़ा मोज़ा!"
+    },
+    {
+     "speaker": "chintu",
+     "emotion": "shocked, then giggling",
+     "text": "ये तो दादाजी का मोज़ा है! सारे गिफ़्ट तुम्हारे?"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "cheeky, secretive",
+     "text": "हे हे... और अंदर एक चिट्ठी भी!"
+    }
+   ]
+  },
+  {
+   "time_of_day": "night",
+   "camera": "drift",
+   "ambience": "indoor",
+   "particles": "none",
+   "transition": "fadeblack",
+   "background": "a cosy Indian village bedroom at night with a wooden charpai, a warm quilt, a small window with stars and a glowing lantern",
+   "characters": [
+    {
+     "id": "dadaji",
+     "x": 1450,
+     "y": 955,
+     "height": 460,
+     "facing": "left",
+     "action": "walk",
+     "to_x": 960,
+     "then": "idle",
+     "mood": "curious"
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "steps"
+    },
+    {
+     "at": "line:3",
+     "name": "chime"
+    }
+   ],
+   "narration": [
+    {
+     "emotion": "hushed, curious",
+     "text": "आधी रात... दादाजी ने चुपके से चिट्ठी पढ़ी..."
+    },
+    {
+     "speaker": "dadaji",
+     "emotion": "curious, reading slowly",
+     "text": "सांता जी, मेरा गिफ़्ट दादाजी को देना।"
+    },
+    {
+     "speaker": "dadaji",
+     "emotion": "moved, soft voice",
+     "text": "इनके मोज़े में छेद है... पैर ठंडे रहते हैं।"
+    },
+    {
+     "speaker": "dadaji",
+     "emotion": "loving, teary smile",
+     "text": "मेरा लड्डू..."
+    }
+   ]
+  },
+  {
+   "time_of_day": "morning",
+   "camera": "push_in",
+   "ambience": "birds",
+   "particles": "confetti",
+   "transition": "circleopen",
+   "background": "a cosy Indian village bedroom on a sunny winter morning with a wooden charpai, a warm quilt and sunlight through a small window",
+   "characters": [
+    {
+     "id": "laddu",
+     "x": 450,
+     "y": 955,
+     "height": 430,
+     "facing": "right",
+     "action": "run",
+     "to_x": 820,
+     "then": "jump"
+    },
+    {
+     "id": "dadaji",
+     "x": 1100,
+     "y": 955,
+     "height": 460,
+     "facing": "left",
+     "action": "idle",
+     "acts": [
+      {
+       "at": "line:2",
+       "do": "laugh"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "at": "line:0",
+     "name": "tada"
+    },
+    {
+     "at": "line:2",
+     "name": "giggle"
+    }
+   ],
+   "narration": [
+    {
+     "emotion": "excited, amazed",
+     "text": "सुबह... मोज़े का छेद सिला हुआ! अंदर... गरम जलेबी!"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "happy, bouncing",
+     "text": "सांता आया! दादाजी, आपने सांता देखा?"
+    },
+    {
+     "speaker": "dadaji",
+     "emotion": "jolly belly laugh",
+     "text": "हो हो हो!"
+    },
+    {
+     "speaker": "laddu",
+     "emotion": "suspicious, then giggling",
+     "text": "ये हँसी... बिल्कुल सांता जैसी!"
+    }
+   ]
+  }
+ ],
+ "thumbnail": {
+  "lines": [
+   "इतना बड़ा",
+   "मोज़ा क्यों?!"
+  ],
+  "hero": "laddu",
+  "expr": "curious",
+  "colors": [
+   "#FFF2D6",
+   "#C2185B"
+  ],
+  "badge": "?",
+  "prop": "<g stroke=\"#4A0A14\" stroke-width=\"10\" stroke-linejoin=\"round\"><path d=\"M1060 545 H1185 V790 Q1185 812 1206 818 L1252 826 Q1295 834 1295 868 Q1295 908 1248 908 L1112 908 Q1060 908 1060 856 Z\" fill=\"#D7263D\"/><rect x=\"1052\" y=\"530\" width=\"141\" height=\"58\" rx=\"14\" fill=\"#FFF6E8\"/><path d=\"M1060 640 H1185 M1060 700 H1185\" stroke=\"#FFF6E8\" stroke-width=\"16\"/><path d=\"M1250 826 Q1295 834 1295 868 Q1295 908 1248 908 L1236 908 Q1252 868 1236 826 Z\" fill=\"#2E9E4F\"/><path d=\"M1060 856 Q1060 908 1112 908 L1124 908 Q1098 870 1112 830 L1060 830 Z\" fill=\"#2E9E4F\"/></g><ellipse cx=\"1150\" cy=\"760\" rx=\"16\" ry=\"11\" fill=\"#2A1A10\" stroke=\"#4A0A14\" stroke-width=\"5\"/>"
+ }
+}
