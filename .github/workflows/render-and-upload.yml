@@ -4,8 +4,9 @@ on:
   push:
     branches: [main]
     paths: ["episodes/**/story.json", "clips/**", "minis/**/story.json", "compilations/**/compilation.json", "kidsvideo/**", "config.yaml", "requirements.txt"]
-  schedule:
-    - cron: "41 22 * * *"   # 04:11 India time: write today's 2 Hindi Shorts with the Claude API, render, upload
+  # Paused 23 Dec 2026 (owner): no daily writing at 04:11 India time. Uncomment both lines to switch it back on.
+  # schedule:
+  #   - cron: "41 22 * * *"   # 04:11 India time: write today's 2 Hindi Shorts with the Claude API, render, upload
   workflow_dispatch:
     inputs:
       episode:
