@@ -17,3 +17,7 @@ minis/*/video.mp4
 minis/*/short.mp4
 minis/*/render.json
 .bgcache/
+
+songs3d/engine/node_modules/
+songs3d/engine/models/
+songs3d/*/build/

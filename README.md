@@ -78,3 +78,7 @@ pip install -r requirements.txt            # plus ffmpeg
 python -m kidsvideo.check samples/pip-and-the-runaway-kite     # validate + preview.jpg
 python -m kidsvideo.run --episode samples/pip-and-the-runaway-kite --no-upload
 ```
+
+## 3D English songs (from 23 Dec 2026)
+
+One full video and one Short a day, made in `songs3d/` (see `songs3d/GUIDE.md`) and uploaded by the "Upload 3D songs" workflow. They have their own switch in `songs3d/settings.json`; `youtube.upload: false` in `config.yaml` still stops all the Hindi videos.

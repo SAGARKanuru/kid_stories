@@ -1,0 +1,8 @@
+{
+  "_about": "3D English song videos (one full video + one Short a day). Separate from youtube.upload in config.yaml, which stays off for the Hindi videos. Set upload to false to stop these uploads.",
+  "upload": true,
+  "publish_at_ist": "19:00",
+  "made_for_kids": true,
+  "language": "en",
+  "category_id": "1"
+}

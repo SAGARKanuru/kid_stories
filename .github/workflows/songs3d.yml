@@ -1,0 +1,47 @@
+name: Upload 3D songs
+
+# One full video + one Short a day, made in songs3d/ and pushed by songs3d/engine/publish.py.
+# Only uploads songs3d files. The Hindi videos keep their own switch (youtube.upload in config.yaml).
+on:
+  push:
+    branches: [main]
+    paths: ["songs3d/*/publish.json"]
+  workflow_dispatch:
+
+concurrency:
+  group: songs3d-upload
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: songs3d-video
+          path: files
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q google-api-python-client google-auth
+      - name: Upload to YouTube
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python songs3d/engine/upload.py
+      - name: Record the links
+        if: always()
+        run: |
+          git config user.name "kids-story-bot"
+          git config user.email "kids-story-bot@users.noreply.github.com"
+          git add songs3d/*/upload.json 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "Record 3D song upload [skip ci]"
+            for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
+          fi
