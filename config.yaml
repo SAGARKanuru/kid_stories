@@ -91,7 +91,9 @@ video3d:
   long: {width: 960, height: 540, fps: 12, samples: 4}
 
 youtube:
-  privacy: "public"              # YouTube keeps API uploads private until Google approves the API audit (see README)
+  upload: false                  # MASTER SWITCH (owner, 23 Dec 2026): false = never upload anything to YouTube (videos, Shorts,
+                                 # long videos, playlists). Videos still render into the library. Set true to start uploading again.
+  privacy: "public"             # YouTube keeps API uploads private until Google approves the API audit (see README)
   category_id: "1"               # 1 = Film & Animation, 27 = Education
   made_for_kids: true            # required for children's content (COPPA)
   contains_synthetic_media: false # no AI label: fully animated cartoons need no disclosure (YouTube help 14328491).

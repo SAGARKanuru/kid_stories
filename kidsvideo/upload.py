@@ -53,6 +53,15 @@ def build_description(story: dict, cfg: dict) -> str:
     )[:4900]
 
 
+class UploadsOff(Exception):
+    """youtube.upload is false in config.yaml: the owner switched all uploads off."""
+
+
+def _uploads_allowed(cfg: dict):
+    if not (cfg.get("youtube") or {}).get("upload", True):
+        raise UploadsOff("uploads are switched off (youtube.upload: false in config.yaml)")
+
+
 class UploadLimit(Exception):
     """YouTube refused more uploads today (daily quota / upload limit). Try again tomorrow."""
 
@@ -128,6 +137,7 @@ def remove_duplicates(protect: set, episode_titles: set) -> list:
 
 def upload_short(ep_dir: Path, story: dict, cfg: dict, full_url: str | None, publish_at: str | None = None) -> dict:
     """Upload the vertical Short (made by the renderer) and link it to the full episode."""
+    _uploads_allowed(cfg)
     yt_cfg = cfg["youtube"]
     yt = _client()
     hook = story.get("thumbnail_text") or story["title"]
@@ -184,6 +194,7 @@ def upload_short(ep_dir: Path, story: dict, cfg: dict, full_url: str | None, pub
 
 def upload_clip_short(video: Path, spec: dict, cfg: dict, publish_at: str | None = None) -> dict:
     """Upload a realistic Short built from AI video clips (kidsvideo/clips.py)."""
+    _uploads_allowed(cfg)
     yt_cfg, r = cfg["youtube"], cfg["youtube"].get("realistic", {})
     yt = _client()
     title = f"{spec['title'][:88]} #Shorts"
@@ -233,6 +244,7 @@ def upload_clip_short(video: Path, spec: dict, cfg: dict, publish_at: str | None
 
 
 def upload(ep_dir: Path, story: dict, cfg: dict) -> dict:
+    _uploads_allowed(cfg)
     yt_cfg = cfg["youtube"]
     yt = _client()
     tags, total = [], 0

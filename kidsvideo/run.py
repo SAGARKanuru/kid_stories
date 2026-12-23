@@ -219,9 +219,15 @@ def next_short_slot(cfg) -> str | None:
 def process_minis(cfg, upload: bool, limit: int = 1) -> int:
     """30-second narrated story Shorts in minis/<date>/story.json ("format": "mini"): render, upload the Short only."""
     done = 0
+    in_library = set()
+    if not upload:  # uploads off: render each Short into the library once, never again on later runs
+        from . import library
+        in_library = {r.get("folder") for r in library.records()}
     for m in sorted((ROOT / "minis").glob("*/story.json")):
         ep = m.parent
         if (ep / "upload.json").exists() or done >= limit:
+            continue
+        if str(ep.resolve().relative_to(ROOT)) in in_library:
             continue
         story = json.loads(m.read_text())
         if story.get("format") not in ("mini", "short"):
@@ -260,7 +266,10 @@ def main():
     args = ap.parse_args()
 
     cfg = load_config()
-    eps = [Path(args.episode)] if args.episode else pending_episodes()[::-1]  # newest first, then the backlog
+    if not cfg["youtube"].get("upload", True):
+        print("::notice title=Uploads are off::youtube.upload is false in config.yaml - rendering only, nothing goes to YouTube")
+        args.no_upload = True
+    eps =[Path(args.episode)] if args.episode else pending_episodes()[::-1]  # newest first, then the backlog
     # Channel rule: at most `videos_per_day` episodes (each = 1 video + its own Short) go up per India calendar day.
     per_day = int(cfg["youtube"].get("videos_per_day", 1))
     if not args.no_upload and not args.episode:
@@ -355,7 +364,7 @@ def main():
     if not args.episode and cfg["youtube"].get("minis", False):
         shorts_made += process_minis(cfg, upload=not args.no_upload,
                                      limit=int(cfg["youtube"].get("minis_per_run", 1)))
-    if not args.episode and (cfg.get("compilations") or {}).get("enabled", True):
+    if not args.episode and (cfg.get("compilations") or {}).get("enabled", True) and cfg["youtube"].get("upload", True):
         from .compile import process as compilations
         compilations(cfg, upload=not args.no_upload)
     if not args.episode and cfg["youtube"].get("realistic", {}).get("enabled", False):
