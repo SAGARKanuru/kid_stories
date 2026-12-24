@@ -30,6 +30,7 @@ const THEMES = {
   night: { sky: ['#1c2a78', '#4454b8', '#8f8ae0'], hillA: ['#4a86a8', '#35688f'], hillB: ['#427a9f', '#2f5d85'], hillC: ['#3f8a86', '#2f716f'], ground: '#3d8f78', hue: [.38, .46], light: [.28, .42], sat: [.35, .5], stars: true, sun: '#cfd9ff', sunI: 2.3, hemi: '#a9b8ff', hemiI: 1.1 },
   snow: { sky: ['#6fc0f2', '#bfe6fa', '#ffffff'], hillA: ['#ffffff', '#dcecf8'], hillB: ['#f6fbff', '#d2e6f5'], hillC: ['#ffffff', '#e2f0fa'], ground: '#eaf4fb', hue: [.55, .58], light: [.84, .95], sat: [.2, .4], sun: '#fff6e6', sunI: 2.2, hemi: '#dcefff', hemiI: .9 },
 };
+// a theme may also have frost: true (snowy background trees) and tufts: n (grass blades, 5200 if left out; 1 = smooth snow)
 // call once: sky, hills, trees, ground, grass, flowers. clear = radius kept free of grass at the centre
 function meadow(theme = 'day', { clear = 1.12, flowers = WIDE ? 110 : 60 } = {}) { const T = typeof theme === 'string' ? THEMES[theme] : theme, X = WIDE ? 1.9 : 1; sun.color.set(T.sun); sun.intensity = T.sunI; hemi.color.set(T.hemi); hemi.intensity = T.hemiI;
 {
@@ -43,7 +44,7 @@ function meadow(theme = 'day', { clear = 1.12, flowers = WIDE ? 110 : 60 } = {})
     g.globalAlpha = 1; if (T.rainbow) { const cols = ['#ff6b6b', '#ff9f43', '#ffe14d', '#59d67a', '#4db5ff', '#a778ff']; g.globalAlpha = .55; g.lineWidth = 24; cols.forEach((c, i) => { g.strokeStyle = c; g.beginPath(); g.arc(700, 1120, 560 - i * 23, Math.PI, 0); g.stroke(); }); g.globalAlpha = 1; }
     const hill = (x, y, rx, ry, a, b) => { const q = g.createLinearGradient(0, y - ry, 0, y); q.addColorStop(0, a); q.addColorStop(1, b); g.fillStyle = q; g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, 7); g.fill(); };
     hill(250, 1250, 620, 330, ...T.hillA); hill(1180, 1270, 600, 390, ...T.hillB);
-    const tree = (x, y, s, a, b) => { g.fillStyle = '#a9713f'; g.fillRect(x - 13 * s, y - 80 * s, 26 * s, 100 * s); for (const [p, q, r] of [[-48, -120, 56], [48, -120, 56], [0, -180, 66], [0, -110, 60]]) { const u = g.createRadialGradient(x + (p - 18) * s, y + (q - 24) * s, 4, x + p * s, y + q * s, r * s); u.addColorStop(0, a); u.addColorStop(1, b); g.fillStyle = u; g.beginPath(); g.arc(x + p * s, y + q * s, r * s, 0, 7); g.fill(); } };
+    const tree = (x, y, s, a, b) => { if (T.frost) { b = a === '#ffc1dc' ? '#a9cfe8' : '#6fb7ab'; a = '#ffffff'; } g.fillStyle = '#a9713f'; g.fillRect(x - 13 * s, y - 80 * s, 26 * s, 100 * s); for (const [p, q, r] of [[-48, -120, 56], [48, -120, 56], [0, -180, 66], [0, -110, 60]]) { const u = g.createRadialGradient(x + (p - 18) * s, y + (q - 24) * s, 4, x + p * s, y + q * s, r * s); u.addColorStop(0, a); u.addColorStop(1, b); g.fillStyle = u; g.beginPath(); g.arc(x + p * s, y + q * s, r * s, 0, 7); g.fill(); } };
     tree(300, 1010, 1.2, '#8fe07a', '#3fa552'); tree(1130, 980, 1.45, '#ffc1dc', '#f47fb0'); tree(500, 1040, .8, '#b6ea73', '#5fb747'); tree(930, 1030, .85, '#8fe07a', '#3fa552');
     if (WIDE) { hill(-600, 1270, 700, 330, ...T.hillB); hill(2050, 1270, 700, 340, ...T.hillA); tree(-520, 1060, 1, '#8fe07a', '#3fa552'); tree(-800, 1080, 1.3, '#ffc1dc', '#f47fb0'); tree(2010, 1060, 1.1, '#ffc1dc', '#f47fb0'); tree(-250, 1080, 1.35, '#ffc1dc', '#f47fb0'); tree(-20, 1060, .9, '#b6ea73', '#5fb747'); tree(1500, 1080, 1.0, '#8fe07a', '#3fa552'); tree(1730, 1100, 1.3, '#b6ea73', '#5fb747'); } hill(700, 1420, WIDE ? 2300 : 1200, 390, ...T.hillC);
   });
@@ -54,7 +55,7 @@ function meadow(theme = 'day', { clear = 1.12, flowers = WIDE ? 110 : 60 } = {})
   const g = new THREE.PlaneGeometry(44, 20, 90, 50); g.rotateX(-Math.PI / 2); const p = g.attributes.position; for (let i = 0; i < p.count; i++) p.setY(i, gh(p.getX(i), p.getZ(i))); g.computeVertexNormals();
   const m = new THREE.Mesh(g, mat(T.ground, .95)); m.position.z = 0; m.receiveShadow = true; scene.add(m);
   const b = new THREE.ConeGeometry(.032, .26, 4, 3); { const q = b.attributes.position; for (let i = 0; i < q.count; i++) { const y = q.getY(i) + .13; q.setX(i, q.getX(i) + y * y * 1.3); q.setY(i, y); } b.computeVertexNormals(); }
-  const N = Math.round(5200 * X), im = new THREE.InstancedMesh(b, mat('#ffffff', .8), N), o = new THREE.Object3D(), c = new THREE.Color(); let n = 0;
+  const N = Math.round((T.tufts ?? 5200) * X), im = new THREE.InstancedMesh(b, mat('#ffffff', .8), N), o = new THREE.Object3D(), c = new THREE.Color(); let n = 0;
   while (n < N) { const z = rr(-6.5, 3.6), x = rr(-1, 1) * (2.6 + (4 - z) * .32) * X; if (Math.hypot(x, z) < clear) { continue; } o.position.set(x, gh(x, z) - .01, z); o.rotation.set(0, rr(0, 6.3), rr(-.15, .15)); const s = rr(.55, 1.15); o.scale.set(s, s * rr(.8, 1.25), s); o.updateMatrix(); im.setMatrixAt(n, o.matrix); im.setColorAt(n, c.setHSL(rr(...T.hue), rr(...T.sat), rr(...T.light))); n++; }
   im.receiveShadow = true; scene.add(im);
   const pet = new THREE.SphereGeometry(.055, 10, 8); const parts = []; for (let i = 0; i < 6; i++) { const q = pet.clone(); q.scale(1, .45, 1); q.translate(Math.cos(i * 1.047) * .075, 0, Math.sin(i * 1.047) * .075); parts.push(q); } const fg = mergeGeometries(parts);

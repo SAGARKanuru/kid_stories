@@ -10,7 +10,7 @@ def bundle():
     subprocess.run(['npx','esbuild',E+'/scene.js','--bundle','--format=iife','--outfile='+O+'/b.js','--log-level=error'],cwd=H,check=True,env={**os.environ,'NODE_PATH':H+'/node_modules'}); open(O+'/p.html','w').write('<html><body style="margin:0"><script src="b.js"></script></body></html>')
 def page(p,kind):
     b=p.chromium.launch(args=['--use-angle=vulkan','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--allow-file-access-from-files']); g=b.new_page(); g.on('pageerror',lambda e:print('PAGE ERROR',e,flush=True))
-    w,h=size(kind); g.goto(f'file://{O}/p.html?w={w}&h={h}'); g.wait_for_function('window.ready',timeout=90000); g.evaluate('l=>setup(l)',json.load(open(O+'/lyrics.json'))); return b,g
+    w,h=size(kind); g.goto(f'file://{O}/p.html?w={w}&h={h}',timeout=180000); g.wait_for_function('window.ready',timeout=90000); g.evaluate('l=>setup(l)',json.load(open(O+'/lyrics.json'))); return b,g
 def shot(g,t): return base64.b64decode(g.evaluate('t=>frame(t)',t).split(',')[1])
 def seg(a):
     kind,i0,a,b=a; from playwright.sync_api import sync_playwright
