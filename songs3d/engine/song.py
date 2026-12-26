@@ -21,6 +21,14 @@ rng=np.random.default_rng(3)
 N={n:60+i for i,n in enumerate(['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'])}
 def hz(n): return 440*2**((n-69)/12)
 def m(s): return N[s[:-1]]+12*(int(s[-1])-4)+KEY
+# spoken words are kept on disk, so a second run after small lyric changes is quick
+import hashlib
+_KC=K.create
+def _create(txt,**k):
+    f=os.path.join(MD,'tts',hashlib.md5(repr((txt,sorted(k.items()))).encode()).hexdigest()+'.npy'); os.makedirs(os.path.dirname(f),exist_ok=True)
+    if not os.path.exists(f): np.save(f,np.asarray(_KC(txt,**k)[0]))
+    return np.load(f),SR
+K.create=_create
 cache={}
 def src(w):
     t=w.strip('!?,').lower()
