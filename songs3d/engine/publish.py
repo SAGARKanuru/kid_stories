@@ -1,4 +1,4 @@
-"""python publish.py <episode>: checks the two finished files, sends them to the songs3d-video branch, and pushes publish.json to main,
+"""python publish.py <episode>: checks the finished files (video, short, and short2/short3 if episode.json has them), sends them to the songs3d-video branch, and pushes publish.json to main,
 which starts the "Upload 3D songs" workflow. Needs build/video.mp4, build/short.mp4, build/thumbnail.jpg and titles in episode.json."""
 import sys,os,json,subprocess,hashlib,shutil,tempfile
 E=os.path.abspath(sys.argv[1]); O=E+'/build'; ROOT=os.path.dirname(os.path.dirname(E)); day=os.path.basename(E); c=json.load(open(E+'/episode.json'))
@@ -7,11 +7,13 @@ def probe(f):
     r=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-show_format','-of','json',f])); v=[s for s in r['streams'] if s['codec_type']=='video'][0]; assert any(s['codec_type']=='audio' for s in r['streams']),f+' has no sound'
     return v['width'],v['height'],float(r['format']['duration'])
 w,h,d=probe(O+'/video.mp4'); assert (w,h)==(1920,1080) and 75<=d<=240,(w,h,d)
-w,h,d=probe(O+'/short.mp4'); assert (w,h)==(1080,1920) and 15<=d<=59,(w,h,d)
-for k in ('video','short'): assert c[k]['title'] and len(c[k]['title'])<=95 and c[k]['description'] and c[k]['tags'],k
-pub={k:{**{x:c[k][x] for x in ('title','description','tags')},'sha256':hashlib.sha256(open(f'{O}/{k}.mp4','rb').read()).hexdigest()} for k in ('video','short')}
+KINDS=['video']+[k for k in ('short','short2','short3') if k in c]; assert 'short' in c,'episode.json needs a short'
+for k in KINDS[1:]: w,h,d=probe(f'{O}/{k}.mp4'); assert (w,h)==(1080,1920) and 15<=d<=59,(k,w,h,d)
+assert len({c[k]['title'] for k in KINDS})==len(KINDS),'every title must be different'
+for k in KINDS: assert c[k]['title'] and len(c[k]['title'])<=95 and c[k]['description'] and c[k]['tags'],k
+pub={k:{**{x:c[k][x] for x in ('title','description','tags')},'sha256':hashlib.sha256(open(f'{O}/{k}.mp4','rb').read()).hexdigest()} for k in KINDS}
 t=tempfile.mkdtemp(); url=subprocess.check_output(['git','remote','get-url','origin'],cwd=ROOT,text=True).strip()
-for f in ('video.mp4','short.mp4','thumbnail.jpg'):  # GitHub takes files up to 100 MB: bigger ones go in parts
+for f in [k+'.mp4' for k in KINDS]+['thumbnail.jpg']:  # GitHub takes files up to 100 MB: bigger ones go in parts
     x=open(f'{O}/{f}','rb').read(); n=80*10**6
     if len(x)<=n: open(f'{t}/{f}','wb').write(x)
     else:

@@ -1,5 +1,5 @@
 """python render.py <episode> stills <video|short> t1 t2 ...   -> build/stills.jpg (contact sheet; look at it)
-python render.py <episode> video|short                        -> build/video.mp4 (1920x1080) or build/short.mp4 (1080x1920)
+python render.py <episode> video|short|short2|short3          -> build/video.mp4 (1920x1080) or build/short.mp4 (1080x1920)
 Full renders resume where they stopped: run again after a timeout. Two browsers draw at once."""
 import sys,os,json,base64,subprocess,glob,time
 from concurrent.futures import ProcessPoolExecutor
@@ -21,7 +21,7 @@ def seg(a):
         for i in range(a,b): f.stdin.write(shot(g,(i0+i)/FPS))
         f.stdin.close(); assert f.wait()==0; os.rename(tmp,out); br.close(); print('done',kind,a,flush=True)
 def full(kind):
-    c=cfg(); L=json.load(open(O+'/lyrics.json')); dur=float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',O+'/mix.wav'])); t0,d=(0,dur) if kind=='video' else (c['short']['from_bar']*2,c['short']['bars']*2)
+    c=cfg(); L=json.load(open(O+'/lyrics.json')); dur=float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',O+'/mix.wav'])); t0,d=(0,dur) if kind=='video' else (c[kind]['from_bar']*2,c[kind]['bars']*2)
     assert kind=='video' or (d<=58 and t0+d<=dur+.01),'the Short must be 58 s or less and inside the song'
     n=round(d*FPS); jobs=[(kind,round(t0*FPS),a,min(n,a+SEG)) for a in range(0,n,SEG)]
     with ProcessPoolExecutor(2) as x: list(x.map(seg,jobs))
