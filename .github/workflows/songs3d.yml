@@ -1,6 +1,6 @@
 name: Upload 3D songs
 
-# One full video + two or three Shorts a day, made in songs3d/ and pushed by songs3d/engine/publish.py.
+# One full video + three Shorts a day, made in songs3d/ and pushed by songs3d/engine/publish.py.
 # Only uploads songs3d files. The Hindi videos keep their own switch (youtube.upload in config.yaml).
 on:
   push:

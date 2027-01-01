@@ -12,7 +12,7 @@ if not eps: sys.exit('nothing to upload')
 E=eps[-1]; pub=json.loads((E/'publish.json').read_text()); rec=E/'upload.json'; done=json.loads(rec.read_text()) if rec.exists() else {}
 y,mo,da=map(int,E.name[:10].split('-'))
 def when(k):
-    h,mi=map(int,S.get('publish_at_ist_by_kind',{}).get(k,S['publish_at_ist']).split(':')); return dt.datetime(y,mo,da,h,mi,tzinfo=IST)
+    v=S.get('publish_at_ist_by_kind',{}).get(k,S['publish_at_ist']); nxt=v.startswith('next day '); h,mi=map(int,v.split()[-1].split(':')); return dt.datetime(y,mo,da,h,mi,tzinfo=IST)+dt.timedelta(days=int(nxt))
 SUB=S.get('subscribe_line','')
 yt=_client()
 for k in ('video','short','short2','short3'):

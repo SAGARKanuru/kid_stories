@@ -1,13 +1,14 @@
 {
-  "_about": "3D English song videos (one full video + two or three Shorts a day). Separate from youtube.upload in config.yaml, which stays off for the Hindi videos. Set upload to false to stop these uploads.",
+  "_about": "3D English song videos (one full video + three Shorts a day). Separate from youtube.upload in config.yaml, which stays off for the Hindi videos. Set upload to false to stop these uploads.",
   "upload": true,
   "publish_at_ist": "19:00",
   "made_for_kids": true,
   "language": "en",
   "category_id": "1",
   "publish_at_ist_by_kind": {
-    "short2": "19:30",
-    "short3": "20:00"
+    "short": "19:00",
+    "short2": "next day 08:00",
+    "short3": "next day 13:00"
   },
   "subscribe_line": "👨‍👩‍👧 Parents: subscribe for a new song every day: https://www.youtube.com/@sagarkanuru4943?sub_confirmation=1"
 }
