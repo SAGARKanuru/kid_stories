@@ -3,6 +3,10 @@
   "2027-01-01": {
    "subscribers": 12,
    "views": 1860
+  },
+  "2027-01-02": {
+   "subscribers": 12,
+   "views": 1922
   }
  },
  "videos": {
@@ -11,7 +15,8 @@
    "kind": "video",
    "title": "Wobble Wobble, Who's Inside? 🥚 Surprise Eggs Color Song | Kids Songs & Nursery Rhymes",
    "views": {
-    "2027-01-01": 5
+    "2027-01-01": 5,
+    "2027-01-02": 5
    },
    "likes": 0
   },
@@ -20,7 +25,8 @@
    "kind": "short",
    "title": "Wobble Wobble, Who's Inside? 🥚🐥 Surprise Eggs Color Song #shorts",
    "views": {
-    "2027-01-01": 15
+    "2027-01-01": 15,
+    "2027-01-02": 15
    },
    "likes": 0
   },
@@ -29,16 +35,18 @@
    "kind": "video",
    "title": "Shake Shake, Little Christmas Tree! 🎄 New Christmas Song for Kids | Kids Songs & Nursery Rhymes",
    "views": {
-    "2027-01-01": 17
+    "2027-01-01": 17,
+    "2027-01-02": 19
    },
-   "likes": 1
+   "likes": 0
   },
   "_p8yvOGeEp0": {
    "day": "2026-12-24",
    "kind": "short",
    "title": "A Carrot on the Christmas Tree?! 🥕🎄 Funny Christmas Song for Kids #shorts",
    "views": {
-    "2027-01-01": 267
+    "2027-01-01": 267,
+    "2027-01-02": 270
    },
    "likes": 1
   },
@@ -47,7 +55,8 @@
    "kind": "video",
    "title": "Who's Under the Mud? 🛁 Scrub Scrub Bath Song | Kids Songs & Nursery Rhymes",
    "views": {
-    "2027-01-01": 118
+    "2027-01-01": 118,
+    "2027-01-02": 123
    },
    "likes": 0
   },
@@ -56,7 +65,8 @@
    "kind": "short",
    "title": "Who's Under the Mud?! 🛁💦 Funny Bath Song for Kids #shorts",
    "views": {
-    "2027-01-01": 32
+    "2027-01-01": 32,
+    "2027-01-02": 32
    },
    "likes": 0
   },
@@ -65,7 +75,8 @@
    "kind": "video",
    "title": "Shapes, Shapes, What Can We Make? 🔺🚀 Learn Shapes Song | Kids Songs & Nursery Rhymes",
    "views": {
-    "2027-01-01": 86
+    "2027-01-01": 86,
+    "2027-01-02": 90
    },
    "likes": 0
   },
@@ -74,7 +85,8 @@
    "kind": "short",
    "title": "Is the Moon a Big Cheese?! 🧀🚀 Funny Shapes Song for Kids #shorts",
    "views": {
-    "2027-01-01": 21
+    "2027-01-01": 21,
+    "2027-01-02": 21
    },
    "likes": 0
   },
@@ -83,7 +95,8 @@
    "kind": "video",
    "title": "Achoo, Little Cloud! ☁️🌈 Rain, Wind & Snow Weather Song | Kids Songs & Nursery Rhymes",
    "views": {
-    "2027-01-01": 11
+    "2027-01-01": 11,
+    "2027-01-02": 13
    },
    "likes": 0
   },
@@ -92,7 +105,8 @@
    "kind": "short",
    "title": "Who Is Tickling the Cloud?! ☁️🦋 ACHOO! Funny Weather Song for Kids #shorts",
    "views": {
-    "2027-01-01": 12
+    "2027-01-01": 12,
+    "2027-01-02": 13
    },
    "likes": 0
   },
@@ -101,7 +115,8 @@
    "kind": "video",
    "title": "Stretchy Bus! 🚌 Tall, Wide & Long Bus Song | Kids Songs & Nursery Rhymes",
    "views": {
-    "2027-01-01": 24
+    "2027-01-01": 24,
+    "2027-01-02": 37
    },
    "likes": 0
   },
@@ -110,7 +125,8 @@
    "kind": "short",
    "title": "The Bus Is STUCK! 🚌🎂 Who Turned Off the Lights?! Funny Bus Song for Kids #shorts",
    "views": {
-    "2027-01-01": 6
+    "2027-01-01": 6,
+    "2027-01-02": 7
    },
    "likes": 0
   },
@@ -119,7 +135,8 @@
    "kind": "video",
    "title": "Who Is Snoring? 😴🌙 Funny Bedtime Song | Kids Songs & Nursery Rhymes",
    "views": {
-    "2027-01-01": 14
+    "2027-01-01": 14,
+    "2027-01-02": 16
    },
    "likes": 1
   },
@@ -128,7 +145,8 @@
    "kind": "short",
    "title": "Who Is Snoring SO LOUD?! 😴🌷 Funny Bedtime Song for Kids #shorts",
    "views": {
-    "2027-01-01": 11
+    "2027-01-01": 11,
+    "2027-01-02": 11
    },
    "likes": 1
   },
@@ -137,7 +155,8 @@
    "kind": "video",
    "title": "Where Is Number One? 🎆 New Year Countdown Song 10 to 1 | Kids Songs & Nursery Rhymes",
    "views": {
-    "2027-01-01": 8
+    "2027-01-01": 8,
+    "2027-01-02": 8
    },
    "likes": 0
   },
@@ -146,7 +165,8 @@
    "kind": "short",
    "title": "Why Does Bunny Have THREE Ears?! 🐰🎆 New Year Countdown Song for Kids #shorts",
    "views": {
-    "2027-01-01": 184
+    "2027-01-01": 184,
+    "2027-01-02": 343
    },
    "likes": 3
   },
@@ -155,7 +175,8 @@
    "kind": "video",
    "title": "Just One Little Bite! 🥕🌈 Try New Food Vegetable Song | Kids Songs & Nursery Rhymes",
    "views": {
-    "2027-01-01": 4
+    "2027-01-01": 4,
+    "2027-01-02": 4
    },
    "likes": 0
   },
@@ -164,16 +185,18 @@
    "kind": "short",
    "title": "SPLAT! One Big BURP and He Turns RAINBOW?! 🍅🌈 Funny Food Song for Kids #shorts",
    "views": {
-    "2027-01-01": 826
+    "2027-01-01": 826,
+    "2027-01-02": 999
    },
-   "likes": 8
+   "likes": 9
   },
   "67POgxttMA8": {
    "day": "2027-01-01",
    "kind": "video",
    "title": "How Do You Hug a Hedgehog? 🦔🎉 Happy New Year Dance Song | Kids Songs & Nursery Rhymes",
    "views": {
-    "2027-01-01": 0
+    "2027-01-01": 0,
+    "2027-01-02": 0
    },
    "likes": 0
   },
@@ -182,9 +205,28 @@
    "kind": "short",
    "title": "How Do You HUG a Hedgehog?! 🦔💥 POOF! Funny New Year Song for Kids #shorts",
    "views": {
-    "2027-01-01": 478
+    "2027-01-01": 478,
+    "2027-01-02": 905
    },
-   "likes": 3
+   "likes": 5
+  },
+  "ERgzUxEKhS8": {
+   "day": "2027-01-01",
+   "kind": "short2",
+   "title": "Who Is Hiding in the Yellow Pom-Pom?! 🟡👀 Guess Who Song for Kids #shorts",
+   "views": {
+    "2027-01-02": 0
+   },
+   "likes": 0
+  },
+  "P9B1VD2_0wk": {
+   "day": "2027-01-01",
+   "kind": "short3",
+   "title": "What Happens If You Hug a Hedgehog?! 🦔🎈 POP! Funny Song for Kids #shorts",
+   "views": {
+    "2027-01-02": 0
+   },
+   "likes": 0
   }
  }
 }
