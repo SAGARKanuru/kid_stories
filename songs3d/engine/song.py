@@ -175,8 +175,8 @@ class Song:
         self.line(bar,L,color)
     def sfx(self,name,t,g=1.,pan=0.): assert name in SFX,name; self.fx.append((name,t,g,pan))
     def save(self,out):
-        os.makedirs(out,exist_ok=True); T=self.T; n=int(T*SR); voc=np.zeros(n+SR); dbl=np.zeros(n+SR); M=int(T*R); band=np.zeros((M+R*2,2)); verb=np.zeros(M+R*2)
-        def put(y,t,g=1,pan=0,rv=.15):
+        os.makedirs(out,exist_ok=True); T=self.T; n=int(T*SR); voc=np.zeros(n+SR); dbl=np.zeros(n+SR); M=int(T*R); band=np.zeros((M+R*2,2)); verb=np.zeros(M+R*2); fxb=np.zeros((M+R*2,2)); fxv=np.zeros(M+R*2)
+        def put(y,t,g=1,pan=0,rv=.15,band=band,verb=verb):
             i=int(t*R)
             if i<0 or i>=len(band): return
             y=y[:len(band)-i]*g; band[i:i+len(y),0]+=y*np.sqrt((1-pan)/2)*1.4; band[i:i+len(y),1]+=y*np.sqrt((1+pan)/2)*1.4; verb[i:i+len(y)]+=y*rv
@@ -198,13 +198,16 @@ class Song:
                 if bt%2: put(clap(),t,.17,.1,.3)
                 for h in (0,.5): put(noise(.06,6000,14000,70),t+h*B,.10 if h else .06,.4,0)
                 for k,nt in enumerate(CH[c]): put(ply(hz(nt+KEY)),t+k*.007,.13,-.45); put(ply(hz(nt+KEY),.35),t+.5*B+(3-k)*.006,.09,-.45)
-        for name,t,g,pan in self.fx: put(SFX[name](),t,g,pan,.35)
+        for name,t,g,pan in self.fx: put(SFX[name](),t,g,pan,.35,fxb,fxv)
         ir=rng.normal(size=(int(1.1*R),2))*np.exp(-np.arange(int(1.1*R))/R*5.5)[:,None]; ir=ss.sosfilt(ss.butter(2,[300,7000],'band',fs=R,output='sos'),ir,axis=0); ir/=np.sqrt((ir**2).sum(0))
-        vo=ss.resample_poly(voc+dbl*.24,2,1)[:M]; vo=ss.sosfilt(ss.butter(2,140,'high',fs=R,output='sos'),vo); vo=vo+.9*ss.sosfilt(ss.butter(1,4000,'high',fs=R,output='sos'),vo)
-        vo/=np.sqrt(np.mean(vo[np.abs(vo)>.02]**2)); vo=np.tanh(vo*.55)*.42
-        env=ss.sosfiltfilt(ss.butter(1,6,fs=R,output='sos'),np.abs(vo)); duck=1-.38*np.clip(env/.14,0,1)   # band steps back while the voice sings
-        mix=band*.52; mix[:M]*=duck[:,None]; mix[:M]+=vo[:,None]
-        mix+=.45*np.stack([ss.fftconvolve(verb*.8+np.pad(vo,(0,len(verb)-M))*.12,ir[:,k])[:len(mix)] for k in (0,1)],1)
+        # the words come first: dry, even voice in front; the band is quieter and makes room in the speech range while she sings; sound effects stay lively
+        sos=lambda o,f,b: ss.butter(o,f,b,fs=R,output='sos')
+        vo=ss.resample_poly(voc,2,1)[:M]; vo=ss.sosfilt(sos(2,140,'high'),vo); vo=vo+.9*ss.sosfilt(sos(1,4000,'high'),vo)
+        vo=vo+.4*ss.sosfiltfilt(sos(1,[1800,4500],'band'),vo); vo=vo-.3*ss.sosfiltfilt(sos(1,[220,480],'band'),vo)
+        vo/=np.sqrt(np.mean(vo[np.abs(vo)>.04*np.abs(vo).max()]**2)); e=np.sqrt(ss.sosfiltfilt(sos(1,12,'low'),vo**2).clip(1e-8)); vo=vo*np.minimum((np.maximum(e,.12)/.9)**-.35,2.2); vo=np.tanh(vo*.55)*.42
+        a=np.clip(ss.sosfiltfilt(sos(1,6,'low'),np.abs(vo))/.14,0,1); mix=band*.3; mix[:M]-=.6*ss.sosfiltfilt(sos(1,[700,5000],'band'),mix,axis=0)[:M]*a[:,None]; mix[:M]*=(1-.65*a)[:,None]
+        fxb*=.33; fxb[:M]*=(1-.65*a)[:,None]; mix+=fxb; mix[:M]+=vo[:,None]; wet=verb*.46; wet[:M]*=1-.65*a; fxv[:M]*=1-.65*a; wet+=fxv*.35
+        mix+=.45*np.stack([ss.fftconvolve(wet+np.pad(vo,(0,len(verb)-M))*.03,ir[:,k])[:len(mix)] for k in (0,1)],1)
         mix=mix[:M]; mix=np.tanh(mix*1.1/np.percentile(np.abs(mix),99.7))*.48; f=int(.6*R); mix[-f:]*=np.linspace(1,0,f)[:,None]
         sf.write(f'{out}/voc.wav',voc/np.abs(voc).max()*.9,SR); sf.write(f'{out}/mix.wav',mix,R)
         json.dump([dict(t=l['t'],d=l['d'],color=l['color'],big=l['big'],words=[dict(w=w,t=b*B,d=sum(d for _,d in ns)*B) for w,b,ns in l['w']]) for l in sorted(self.lines,key=lambda l:l['t'])],open(f'{out}/lyrics.json','w'))
